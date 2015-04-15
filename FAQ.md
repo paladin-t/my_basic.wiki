@@ -24,7 +24,7 @@
 
 *Q: Where did MY-BASIC come from?*
 
-*A:* The project founder created MY-BASIC for his own need; paladin_t is a game creator, before making MY-BASIC, he had been working with some other scripting libraries painfully. He decided to make his own scripting language one day when he was tired diving into those libraries' entangled APIs. MY-BASIC's grammar referenced the famous BASIC family because it was the primer language for paladin_t starting his coding life. He tended to make an easy to use, embed, maintain, read library; it appears some impressive milestones were established while approaching this goal.
+*A:* The project founder created MY-BASIC for his own need; Wang Renxin is a game creator, before making MY-BASIC, he had been working with some other scripting libraries painfully. He decided to make his own scripting language one day when he was tired diving into those libraries' entangled APIs. MY-BASIC's grammar referenced the famous BASIC family because it was the primer language for Wang Renxin when he was teaching himself programming. He tended to make an easy to use, embed, maintain, read software; it appears some impressive milestones were established while approaching this goal.
 
 # Programming
 
