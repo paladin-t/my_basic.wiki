@@ -8,6 +8,6 @@ Welcome to the MY-BASIC wiki!
 
 * [Customizable macros](https://github.com/paladin-t/my_basic/wiki/Customizable-macros)
 
-* [Plans for more scripting API](https://github.com/paladin-t/my_basic/wiki/Plans-for-more-scripting-API)
+* [More scripting API](https://github.com/paladin-t/my_basic/wiki/More-scripting-API)
 
 * [FAQ](https://github.com/paladin-t/my_basic/wiki/FAQ)
