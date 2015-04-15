@@ -30,7 +30,7 @@
 
 *Q: What platforms support MY-BASIC?*
 
-*A:* Since MY-BASIC is written in C, We can almost say all the platforms with a C compiler would support it. Except some really old compilers which cannot even fully load the source code of MY-BASIC, such as TC. MY-BASIC was tested to compile with some essential (non)commercial compilers, such as GCC, XCode, VC, etc. It would be easy to modify for those compilers which would generate errors when compiling MY-BASIC, changing the header files including and substituting with equivalent library functions will solve the problem most of the time.
+*A:* Since MY-BASIC is written in C, We can almost say all the platforms with a C compiler would support it. Except some really old compilers which cannot even fully load the source code of MY-BASIC, such as TC. MY-BASIC was tested to compile with some essential (non)commercial compilers, such as GCC, Clang, VC, PellesC, etc. It would be easy to modify for those compilers which would generate errors when compiling MY-BASIC, changing the header files including and substituting with equivalent library functions will solve the problem most of the time.
 
 *Q: How do I use MY-BASIC as a standalone interpreter?*
 
