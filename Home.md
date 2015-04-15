@@ -1,11 +1,13 @@
-Welcome to the my_basic wiki!
+Welcome to the MY-BASIC wiki!
 
-[How to redirect PRINT and INPUT?](https://github.com/paladin-t/my_basic/wiki/Redirect-PRINT-and-INPUT)
+# Table of content
 
-[Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
+* [How to redirect PRINT and INPUT?](https://github.com/paladin-t/my_basic/wiki/Redirect-PRINT-and-INPUT)
 
-[Customizable macros](https://github.com/paladin-t/my_basic/wiki/Customizable-macros)
+* [Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
 
-[Plans for more scripting API](https://github.com/paladin-t/my_basic/wiki/Plans-for-more-scripting-API)
+* [Customizable macros](https://github.com/paladin-t/my_basic/wiki/Customizable-macros)
 
-[FAQ](https://github.com/paladin-t/my_basic/wiki/FAQ)
+* [Plans for more scripting API](https://github.com/paladin-t/my_basic/wiki/Plans-for-more-scripting-API)
+
+* [FAQ](https://github.com/paladin-t/my_basic/wiki/FAQ)
