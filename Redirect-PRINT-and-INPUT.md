@@ -1,5 +1,3 @@
-## Redirect PRINT and INPUT?
-
 Include a header file to use variable argument list:
 
 	#include <stdarg.h>
