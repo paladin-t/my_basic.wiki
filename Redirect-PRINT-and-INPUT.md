@@ -1,4 +1,4 @@
-## How to redirect PRINT and INPUT?
+## redirect PRINT and INPUT?
 
 Include a header file to use variable argument list:
 
