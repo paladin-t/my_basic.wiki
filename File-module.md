@@ -188,8 +188,8 @@ Add implementation functions:
 					break;
 				}
 			}
-			buf[size - 1] = '\0';
 			if(buf) {
+				buf[size - 1] = '\0';
 				mb_check(mb_push_string(s, l, mb_memdup(buf, size)));
 			} else {
 				mb_check(mb_push_string(s, l, mb_memdup("", 1)));
