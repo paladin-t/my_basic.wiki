@@ -185,11 +185,10 @@ Add implementation functions:
 					if(fgetc(fp) != '\r')
 						fseek(fp, l, SEEK_SET);
 
-					buf[size - 1] = '\0';
-
 					break;
 				}
 			}
+			buf[size - 1] = '\0';
 			if(buf) {
 				mb_check(mb_push_string(s, l, mb_memdup(buf, size)));
 			} else {
