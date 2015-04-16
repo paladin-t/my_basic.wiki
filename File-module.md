@@ -191,7 +191,8 @@ Add implementation functions:
 				}
 			}
 			mb_check(mb_push_string(s, l, mb_memdup(buf, size)));
-			free(buf);
+			if(buf)
+				free(buf);
 		}
 
 	_exit:
