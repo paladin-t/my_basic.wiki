@@ -18,13 +18,20 @@ Add implementation functions:
 
 		mb_check(mb_attempt_close_bracket(s, l));
 
-		if(!fn)
-			return MB_FUNC_ERR;
+		if(!fn) {
+			result = MB_FUNC_ERR;
+
+			goto _exit;
+		}
 
 		fp = fopen(fn, fm);
-		if(!fp)
-			return MB_FUNC_ERR;
+		if(!fp) {
+			result = MB_FUNC_ERR;
 
+			goto _exit;
+		}
+
+	_exit:
 		mb_check(mb_push_usertype(s, l, (void*)fp));
 
 		return result;
@@ -56,7 +63,7 @@ Add implementation functions:
 		int result = MB_FUNC_OK;
 		FILE* fp = 0;
 		void* up = 0;
-		long ft = 0;
+		long ft = -1; /* Push -1 if error */
 
 		mb_assert(s && l);
 
@@ -66,12 +73,16 @@ Add implementation functions:
 
 		mb_check(mb_attempt_close_bracket(s, l));
 
-		if(!up)
-			return MB_FUNC_ERR;
+		if(!up) {
+			result = MB_FUNC_ERR;
+
+			goto _exit;
+		}
 
 		fp = (FILE*)up;
 		ft = ftell(fp);
 
+	_exit:
 		mb_check(mb_push_int(s, l, ft));
 
 		return result;
@@ -120,8 +131,11 @@ Add implementation functions:
 
 		mb_check(mb_attempt_close_bracket(s, l));
 
-		if(!up)
-			return MB_FUNC_ERR;
+		if(!up) {
+			result = MB_FUNC_ERR;
+
+			goto _exit;
+		}
 
 		fp = (FILE*)up;
 		if(ln) {
@@ -134,6 +148,53 @@ Add implementation functions:
 			int ret = fgetc(fp);
 			mb_check(mb_push_int(s, l, ret));
 		}
+
+	_exit:
+
+		return result;
+	}
+
+	static int _file_read_line(struct mb_interpreter_t* s, void** l) {
+		int result = MB_FUNC_OK;
+		FILE* fp = 0;
+		void* up = 0;
+
+		mb_assert(s && l);
+
+		mb_check(mb_attempt_open_bracket(s, l));
+
+		mb_check(mb_pop_usertype(s, l, &up));
+
+		mb_check(mb_attempt_close_bracket(s, l));
+
+		if(!up) {
+			result = MB_FUNC_ERR;
+
+			goto _exit;
+		}
+
+		fp = (FILE*)up;
+		{
+			char* buf = 0;
+			size_t size = 0;
+			while(!feof(fp)) {
+				buf = (char*)realloc(buf, ++size);
+				buf[size - 1] = (char)fgetc(fp);
+				if(buf[size - 1] == '\n' || buf[size - 1] == '\r') {
+					long l = ftell(fp);
+					if(fgetc(fp) != '\r')
+						fseek(fp, l, SEEK_SET);
+
+					buf[size - 1] = '\0';
+
+					break;
+				}
+			}
+			mb_check(mb_push_string(s, l, mb_memdup(buf, size)));
+			free(buf);
+		}
+
+	_exit:
 
 		return result;
 	}
@@ -158,11 +219,15 @@ Add implementation functions:
 
 		fp = (FILE*)up;
 
-		if(mb_has_arg(s, l)) {
+		while(mb_has_arg(s, l)) { /* Support variable arguments */
 			mb_check(mb_pop_value(s, l, &val));
 			switch(val.type) {
 			case MB_DT_INT:
 				fputc(val.value.integer, fp);
+
+				break;
+			case MB_DT_REAL:
+				fputc((int_t)val.value.float_point, fp);
 
 				break;
 			case MB_DT_STRING:
@@ -182,6 +247,57 @@ Add implementation functions:
 		return result;
 	}
 
+	static int _file_write_line(struct mb_interpreter_t* s, void** l) {
+		int result = MB_FUNC_OK;
+		FILE* fp = 0;
+		void* up = 0;
+		mb_value_t val;
+
+		mb_assert(s && l);
+
+		mb_check(mb_attempt_open_bracket(s, l));
+
+		mb_check(mb_pop_usertype(s, l, &up));
+
+		if(!up) {
+			result = MB_FUNC_ERR;
+
+			goto _exit;
+		}
+
+		fp = (FILE*)up;
+
+		while(mb_has_arg(s, l)) { /* Support variable arguments */
+			mb_check(mb_pop_value(s, l, &val));
+			switch(val.type) {
+			case MB_DT_INT:
+				fputc(val.value.integer, fp);
+
+				break;
+			case MB_DT_REAL:
+				fputc((int_t)val.value.float_point, fp);
+
+				break;
+			case MB_DT_STRING:
+				fputs(val.value.string, fp);
+
+				break;
+			default:
+				result = MB_FUNC_ERR;
+
+				break;
+			}
+		}
+
+		fputc('\n', fp);
+		fputc('\r', fp);
+
+	_exit:
+		mb_check(mb_attempt_close_bracket(s, l));
+
+		return result;
+	}
+
 Register them:
 
 	mb_register_func(bas, "FOPEN", _file_open);
@@ -189,24 +305,29 @@ Register them:
 	mb_register_func(bas, "FPEEK", _file_peek);
 	mb_register_func(bas, "FPOKE", _file_poke);
 	mb_register_func(bas, "FREAD", _file_read);
+	mb_register_func(bas, "FREAD_LINE", _file_read_line);
 	mb_register_func(bas, "FWRITE", _file_write);
+	mb_register_func(bas, "FWRITE_LINE", _file_write_line);
 
 Script usage:
 
-	f = fopen("a.txt", "w+")
+	f = fopen("file.txt", "w+")
 
-	fwrite(f, "123") ' write a string
-	fwrite(f, 45)    ' write a byte
+	fwrite(f, "123")               ' write a string
+	fwrite(f, 10, 13)              ' write \n\r
+	fwrite_line(f, "hello world!") ' write a line
 
 	print fpeek(f);
 
 	fpoke(f, 0)
 
-	s = fread(f, 3)  ' read a string length 3
-	i = fread(f)     ' read a byte
+	s = fread(f, 3)                ' read a string length 3
+	n = fread(f)                   ' read a byte
+	r = fread(f)                   ' read another byte
+	l = fread_line(f)              ' read a line
 
 	print fpeek(f);
 
-	print s, i;
+	print s, n, r, l;              ' note byte print as int symbol
 
 	fclose(f)
