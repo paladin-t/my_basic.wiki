@@ -2,6 +2,8 @@ Welcome to the MY-BASIC wiki!
 
 # Table of content
 
+* [Workflow](https://github.com/paladin-t/my_basic/wiki/Workflow)
+
 * [Redirect PRINT and INPUT](https://github.com/paladin-t/my_basic/wiki/Redirect-PRINT-and-INPUT)
 
 * [Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
