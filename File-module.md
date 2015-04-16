@@ -190,7 +190,11 @@ Add implementation functions:
 					break;
 				}
 			}
-			mb_check(mb_push_string(s, l, mb_memdup(buf, size)));
+			if(buf) {
+				mb_check(mb_push_string(s, l, mb_memdup(buf, size)));
+			} else {
+				mb_check(mb_push_string(s, l, mb_memdup("", 1)));
+			}
 			if(buf)
 				free(buf);
 		}
