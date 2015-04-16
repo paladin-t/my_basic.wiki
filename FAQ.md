@@ -6,11 +6,11 @@
 
 *Q: Why use MY-BASIC?*
 
-*A:* MY-BASIC is tiny, easy to embed and use, its grammar is friendly to newcomers, its features are powerful and helpful to old hand users, its C API is effectively retrenched. You could play with it for a minute, it won't take you much time to determine whether MY-BASIC is suitable to your requirements.
+*A:* MY-BASIC is tiny, easy to embed and use, its grammar is friendly to newcomers, its features are powerful and helpful to old hand users, its C API is effectively retrenched. You could play with it for a minute, it won't take you much time to tell whether MY-BASIC is suitable to your requirements.
 
 *Q: Where can I learn some basic grammar about MY-BASIC?*
 
-*A:* MY-BASIC's grammar is similar to structured BASIC in early era, but without line number. Experiences on any other BASIC dialects will be helpful to understand and think in MY-BASIC. Anyway necessary introductions are available in the [MY-BASIC Quick Reference](http://code.google.com/p/my-basic/downloads/detail?name=MY-BASIC%20Quick%20Reference%201.0%20Dec.%202012.zip).
+*A:* MY-BASIC's grammar is similar to structured BASIC in early era, but without line number. Experiences on any other BASIC dialects will be helpful to understand and think in MY-BASIC. Anyway necessary introductions are available in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf).
 
 *Q: Where can I get some samples?*
 
@@ -18,7 +18,7 @@
 
 *Q: How is MY-BASIC documented?*
 
-*A:* You can download a latest [MY-BASIC Quick Reference](http://code.google.com/p/my-basic/downloads/detail?name=MY-BASIC%20Quick%20Reference%201.0%20Dec.%202012.zip).
+*A:* You can download a latest [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf).
 
 # History
 
@@ -34,7 +34,7 @@
 
 *Q: How do I use MY-BASIC as a standalone interpreter?*
 
-*A:* A compiled binary for Windows is available in the [output](https://github.com/paladin-t/my_basic/tree/master/output) folder. It would be easy to compile the source code directly to get a standalone interpreter for your specified platform.
+*A:* A compiled binary for Windows is available in the [output](https://github.com/paladin-t/my_basic/tree/master/output) folder. It would be easy to compile the source code directly to get a standalone interpreter for your specific platform.
 
 *Q: How do I use MY-BASIC as an embedded scripting language?*
 
@@ -42,7 +42,7 @@
 
 *Q: How about programming library?*
 
-*A:* MY-BASIC supplies a small set of frequently used functions as a standard library which provides some fundamental numeric and string functions. You can see the "Core and Standard Libraries" section in the [MY-BASIC Quick Reference](http://code.google.com/p/my-basic/downloads/detail?name=MY-BASIC%20Quick%20Reference%201.0%20Dec.%202012.zip) for details.
+*A:* MY-BASIC supplies a small set of frequently used functions as a standard library which provides some fundamental numeric and string functions. You can see the "Core and Standard Libraries" section in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf) for details. See the [wiki](https://github.com/paladin-t/my_basic/wiki/More-scripting-API) page to get information about more scripting API.
 
 # Others
 
