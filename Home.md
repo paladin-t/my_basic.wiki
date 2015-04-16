@@ -10,4 +10,6 @@ Welcome to the MY-BASIC wiki!
 
 * [More scripting API](https://github.com/paladin-t/my_basic/wiki/More-scripting-API)
 
+ * [File module](https://github.com/paladin-t/my_basic/wiki/File-module)
+
 * [FAQ](https://github.com/paladin-t/my_basic/wiki/FAQ)
