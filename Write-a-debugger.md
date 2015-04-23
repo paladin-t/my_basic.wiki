@@ -1,4 +1,4 @@
-MY-BASIC supplies three simple debugging APIs.
+MY-BASIC supplies three simple debug APIs.
 
  * `MBAPI int mb_debug_get(struct mb_interpreter_t* s, const char* n, mb_value_t* val);`
 Retrieves the value of a variable with a variable identifier
