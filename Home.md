@@ -1,5 +1,7 @@
 Welcome to the MY-BASIC wiki!
 
+Most of the important topics are mentioned in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf), such as how the grammar is, how to interact/communicate with it, and how to customize it. There are some other scattered topics besides these aspects, I'll issue them in this WIKI. Feel free to [ask](mailto:hellotony521@gmail.com) any questions if it's not documented.
+
 # Table of content
 
 * [Workflow](https://github.com/paladin-t/my_basic/wiki/Workflow)
