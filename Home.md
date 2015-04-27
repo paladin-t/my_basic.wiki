@@ -8,11 +8,11 @@ Welcome to the MY-BASIC wiki!
 
 * [Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
 
-* [Customizable macros](https://github.com/paladin-t/my_basic/wiki/Customizable-macros)
+* [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros)
 
 * [Write a debugger](https://github.com/paladin-t/my_basic/wiki/Write-a-debugger)
 
-* [More scripting API](https://github.com/paladin-t/my_basic/wiki/More-scripting-API)
+* [More scripting APIs](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs)
 
  * [File module](https://github.com/paladin-t/my_basic/wiki/File-module)
 
