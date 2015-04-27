@@ -6,6 +6,8 @@ Most of the important topics are mentioned in the [MY-BASIC Quick Reference](htt
 
 * [Workflow](https://github.com/paladin-t/my_basic/wiki/Workflow)
 
+* [Link with MY-BASIC](https://github.com/paladin-t/my_basic/wiki/Link-with-MY_BASIC)
+
 * [Redirect PRINT and INPUT](https://github.com/paladin-t/my_basic/wiki/Redirect-PRINT-and-INPUT)
 
 * [Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
