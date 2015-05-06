@@ -9,6 +9,13 @@ There are some data precision related macros in `my_basic.h` you need to care ab
 	#	define real_t float
 	#endif
 
+	#ifndef mb_strtol
+	#	define mb_strtol(__s, __e, __r) strtol((__s), (__e), (__r))
+	#endif
+	#ifndef mb_strtod
+	#	define mb_strtod(__s, __e) strtod((__s), (__e))
+	#endif
+
 	#ifndef MB_INT_FMT
 	#	define MB_INT_FMT "%d"
 	#endif
@@ -23,4 +30,4 @@ There are some data precision related macros in `my_basic.h` you need to care ab
 	#	define MB_FINF 0x7f800000
 	#endif
 
-MY-BASIC uses `int_t` and `real_t` for all internal numeric declarations, thus changing the definition of them will affect all numeric storage and evaluation. `MB_INT_FMT` and `MB_REAL_FMT` are used to properly output `int_t` and `real_t`, you need to redefine them according to specific precision if you were redefining with other precision; `MB_FNAN` and `MB_FINF` for NaN and INF real hex as well.
+MY-BASIC uses `int_t` and `real_t` for all internal numeric declarations, thus changing the definition of them will affect all numeric storage and evaluation. `mb_strtol` and `mb_strtod` are used to parse numbers.`MB_INT_FMT` and `MB_REAL_FMT` are used to properly output `int_t` and `real_t`, you need to redefine them according to specific precision if you were redefining with other precision; `MB_FNAN` and `MB_FINF` for `NaN` and `INF` real hex as well.
