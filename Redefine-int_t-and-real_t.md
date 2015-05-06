@@ -1,1 +1,26 @@
-this is a placeholder
+Integer is defined as `int`, and real is defined as `float` by default in MY-BASIC, which suits most situations. Furthermore it's able to redefine them with other precision.
+
+There are some data precision related macros in `my_basic.h` you need to care about, see below:
+
+	#ifndef int_t
+	#	define int_t int
+	#endif
+	#ifndef real_t
+	#	define real_t float
+	#endif
+
+	#ifndef MB_INT_FMT
+	#	define MB_INT_FMT "%d"
+	#endif
+	#ifndef MB_REAL_FMT
+	#	define MB_REAL_FMT "%g"
+	#endif
+
+	#ifndef MB_FNAN
+	#	define MB_FNAN 0xffc00000
+	#endif
+	#ifndef MB_FINF
+	#	define MB_FINF 0x7f800000
+	#endif
+
+MY-BASIC uses `int_t` and `real_t` for all internal numeric declarations, thus changing the definition of them will affect all numeric storage and evaluation. `MB_INT_FMT` and `MB_REAL_FMT` are used to properly output `int_t` and `real_t`, you need to redefine them according to specific precision if you were redefining with other precision; `MB_FNAN` and `MB_FINF` for NaN and INF real hex as well.
