@@ -4,7 +4,9 @@ Most of the important topics are mentioned in the [MY-BASIC Quick Reference](htt
 
 # Table of content
 
-* [Workflow](https://github.com/paladin-t/my_basic/wiki/Workflow)
+* [Passes](https://github.com/paladin-t/my_basic/wiki/Passes)
+
+* [Interpreter workflow diagram](https://github.com/paladin-t/my_basic/wiki/Interpreter-workflow-diagram)
 
 * [Link with MY-BASIC](https://github.com/paladin-t/my_basic/wiki/Link-with-MY_BASIC)
 
