@@ -16,6 +16,8 @@ Most of the important topics are mentioned in the [MY-BASIC Quick Reference](htt
 
 * [Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
 
+* [Manipulate an array](https://github.com/paladin-t/my_basic/wiki/Manipulate-an-array)
+
 * [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros)
 
 * [Write a debugger](https://github.com/paladin-t/my_basic/wiki/Write-a-debugger)
