@@ -26,4 +26,6 @@ Most of the important topics are mentioned in the [MY-BASIC Quick Reference](htt
 
  * [File module](https://github.com/paladin-t/my_basic/wiki/File-module)
 
+ * [Bit operation module](https://github.com/paladin-t/my_basic/wiki/Bit-operation-module)
+
 * [FAQ](https://github.com/paladin-t/my_basic/wiki/FAQ)
