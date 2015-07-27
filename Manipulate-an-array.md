@@ -22,6 +22,7 @@ MY-BASIC supplies several array manipulation functions. Use `mb_init_array` to i
 
 		mb_check(mb_attempt_close_bracket(s, l));
 
+		arg = strdup(arg);
 		part = strtok(arg, ch);
 		while(part) {
 			if(++c >= count) {
@@ -44,6 +45,7 @@ MY-BASIC supplies several array manipulation functions. Use `mb_init_array` to i
 		val.value.array = arr;
 		mb_check(mb_push_value(s, l, val));
 		free(parts);
+		free(arg);
 
 		return result;
 	}
