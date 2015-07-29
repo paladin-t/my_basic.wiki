@@ -1,8 +1,6 @@
-I would like to introduce more functionalities to MY-BASIC, such as file, network, database, regex, graphics, etc.
+I would like to introduce more facilities to MY-BASIC, such as file, bit operations, network, http, encryption, zip, database, graphics, gui, regex, thread, etc.
 
-There's already a [file accessing module](https://github.com/paladin-t/my_basic/wiki/File-module). It's a demonstration which you could write your own modules refer to.
-
-But no detail schedule yet for other modules.
+There're already a few modules. They're good demonstration which you could start with writing your own modules. More modules will be added one and another.
 
 Feel free to make extensions to MY-BASIC. For more information about write your own script interface, see the "Customizing MY-BASIC/Write scripting APIs" section in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf).
 
