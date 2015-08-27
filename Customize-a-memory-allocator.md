@@ -1,8 +1,6 @@
 **Get started**
 
-The memory is limited in embedded systems which can run for years and cause a severe waste of memory due to fragmentation. Besides, it's efficient for MY-BASIC to customizing a memory allocator, even on systems with plenty memory.
-
-MY-BASIC provides an interface that let you do this.
+The memory is limited in embedded systems which can run for years and cause a severe waste of memory due to fragmentation. Besides, it's efficient for MY-BASIC to customizing a memory allocator, even on systems with a plenty of memory. MY-BASIC provides an interface that let you do so.
 
 An allocator need to be in form of:
 
@@ -12,19 +10,19 @@ And a freer:
 
 	typedef void (* mb_memory_free_func_t)(char* p);
 
-Then you can tell MY-BASIC to use them globally by:
+Then you can tell MY-BASIC to use them globally insdead of standard `malloc` and `free` by:
 
 	MBAPI int mb_set_memory_manager(mb_memory_allocate_func_t a, mb_memory_free_func_t f);
 
-Note the functors only affect things going inside `my_basic.c`.
+Note the functors only affect things going inside `my_basic.c`, `main.c` still uses the standard pair.
 
 **Tutorial**
 
-There is already a tutorial memory pool implementation in `main.c`. You need to make sure the `_USE_MEM_POOL` macro is defined to enable this pool.
+There is already a tutorial memory pool implementation in `main.c`. You need to make sure the `_USE_MEM_POOL` macro is defined to enable this pool, and undefine it to disable the mechanism.
 
-There are four functions as a tutorial: `_open_mem_pool` opens the pool when setting up an interpreter; `_close_mem_pool` closes the pool when terminating; `_memory_allocate` and `_memory_free` will be registered to MY-BASIC. Note `_memory_allocate` will call the standard `malloc` if an expected size is not a common size in MY-BASIC; and it will take `sizeof(union _pool_tag_t)` extra bytes to store meta data with each common size allocation.
+There are four functions in this implementation as a tutorial: `_open_mem_pool` opens the pool when setting up an interpreter; `_close_mem_pool` closes the pool when terminating; a pair of `_memory_allocate` and `_memory_free` will be registered to MY-BASIC. Note `_memory_allocate` will call the standard `malloc` if an expected size is not a common size in MY-BASIC; and it will take `sizeof(union _pool_tag_t)` extra bytes to store meta data with each common size allocation. At the moment, this pool algorithm manages nine types by pool: `int`, `intptr_t`, `_ls_node_t`, `_ht_node_t`, `_object_t`, `_func_t`, `_array_t`, `_var_t`, `_label_t`, and allocations with the same size of one of the nine types too.
 
-A typical workflow may looks like:
+A typical workflow may looks like below:
 
 	_open_mem_pool(); // Open it.
 
