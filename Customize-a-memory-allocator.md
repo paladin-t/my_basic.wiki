@@ -20,13 +20,13 @@ Note the functors only affect things going inside `my_basic.c`, `main.c` still u
 
 There is already a tutorial memory pool implementation in `main.c`. You need to make sure the `_USE_MEM_POOL` macro is defined to enable this pool, and undefine it to disable the mechanism.
 
-There are four functions in this implementation as a tutorial: `_open_mem_pool` opens the pool when setting up an interpreter; `_close_mem_pool` closes the pool when terminating; a pair of `_memory_allocate` and `_memory_free` will be registered to MY-BASIC. Note `_memory_allocate` will call the standard `malloc` if an expected size is not a common size in MY-BASIC; and it will take `sizeof(union _pool_tag_t)` extra bytes to store meta data with each common size allocation. At the moment, this pool algorithm manages nine types by pool: `int`, `intptr_t`, `_ls_node_t`, `_ht_node_t`, `_object_t`, `_func_t`, `_array_t`, `_var_t`, `_label_t`, and allocations with the same size of one of the nine types too.
+There are four functions in this implementation as a tutorial: `_open_mem_pool` opens the pool when setting up an interpreter; `_close_mem_pool` closes the pool when terminating; a pair of `_pop_mem` and `_push_mem` will be registered to MY-BASIC. Note `_pop_mem` will call the standard `malloc` if an expected size is not a common size in MY-BASIC; and it will take `sizeof(union _pool_tag_t)` extra bytes to store meta data with each common size allocation. At the moment, this pool algorithm manages nine types by pool: `int`, `intptr_t`, `_ls_node_t`, `_ht_node_t`, `_object_t`, `_func_t`, `_array_t`, `_var_t`, `_label_t`, and allocations with the same size of one of the nine types too.
 
 A typical workflow may looks like below:
 
 	_open_mem_pool(); // Open it.
 
-	mb_set_memory_manager(_memory_allocate, _memory_free); // Register them.
+	mb_set_memory_manager(_pop_mem, _push_mem); // Register them.
 	
 	{
 		mb_init();
