@@ -2,7 +2,7 @@
 
 *Q: What is MY-BASIC?*
 
-*A:* MY-BASIC is a tiny cross-platform easy extendable interpreted BASIC dialect; It's fully implemented in pure C. It is aimed to be either an embeddable scripting language or a standalone interpreter.
+*A:* MY-BASIC is a tiny cross-platform easy extendable interpreted BASIC implementation; It's fully implemented in pure C. It is aimed to be either an embeddable scripting language or a standalone interpreter.
 
 *Q: Why use MY-BASIC?*
 
@@ -10,11 +10,11 @@
 
 *Q: Where can I learn some basic grammar about MY-BASIC?*
 
-*A:* MY-BASIC's grammar is similar to structured BASIC in early era, but without line number. Experiences on any other BASIC dialects will be helpful to understand and think in MY-BASIC. Anyway necessary introductions are available in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf).
+*A:* MY-BASIC's grammar is similar to structured BASIC, but without line number. Experiences on any other BASIC dialects will be helpful to understand and think in MY-BASIC. Anyway, necessary introductions are available in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf).
 
 *Q: Where can I get some samples?*
 
-*A:* There are some simple samples come along with the source code, it's available in the [sample](https://github.com/paladin-t/my_basic/tree/master/sample) folder.
+*A:* There are some simple samples come along with the source code package, it's available in the [sample](https://github.com/paladin-t/my_basic/tree/master/sample) folder.
 
 *Q: How is MY-BASIC documented?*
 
@@ -24,25 +24,25 @@
 
 *Q: Where did MY-BASIC come from?*
 
-*A:* The project founder created MY-BASIC for his own need; Wang Renxin is a game creator, before making MY-BASIC, he had been working with some other scripting libraries painfully. He decided to make his own scripting language one day when he was tired diving into those libraries' entangled APIs. MY-BASIC's grammar referenced the famous BASIC family because it was the primer language for Wang Renxin when he was teaching himself programming. He tended to make an easy to use, embed, maintain, read software; it appears some impressive milestones were established while approaching this goal.
+*A:* The project founder created MY-BASIC for his own need; Wang Renxin is a game creator, before making MY-BASIC, he had been working with some other scripting libraries painfully. He decided to make his own scripting language one day when he was tired diving into those libraries' entangled APIs. MY-BASIC's grammar referenced the famous BASIC family because it was the primer language for Wang Renxin when he was teaching himself programming. He tended to make an easy to use, to embed, to maintain and to read open source software; it appears some impressive milestones were established while approaching this goal.
 
 # Programming
 
-*Q: What platforms support MY-BASIC?*
+*Q: What platforms does MY-BASIC support?*
 
-*A:* Since MY-BASIC is written in C, We can almost say all the platforms with a C compiler would support it. Except some really old compilers which cannot even fully load the source code of MY-BASIC, such as TC. MY-BASIC was tested to compile with some essential (non)commercial compilers, such as GCC, Clang, VC, PellesC, etc. It would be easy to modify for those compilers which would generate errors when compiling MY-BASIC, changing the header files including and substituting with equivalent library functions will solve the problem most of the time.
+*A:* Since MY-BASIC is written in C, We can almost say all the platforms with a C compiler would support it. Except some really old compilers which cannot even fully load the source code of MY-BASIC such as TC. MY-BASIC was tested to compile with some essential commercial or noncommercial compilers, such as GCC, Clang, PellesC, BCB, VC, etc. It would be easy to modify for those compilers which would prompt errors when compiling MY-BASIC, changing the header files including and substituting with equivalent library functions will solve the problem most of the time.
 
-*Q: How do I use MY-BASIC as a standalone interpreter?*
+*Q: How could I use MY-BASIC as a standalone interpreter?*
 
-*A:* A compiled binary for Windows is available in the [output](https://github.com/paladin-t/my_basic/tree/master/output) folder. It would be easy to compile the source code directly to get a standalone interpreter for your specific platform.
+*A:* A compiled binary for Windows and OS X is available in the [output](https://github.com/paladin-t/my_basic/tree/master/output) folder. It would be easy to compile the source code directly to get a standalone interpreter for your own platform.
 
-*Q: How do I use MY-BASIC as an embedded scripting language?*
+*Q: How could I use MY-BASIC as an embedded scripting language?*
 
 *A:* MY-BASIC is implemented in a [header](https://github.com/paladin-t/my_basic/blob/master/core/my_basic.h) file and a C [source](https://github.com/paladin-t/my_basic/blob/master/core/my_basic.c) file, the easiest way to integrate MY-BASIC to your program is to copy these files to your project and compile them with it; or you may link MY-BASIC as a static/dynamic library as you wish.
 
-*Q: How about programming library?*
+*Q: How about programming libraries?*
 
-*A:* MY-BASIC supplies a small set of frequently used functions as a standard library which provides some fundamental numeric and string functions. You can see the "Core and Standard Libraries" section in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf) for details. See the [wiki](https://github.com/paladin-t/my_basic/wiki/More-scripting-API) page to get information about more scripting API.
+*A:* MY-BASIC supplies a small set of frequently used functions as a standard library which provides some fundamental numeric and string functions. You can see the "Core and Standard Libraries" section in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf) for details. See the [wiki](https://github.com/paladin-t/my_basic/wiki/More-scripting-API) page to get information about more scripting APIs.
 
 # Others
 
@@ -50,11 +50,12 @@
 
 *A:* It's eventuality.
 
-*Q: How do I get technical support?*
+*Q: How could I get technical support?*
 
-*A:* Please [email](mailto:hellotony521@gmail.com) the developer directly.
+*A:* Feel free to [email](mailto:hellotony521@gmail.com) the developer directly.
 
-*Q: How can I support MY-BASIC development?*
+*Q: How could I support MY-BASIC development?*
 
-*A:* You can support MY-BASIC development with a donation:
+*A:* Even though you can use MY-BASIC free under the MIT license, you could support MY-BASIC development with a donation:
 [![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=hellotony521%40gmail%2ecom&lc=US&item_name=my-basic&no_note=0&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donate_LG%2egif%3aNonHostedGuest)
+your generousness is appreciated.
