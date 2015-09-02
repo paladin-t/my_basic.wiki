@@ -1,4 +1,4 @@
-I would like to introduce more facilities to MY-BASIC, such as file, bit operations, network, http, encryption, zip, database, graphics, gui, regex, thread, etc.
+I would like to introduce more facilities to MY-BASIC, such as file manipulations, bit operations, network, http, encryption, zip, database, graphics, gui, regex, thread, etc. My principle is to keep the interpreter kernel as neat as possible, thus I won't add extended function to the source code repository, but I'll write them down on Wiki pages instead.
 
 There're already a few modules. They're good demonstration which you could start with writing your own modules. More modules will be added one and another.
 
