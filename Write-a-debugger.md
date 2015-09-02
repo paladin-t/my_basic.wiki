@@ -7,10 +7,10 @@ Sets the value of a variable with a variable identifier
  * `MBAPI int mb_debug_set_stepped_handler(struct mb_interpreter_t* s, mb_debug_stepped_handler_t h);`
 Sets a single step handler to an interpreter
 
-The `void (* mb_debug_stepped_handler_t)(struct mb_interpreter_t*, int, unsigned short, unsigned short);` signatured step by step handler will be called each time after execution of a statement. The get/set pair function would be useful for variable watching features. Note identifiers must be uppercase at the host side, assuming there is a variable `A` in script:
+The `void (* mb_debug_stepped_handler_t)(struct mb_interpreter_t*, int, unsigned short, unsigned short);` signatured step by step handler will be called each time after execution of a statement. The get/set function pair would be useful for variable watching and modification. Note identifiers must be uppercase at the host side, assuming there is a variable `A` in script:
 
 	a = 0
-	A = 1 ' The same variable
+	A = 1 ' The same variable as `a`
 
 At the host side for example:
 
