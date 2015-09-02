@@ -1,10 +1,10 @@
-Some features of MY-BASIC could be customized with macros.
+Some mechanisms of MY-BASIC could be customized with macros.
 
 **MB_SIMPLE_ARRAY**
 
 Enabled by default. An entire array uses a unified type mark, which means there are only two kinds of array: `string` and `real_t`.
 
-Disable this macro if you would like to store generic type values in an array including `int_t`, `real_t`, `usertype`. Besides, array of `string` is still another kind. Note non simple array requires extra memory to store type mark of each element.
+Disable this macro if you would like to store generic type values in an array including `int_t`, `real_t`, `usertype`, etc. Besides, array of `string` is still another kind. Note non simple array requires extra memory to store type mark of each element.
 
 **MB_MAX_DIMENSION_COUNT**
 
@@ -12,19 +12,19 @@ Defined as 4 by default. Change this to support arrays of bigger maximum dimensi
 
 **MB_ENABLE_ALLOC_STAT**
 
-Enabled by default. Use `MEM` to tell how much memory in bytes is allocated by MY-BASIC. Note statistics of each allocation takes `sizeof(intptr_t)` more bytes memory.
+Enabled by default. Use `MEM` to tell how much memory in bytes is allocated by MY-BASIC. Note statistics of each allocation takes `sizeof(intptr_t)` more bytes memory to store meta data.
 
 **MB_ENABLE_SOURCE_TRACE**
 
-Enabled by default. MY-BASIC can tell where it goes in source code when an error occurs.
+Enabled by default. MY-BASIC can tell where it goes in source code when an error occurs with this macro enabled.
 
-Disable this to reduce some memory occupation. Only do this on memory sensitive platforms.
+Disable this to reduce some memory occupation. Only do this on memory sensitive systems.
 
 **MB_COMPACT_MODE**
 
-Enabled by default. C `struct` may use a compact layout.
+Enabled by default. C `struct` may use a compact memory layout.
 
-This might cause some strange pointer accessing bugs with some compilers (eg. Some MCU compilers). Try disable this if you met any strange bugs.
+This might cause some strange pointer accessing bugs with some compilers (eg. Some MCU compilers). Try disable this if you met any strange behaviours.
 
 **_WARING_AS_ERROR**
 
@@ -32,11 +32,11 @@ Disabled by default.
 
 Enable this in `my_basic.c` to treat warnings as error, or they will be ignored silently.
 
-Something like divide by zero, wrong typed arguments passed will trigger warnings.
+Something like divide by zero, argument passing with unexpected type will trigger warnings.
 
 **_HT_ARRAY_SIZE_DEFAULT**
 
-Defined as 193 by default. Change this in `my_basic.c` to resize the hash tables. Smaller value will reduce some memory occupation, size of hash table will influence tokenization and parsing time during loading, won’t influence running performance.
+Defined as 193 by default. Change this in `my_basic.c` to resize the hash tables buckets. Smaller value will reduce some memory occupation, size of hash table will influence tokenization and parsing time during loading, won’t influence running performance.
 
 **_SINGLE_SYMBOL_MAX_LENGTH**
 
