@@ -26,6 +26,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 * [More scripting APIs](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs)
 
+ * [String matching module](https://github.com/paladin-t/my_basic/wiki/String-matching-module)
+
  * [File module](https://github.com/paladin-t/my_basic/wiki/File-module)
 
  * [Bit operation module](https://github.com/paladin-t/my_basic/wiki/Bit-operation-module)
