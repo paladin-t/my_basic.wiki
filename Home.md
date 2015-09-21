@@ -4,25 +4,31 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 # Table of content
 
-* [Passes](https://github.com/paladin-t/my_basic/wiki/Passes)
+* Principles
 
-* [Interpreter workflow diagram](https://github.com/paladin-t/my_basic/wiki/Interpreter-workflow-diagram)
+ * [Passes](https://github.com/paladin-t/my_basic/wiki/Passes)
 
-* [Link with MY-BASIC](https://github.com/paladin-t/my_basic/wiki/Link-with-MY_BASIC)
+ * [Interpreter workflow diagram](https://github.com/paladin-t/my_basic/wiki/Interpreter-workflow-diagram)
 
-* [Customize a memory allocator](https://github.com/paladin-t/my_basic/wiki/Customize-a-memory-allocator)
+* Integration
 
-* [Redirect PRINT and INPUT](https://github.com/paladin-t/my_basic/wiki/Redirect-PRINT-and-INPUT)
+ * [Link with MY-BASIC](https://github.com/paladin-t/my_basic/wiki/Link-with-MY_BASIC)
 
-* [Redefine int_t and real_t](https://github.com/paladin-t/my_basic/wiki/Redefine-int_t-and-real_t)
+ * [Write a debugger](https://github.com/paladin-t/my_basic/wiki/Write-a-debugger)
 
-* [Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
+* Customization
 
-* [Manipulate an array](https://github.com/paladin-t/my_basic/wiki/Manipulate-an-array)
+ * [Customize a memory allocator](https://github.com/paladin-t/my_basic/wiki/Customize-a-memory-allocator)
 
-* [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros)
+ * [Redirect PRINT and INPUT](https://github.com/paladin-t/my_basic/wiki/Redirect-PRINT-and-INPUT)
 
-* [Write a debugger](https://github.com/paladin-t/my_basic/wiki/Write-a-debugger)
+ * [Redefine int_t and real_t](https://github.com/paladin-t/my_basic/wiki/Redefine-int_t-and-real_t)
+
+ * [Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
+
+ * [Manipulate an array](https://github.com/paladin-t/my_basic/wiki/Manipulate-an-array)
+
+ * [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros)
 
 * [More scripting APIs](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs)
 
@@ -31,5 +37,7 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
  * [File module](https://github.com/paladin-t/my_basic/wiki/File-module)
 
  * [Bit operation module](https://github.com/paladin-t/my_basic/wiki/Bit-operation-module)
+
+ * [Miscellaneous module](https://github.com/paladin-t/my_basic/wiki/Miscellaneous-module)
 
 * [FAQ](https://github.com/paladin-t/my_basic/wiki/FAQ)
