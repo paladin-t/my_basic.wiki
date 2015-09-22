@@ -43,7 +43,7 @@ A system statement which invokes a system command as below:
 
 	static int _system(struct mb_interpreter_t* s, void** l) {
 		int result = MB_FUNC_OK;
-		char* arg;
+		char* arg = 0;
 
 		mb_assert(s && l);
 
