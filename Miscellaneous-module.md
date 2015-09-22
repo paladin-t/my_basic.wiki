@@ -1,6 +1,6 @@
 This is a demonstration about how to implement miscellaneous module with MY-BASIC.
 
-Add implementation functions. A `IIF` statement as below:
+Add implementation functions. An `IIF` statement which evaluates the first argument and returns the second argument if it results true, otherwise returns the third one. This is similar to `?:` ternary operator in some other languages, see below:
 
 	static int _iif(struct mb_interpreter_t* s, void** l) {
 		int result = MB_FUNC_OK;
@@ -39,18 +39,43 @@ Add implementation functions. A `IIF` statement as below:
 		return result;
 	}
 
-Register it:
+A system statement which invokes a system command as below:
+
+	static int _system(struct mb_interpreter_t* s, void** l) {
+		int result = MB_FUNC_OK;
+		char* arg;
+
+		mb_assert(s && l);
+
+		mb_check(mb_attempt_open_bracket(s, l));
+
+		mb_check(mb_pop_string(s, l, &arg));
+
+		mb_check(mb_attempt_close_bracket(s, l));
+
+		if(arg)
+			system(arg);
+
+		return result;
+	}
+
+Register them:
 
 	mb_register_func(bas, "IIF", _iif);
+	mb_register_func(bas, "SYSTEM", _system);
 
 See the script usage below.
 
 `IIF` statement:
 
-    print iif(true, "succeed", "fail");
-    print iif(false, "fail", "succeed");
-    print iif(nil, "fail", "succeed");
-    print iif(0, "fail", "succeed");
-    print iif(1, "succeed", "fail");
-    print iif(0.1, "succeed", "fail");
-    print iif("", "succeed", "fail");
+	print iif(true, "succeed", "fail");
+	print iif(false, "fail", "succeed");
+	print iif(nil, "fail", "succeed");
+	print iif(0, "fail", "succeed");
+	print iif(1, "succeed", "fail");
+	print iif(0.1, "succeed", "fail");
+	print iif("", "succeed", "fail");
+
+`SYSTEM` statement:
+
+	system("ls")
