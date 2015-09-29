@@ -22,7 +22,7 @@ Disable this to reduce some memory occupation. Only do this on memory sensitive 
 
 **MB_ENABLE_UNICODE**
 
-Enabled by default. Supports UTF-8 for string manipulation if enabled.
+Enabled by default. Supports UTF8 for string manipulation if enabled.
 
 **MB_CONVERT_TO_INT_LEVEL**
 
