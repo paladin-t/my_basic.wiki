@@ -20,15 +20,18 @@ Enabled by default. MY-BASIC can tell where it goes in source code when an error
 
 Disable this to reduce some memory occupation. Only do this on memory sensitive systems.
 
+**MB_ENABLE_UNICODE**
+
+Enabled by default. Supports UTF-8 for string manipulation if enabled.
+
+**MB_CONVERT_TO_INT_LEVEL**
+
+Describes how to deal with Real numbers after an expression is evaluated. Just leave it a Real if it’s defined as `MB_CONVERT_TO_INT_LEVEL_NONE`; otherwise try to convert it to an Integer if it doesn’t contains decimal part if it’s defined as `MB_CONVERT_TO_INT_LEVEL_ALL`. Also you could use the `mb_convert_to_int_if_posible` macro to deal with an `mb_value_t` in your own scripting interface functions.
 **MB_COMPACT_MODE**
 
 Enabled by default. C `struct` may use a compact memory layout.
 
 This might cause some strange pointer accessing bugs with some compilers (eg. Some MCU compilers). Try disable this if you met any strange behaviours.
-
-**MB_CONVERT_TO_INT_LEVEL**
-
-Describes how to deal with Real numbers after an expression is evaluated. Just leave it a Real if it’s defined as `MB_CONVERT_TO_INT_LEVEL_NONE`; otherwise try to convert it to an Integer if it doesn’t contains decimal part if it’s defined as `MB_CONVERT_TO_INT_LEVEL_ALL`. Also you could use the `mb_convert_to_int_if_posible` macro to deal with an `mb_value_t` in your own scripting interface functions.
 
 **_WARING_AS_ERROR**
 
