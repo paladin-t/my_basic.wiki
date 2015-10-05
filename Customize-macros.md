@@ -4,11 +4,15 @@ Some mechanisms of MY-BASIC could be customized with macros.
 
 Enabled by default. An entire array uses a unified type mark, which means there are only two kinds of array: `string` and `real_t`.
 
-Disable this macro if you would like to store generic type values in an array including `int_t`, `real_t`, `usertype`, etc. Besides, array of `string` is still another kind. Note non simple array requires extra memory to store type mark of each element.
+Disable this macro if you would like to store generic type values in an array including `int_t`, `real_t`, `usertype`, etc. Besides, array of `string` is still another type. Note non simple array requires extra memory to store type mark of each element.
 
 **MB_MAX_DIMENSION_COUNT**
 
 Defined as 4 by default. Change this to support arrays of bigger maximum dimensions.
+
+**MB_ENABLE_COLLECTION_LIB**
+
+Enabled by default. Compiles including `LIST` and `DICT` libraries if this macro is defined.
 
 **MB_ENABLE_ALLOC_STAT**
 
@@ -22,11 +26,12 @@ Disable this to reduce some memory occupation. Only do this on memory sensitive 
 
 **MB_ENABLE_UNICODE**
 
-Enabled by default. Supports UTF8 for string manipulation if enabled.
+Enabled by default. Compiles with UTF8 manipulation ability if this macro is defined, to handle UTF8 string properly with functions such as `LEN`, `LEFT`, `RIGHT`, `MID`, etc.
 
 **MB_CONVERT_TO_INT_LEVEL**
 
 Describes how to deal with Real numbers after an expression is evaluated. Just leave it a Real if it’s defined as `MB_CONVERT_TO_INT_LEVEL_NONE`; otherwise try to convert it to an Integer if it doesn’t contains decimal part if it’s defined as `MB_CONVERT_TO_INT_LEVEL_ALL`. Also you could use the `mb_convert_to_int_if_posible` macro to deal with an `mb_value_t` in your own scripting interface functions.
+
 **MB_COMPACT_MODE**
 
 Enabled by default. C `struct` may use a compact memory layout.
