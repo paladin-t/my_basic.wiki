@@ -39,7 +39,7 @@ Add implementation functions. An `IIF` statement which evaluates the first argum
 		return result;
 	}
 
-A system statement which invokes a system command as below:
+A `SYSTEM` statement which invokes a system command as below:
 
 	static int _system(struct mb_interpreter_t* s, void** l) {
 		int result = MB_FUNC_OK;
@@ -59,7 +59,7 @@ A system statement which invokes a system command as below:
 		return result;
 	}
 
-A swap statement which swaps the value of two variables:
+A `SWAP` statement which swaps the value of two variables:
 
 	static int _swap(struct mb_interpreter_t* s, void** l) {
 		int result = MB_FUNC_OK;
@@ -85,11 +85,59 @@ A swap statement which swaps the value of two variables:
 		return result;
 	}
 
+A pair of `MIN` and `MAX` functions which evaluate arguments and return a minimum or maximum value:
+
+	static int _min(struct mb_interpreter_t* s, void** l) {
+		int result = MB_FUNC_OK;
+		real_t ret = (real_t)INT_MAX;
+		real_t tmp = (real_t)0;
+
+		mb_assert(s && l);
+
+		mb_check(mb_attempt_open_bracket(s, l));
+
+		while(mb_has_arg(s, l)) {
+			mb_check(mb_pop_real(s, l, &tmp));
+			if(tmp < ret)
+				ret = tmp;
+		}
+
+		mb_check(mb_attempt_close_bracket(s, l));
+
+		mb_check(mb_push_real(s, l, ret));
+
+		return result;
+	}
+
+	static int _max(struct mb_interpreter_t* s, void** l) {
+		int result = MB_FUNC_OK;
+		real_t ret = (real_t)INT_MIN;
+		real_t tmp = (real_t)0;
+
+		mb_assert(s && l);
+
+		mb_check(mb_attempt_open_bracket(s, l));
+
+		while(mb_has_arg(s, l)) {
+			mb_check(mb_pop_real(s, l, &tmp));
+			if(tmp > ret)
+				ret = tmp;
+		}
+
+		mb_check(mb_attempt_close_bracket(s, l));
+
+		mb_check(mb_push_real(s, l, ret));
+
+		return result;
+	}
+
 Register them:
 
 	mb_register_func(bas, "IIF", _iif);
 	mb_register_func(bas, "SYSTEM", _system);
 	mb_register_func(bas, "SWAP", _swap);
+	mb_register_func(bas, "MIN", _min);
+	mb_register_func(bas, "MAX", _max);
 
 See the script usage below.
 
@@ -113,3 +161,8 @@ See the script usage below.
 	b = "world"
 	swap(a, b)
 	print b, a;
+
+`MIN` and `MAX` statements:
+
+	print min(1, 2, 3, 4);
+	print max(1, 2, 3, 4);
