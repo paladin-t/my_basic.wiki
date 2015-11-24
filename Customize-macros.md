@@ -14,6 +14,14 @@ Defined as 4 by default. Change this to support arrays of bigger maximum dimensi
 
 Enabled by default. Compiles including `LIST` and `DICT` libraries if this macro is defined.
 
+**MB_ENABLE_GC**
+
+Enabled by default. Compiles with Garbage Collection memory management for referenced objects if this macro is defined.
+
+**MB_GC_GARBAGE_THRESHOLD**
+
+Defined as 16 by default. It will trigger a sweep-collect GC cycle when such number of deallocation occurred.
+
 **MB_ENABLE_ALLOC_STAT**
 
 Enabled by default. Use `MEM` to tell how much memory in bytes is allocated by MY-BASIC. Note statistics of each allocation takes `sizeof(intptr_t)` more bytes memory to store meta data.
