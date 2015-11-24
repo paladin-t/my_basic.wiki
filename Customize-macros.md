@@ -40,6 +40,10 @@ Enabled by default. Compiles with UTF8 manipulation ability if this macro is def
 
 Describes how to deal with Real numbers after an expression is evaluated. Just leave it a Real if it’s defined as `MB_CONVERT_TO_INT_LEVEL_NONE`; otherwise try to convert it to an Integer if it doesn’t contains decimal part if it’s defined as `MB_CONVERT_TO_INT_LEVEL_ALL`. Also you could use the `mb_convert_to_int_if_posible` macro to deal with an `mb_value_t` in your own scripting interface functions.
 
+**MB_ENABLE_MODULE**
+
+Enabled by default. Compiles with module (namespace) support if this macro defined. Use `IMPORT “@xxx”` to import a module, and all symbols in that module could be used without the module prefix.
+
 **MB_COMPACT_MODE**
 
 Enabled by default. C `struct` may use a compact memory layout.
