@@ -10,7 +10,7 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Interpreter workflow diagram](https://github.com/paladin-t/my_basic/wiki/Interpreter-workflow-diagram)
 
-* Understanding routine and type system in MY-BASIC
+* Understanding run-time system in MY-BASIC
 
  * [Sub routine](https://github.com/paladin-t/my_basic/wiki/Sub-routine)
 
