@@ -10,6 +10,18 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Interpreter workflow diagram](https://github.com/paladin-t/my_basic/wiki/Interpreter-workflow-diagram)
 
+* Understanding routine and type system in MY-BASIC
+
+ * [Sub routine](https://github.com/paladin-t/my_basic/wiki/Sub-routine)
+
+ * [Collection manipulation](https://github.com/paladin-t/my_basic/wiki/Collection-manipulation)
+
+ * [Manipulate an array](https://github.com/paladin-t/my_basic/wiki/Manipulate-an-array)
+
+ * [Auto memory management](https://github.com/paladin-t/my_basic/wiki/Auto-memory-management)
+
+ * [Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
+
 * Integration
 
  * [Link with MY-BASIC](https://github.com/paladin-t/my_basic/wiki/Link-with-MY_BASIC)
@@ -25,10 +37,6 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
  * [Redefine int_t and real_t](https://github.com/paladin-t/my_basic/wiki/Redefine-int_t-and-real_t)
 
  * [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros)
-
- * [Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
-
- * [Manipulate an array](https://github.com/paladin-t/my_basic/wiki/Manipulate-an-array)
 
 * [More scripting APIs](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs)
 
