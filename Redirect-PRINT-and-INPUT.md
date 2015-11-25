@@ -14,7 +14,7 @@ Customizable print handler:
 
 		va_end(argptr);
 
-		printf(buf); // Change me.
+		printf(buf); // Change me
 
 		return MB_FUNC_OK;
 	}
@@ -23,7 +23,7 @@ Customizable input handler:
 
 	int my_input(char* buf, int s) {
 		int result = 0;
-		if(fgets(buf, s, stdin) == 0) { // Change me.
+		if(fgets(buf, s, stdin) == 0) { // Change me
 			fprintf(stderr, "Error reading.\n");
 			exit(1);
 		}
