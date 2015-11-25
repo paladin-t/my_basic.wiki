@@ -20,14 +20,14 @@ MOVE_NEXT | Moves an iterator to next position for a list or a dictionary
 
 For example:
 
-	L = LIST(1, 2, 3, 4)
-	SET(L, 1, “B”)
-	PRINT EXIST(L, 2); POP(L); PEEK(L); LEN(L);
+	l = list(1, 2, 3, 4)
+	set(l, 1, “b”)
+	print exist(l, 2); pop(l); peek(l); len(l);
 
-	D = DICT(1, “One”, 2, “Two”)
-	SET(D, 3, “Three”)
-	PRINT LEN(D)
-	IT = ITERATOR(D)
-	WHILE MOVE_NEXT(IT)
-		PRINT GET(IT);
-	WEND
+	d = dict(1, “one”, 2, “two”)
+	set(d, 3, “three”)
+	print len(d)
+	it = iterator(d)
+	while move_next(it)
+		print get(it);
+	wend
