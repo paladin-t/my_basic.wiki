@@ -6,4 +6,15 @@ Besides, MY-BASIC supports referenced data types as well: Collections and Refere
 
 Reference counting solved most automatic disposing issues, on the other hand it brings a new referenced cycle issue; for instance two values reference each other but not referenced by other values, the reference counts of them never reach 0 which will cause memory leak. So as a supplement to reference counting I added garbage collection to MY-BASIC. MY-BASIC does a mark-sweep GC algorithm when unreferencing operation occurred exact times; it iterates all referenced values from the root scope to detect unreachable values to dispose them. It solves leakage properly.
 
+For example:
+
+	k = list() ' k references a list.
+	l = list() ' l references a list.
+	push(l, k) ' l references k.
+	push(k, l) ' k references l, got a cycle.
+	k = nil    ' unreference the list value of k.
+	l = nil    ' unreference the list value of l.
+
+It won't generate leakage in MY-BASIC.
+
 It's able to customize GC in MY-BASIC, for more information read the [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros) page.
