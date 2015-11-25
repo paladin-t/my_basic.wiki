@@ -6,20 +6,20 @@ A sub routine begins with a `DEF` statement and ends with `ENDDEF`, you can add 
 
 	a = 1
 	b = 0
-	DEF FUN(d)
-		d = CALL BAR(d)
-	SIN(10)
-		RETURN d ' Try comment this line
-	ENDDEF
-	DEF FOO(b)
+	def fun(d)
+		d = call bar(d)
+	sin(10)
+		return d ' try comment this line
+	enddef
+	def foo(b)
 		a = 2
-		RETURN a + b
-	ENDDEF
-	DEF BAR(c)
-		RETURN FOO(c)
-	ENDDEF
-	r = FUN(2 * 5)
-	PRINT r; a; b; c;
+		return a + b
+	enddef
+	def bar(c)
+		return foo(c)
+	enddef
+	r = fun(2 * 5)
+	print r; a; b; c;
  
 As you may see, a variable defined in a sub routine is only visible inside the local routine scope.
 
