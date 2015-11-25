@@ -22,7 +22,7 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Manipulate an array](https://github.com/paladin-t/my_basic/wiki/Manipulate-an-array)
 
- * [Auto memory management](https://github.com/paladin-t/my_basic/wiki/Automatic-memory-management)
+ * [Automatic memory management](https://github.com/paladin-t/my_basic/wiki/Automatic-memory-management)
 
  * [Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
 
