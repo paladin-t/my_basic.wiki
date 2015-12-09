@@ -20,6 +20,10 @@
 
 *A:* You can download a latest [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf), it's a reference handbook for quick query. Some other principles and patterns are documented on the [Wiki](https://github.com/paladin-t/my_basic/wiki/Home).
 
+*Q: Why do you put the implementation in a single file?*
+
+*A:* Because it feels extraordinarily tough.
+
 # History
 
 *Q: Where did MY-BASIC come from?*
