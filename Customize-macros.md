@@ -44,6 +44,10 @@ Describes how to deal with Real numbers after an expression is evaluated. Just l
 
 Enabled by default. Compiles with module (namespace) support if this macro defined. Use `IMPORT “@xxx”` to import a module, and all symbols in that module could be used without the module prefix.
 
+**MB_ENABLE_CLASS**
+
+Enabled by default. Compiles with class (prototype) support if this macro defined.
+
 **MB_COMPACT_MODE**
 
 Enabled by default. C `struct` may use a compact memory layout.
