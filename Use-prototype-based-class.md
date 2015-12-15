@@ -1,1 +1,17 @@
-This is a placeholder for the moment.
+MY-BASIC supports prototype-based programming paradigm which is a style of OOP (Object-Oriented Programming) paradigm. When we say "class instance" or "prototype", them mean the same thing in MY-BASIC. Use a pair of `CLASS/ENDCLASS` statements to define a class (a prototype object). Use `VAR` to declare a member variable in a class. Use `NEW` to clone a new instance of a prototype See below for example to use a class in MY-BASIC:
+
+	class foo
+		var a = 1
+		def fun(b)
+			return a + b
+		enddef
+	endclass
+
+	class bar(foo) ' use foo as a meta class (inheriting)
+		var a = 2
+	endclass
+
+	inst = new(bar) ' create a new clone of bar
+	print inst.fun(3);
+
+`Bar` will simply link `Foo` as a meta class. But `inst` will create a new clone of `Bar` and keep the `Foo` meta link.
