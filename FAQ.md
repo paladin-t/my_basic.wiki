@@ -10,7 +10,7 @@
 
 *Q: Where can I learn some basic grammar about MY-BASIC?*
 
-*A:* MY-BASIC's grammar is similar to structured BASIC, but without line number. MY-BASIC also supports common modern programming concepts. Experiences on any other BASIC dialects will be helpful to understand and think in MY-BASIC. Anyway, necessary introductions are available in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf).
+*A:* MY-BASIC is a dynamic typed programming language. It supports structured grammar, and implements a style of OOP called prototype-based programming paradigm. It supports common modern programming concepts. Experiences on any other BASIC dialects will be helpful to understand and think in MY-BASIC. Anyway, necessary introductions are available in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf).
 
 *Q: Where can I get some samples?*
 
