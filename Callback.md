@@ -1,3 +1,5 @@
+**Call from script to script**
+
 The `CALL` statement is used to get a routine value itself as:
 
 	def fun(msg)
@@ -10,6 +12,8 @@ The `CALL` statement is used to get a routine value itself as:
 Be aware it requires a pair of brackets comes along with a `CALL` statement to get a routine value, otherwise it means call the routine immediately.
 
 This mechanism is useful when you are tending to store a sub routine value for later invoking.
+
+**Call from C to script**
 
 Besides, it's able to call a script routine from C side as well, for instance, assuming we got a sub routine defined in script:
 
@@ -44,3 +48,7 @@ Now we are able to callback `fun` at C side as follow:
 	}
 
 Not it needs uppercase identifier to lookup a routine (and other symbols in MY-BASIC).
+
+**Call from script to C**
+
+TODO
