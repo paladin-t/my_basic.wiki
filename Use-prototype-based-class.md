@@ -7,7 +7,7 @@ MY-BASIC supports [prototype-based](https://en.wikipedia.org/wiki/Prototype-base
 		enddef
 	endclass
 
-	class bar(foo) ' use foo as a meta class (inheriting)
+	class bar(foo)  ' use foo as a meta class (inheriting)
 		var a = 2
 	endclass
 
