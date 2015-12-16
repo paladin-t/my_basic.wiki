@@ -57,14 +57,15 @@ The most attractive part of callback in MY-BASIC is that there is no difference 
 		int result = MB_FUNC_OK;
 		mb_value_t val;
 		unsigned ia = 0;
-		mb_unrefvar(has);
 
 		mb_assert(s && l);
 
 		mb_check(mb_attempt_open_bracket(s, l));
 
 		mb_make_nil(val);
-		mb_check(pop(s, l, va, ca, &ia, r, &val));
+		if(has(s, l, va, ca, &ia, r)) {
+			mb_check(pop(s, l, va, ca, &ia, r, &val));
+		}
 
 		mb_check(mb_attempt_close_bracket(s, l));
 
