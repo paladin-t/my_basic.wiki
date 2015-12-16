@@ -18,6 +18,12 @@ CLONE | Clones a collection, each element will be duplicated
 ITERATOR | Gets an iterator of a list or a dictionary
 MOVE_NEXT | Moves an iterator to next position for a list or a dictionary
 
+Besides, it's also able to apply the `LEN` function to collections:
+
+Name | Description
+----- | -----
+LEN | Get element count of a collection
+
 For example:
 
 	l = list(1, 2, 3, 4)
