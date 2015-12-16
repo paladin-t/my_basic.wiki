@@ -1,4 +1,4 @@
-MY-BASIC supports prototype-based programming paradigm which is a style of OOP (Object-Oriented Programming) paradigm. When we say "class instance" or "prototype", them mean the same thing in MY-BASIC. Use a pair of `CLASS/ENDCLASS` statements to define a class (a prototype object). Use `VAR` to declare a member variable in a class. Use `NEW` to clone a new instance of a prototype See below for example to use a class in MY-BASIC:
+MY-BASIC supports [prototype-based](https://en.wikipedia.org/wiki/Prototype-based_programming) programming paradigm which is a style of OOP (Object-Oriented Programming) paradigm. When we say "class instance" or "prototype", them mean the same thing in MY-BASIC. Use a pair of `CLASS/ENDCLASS` statements to define a class (a prototype object). Use `VAR` to declare a member variable in a class. Use `NEW` to clone a new instance of a prototype See below for example to use a class in MY-BASIC:
 
 	class foo
 		var a = 1
