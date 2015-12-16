@@ -51,4 +51,47 @@ Not it needs uppercase identifier to lookup a routine (and other symbols in MY-B
 
 **Call from script to C**
 
-TODO
+The most attractive part of callback in MY-BASIC is that there is no difference between a routine defined in script and in C. Assuming we have two C functions as follow:
+
+	static int foo(struct mb_interpreter_t* s, void** l, mb_value_t* va, unsigned ca, void* r, mb_has_routine_arg_func_t has, mb_pop_routine_arg_func_t pop) {
+		int result = MB_FUNC_OK;
+		mb_value_t val;
+		unsigned ia = 0;
+		mb_unrefvar(has);
+
+		mb_assert(s && l);
+
+		mb_check(mb_attempt_open_bracket(s, l));
+
+		mb_make_nil(val);
+		mb_check(pop(s, l, va, ca, &ia, r, &val));
+
+		mb_check(mb_attempt_close_bracket(s, l));
+
+		printf("%d\n", val.value.integer);
+
+		return result;
+	}
+
+	static int test(struct mb_interpreter_t* s, void** l) {
+		int result = MB_FUNC_OK;
+
+		mb_assert(s && l);
+
+		mb_check(mb_attempt_func_begin(s, l));
+		mb_check(mb_attempt_func_end(s, l));
+
+		mb_set_routine(s, l, "FOO", foo, true); // Define a routine named "FOO"
+
+		return result;
+	}
+
+Don't forget to register `test`:
+
+	mb_reg_fun(bas, test);
+
+Now we can call the C function `foo` as a routine:
+
+	test     ' call "test"
+
+	foo(123) ' "foo" is defined as a routine when calling "test"
