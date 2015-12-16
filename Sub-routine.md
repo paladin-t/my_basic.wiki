@@ -1,3 +1,5 @@
+This page describes how to define a sub routine and call it in script. For another topic about call from script to C and from C to script, see another [Callback](https://github.com/paladin-t/my_basic/wiki/Callback) page.
+
 It is recommended to break a program into small sub routines. Sub routines can reduce duplicate and complicacy code. MY-BASIC supports both structured sub routine with `CALL/DEF/ENDDEF` and instructional sub routine with `GOSUB/RETURN`, but you cannot use them both in one program. It’s recommended to use structured `CALL/DEF/ENDDEF` to write more elegant programs.
 
 This document describes structured sub routine in MY-BASIC, read [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf) for information about instructional sub routine.
