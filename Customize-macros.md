@@ -1,4 +1,4 @@
-Some mechanisms of MY-BASIC could be customized with macros.
+Some mechanisms of MY-BASIC could be reconfigured by macros; some features could be disabled by macros as well, if you'd like to use a subset of MY-BASIC due to a program size or footprint reason.
 
 **MB_SIMPLE_ARRAY**
 
