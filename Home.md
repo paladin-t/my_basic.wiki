@@ -12,6 +12,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 * Code with MY-BASIC
 
+ * [Import another file](https://github.com/paladin-t/my_basic/wiki/Import-another-file)
+
  * [Module (namespace)](https://github.com/paladin-t/my_basic/wiki/Module-(namespace))
 
  * [Sub routine](https://github.com/paladin-t/my_basic/wiki/Sub-routine)
@@ -40,13 +42,15 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 * Customization
 
+ * [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros)
+
  * [Customize a memory allocator](https://github.com/paladin-t/my_basic/wiki/Customize-a-memory-allocator)
 
  * [Redirect PRINT and INPUT](https://github.com/paladin-t/my_basic/wiki/Redirect-PRINT-and-INPUT)
 
  * [Redefine int_t and real_t](https://github.com/paladin-t/my_basic/wiki/Redefine-int_t-and-real_t)
 
- * [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros)
+ * [Customize an importer](https://github.com/paladin-t/my_basic/wiki/Customize-an-importer)
 
 * [More scripting APIs](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs)
 
