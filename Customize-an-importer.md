@@ -8,4 +8,8 @@ The handler type `mb_import_handler_t` is defined as:
 
 	typedef int (* mb_import_handler_t)(struct mb_interpreter_t*, const char*);
 
-Assuming when coded as `import "somewhere"`, then the string argument will be passed with the second `const char*` parameter. A handler will be invoked during loading phase; you could do some class, routine, interface, etc. registration in a handler body.
+Assuming when coded as `import "somewhere"`, then the string argument will be passed with the second `const char*` parameter. A handler will be invoked during parsing pass; you could do some class, routine, interface, etc. registration in a handler body.
+
+Read the [Import another file](https://github.com/paladin-t/my_basic/wiki/Import-another-file) page to get information about how import another plain source code file.
+
+Read the [Module (namespace)](https://github.com/paladin-t/my_basic/wiki/Module-(namespace)) page to get information about import a module (using a namespace).
