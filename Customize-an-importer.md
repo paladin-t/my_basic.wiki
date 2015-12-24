@@ -1,0 +1,11 @@
+When using an `import` statement without the module (namespace) prefix, MY-BASIC tries to load a script source file in plain text format on disk as default. It's also able to customize an importer to make your own import algorithm. This is effective when you'd like to encrypt a part of your product.
+
+Use the following function to customize an importer:
+
+	int mb_set_import_handler(struct mb_interpreter_t* s, mb_import_handler_t h);
+
+The handler type `mb_import_handler_t` is defined as:
+
+	typedef int (* mb_import_handler_t)(struct mb_interpreter_t*, const char*);
+
+Assuming when coded as `import "somewhere"`, then the string argument will be passed with the second `const char*` parameter. A handler will be invoked during loading phase; you could do some class, routine, interface, etc. registration in a handler body.
