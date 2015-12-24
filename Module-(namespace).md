@@ -11,3 +11,7 @@ Use `mb_begin_module` to begin a module with a module name, all functions regist
 After that it's able to write `naming.foo()` to call the interface.
 
 Use IMPORT `@xxx` to import a module, and all symbols in that module could be used without the module prefix. Eg. after `import "@naming"`, it's able to use `foo()` for short.
+
+Read the [Import another file](https://github.com/paladin-t/my_basic/wiki/Import-another-file) page to get information about how import another plain source code file.
+
+Read the [Customize an importer](https://github.com/paladin-t/my_basic/wiki/Customize-an-importer) page to get information about how to customize an importer.
