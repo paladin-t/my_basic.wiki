@@ -56,11 +56,11 @@ This might cause some strange pointer accessing bugs with some compilers (eg. So
 
 **_WARING_AS_ERROR**
 
-Disabled by default.
+Defined as 0 by default.
 
-Enable this in `my_basic.c` to treat warnings as error, or they will be ignored silently.
+Define this macro as 1 in `my_basic.c` to treat warnings as error, or they will be ignored silently.
 
-Something like divide by zero, argument passing with unexpected type will trigger warnings.
+Something like divide by zero, wrong typed arguments passed will trigger warnings.
 
 **_HT_ARRAY_SIZE_DEFAULT**
 
