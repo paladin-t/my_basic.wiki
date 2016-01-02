@@ -51,3 +51,5 @@ In another file `stack_test.bas` write:
 	input
 
 Now it's able to reuse the `STACK` expediently.
+
+Read the [Use prototype based class](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class) page to get information about how to write prototype-based class.
