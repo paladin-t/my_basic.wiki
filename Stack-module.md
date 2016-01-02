@@ -17,6 +17,7 @@ Create a file named `stack.bas` and paste follow code:
 		def push(d)
 			n = new(node)
 			n.data = d
+
 			if top = nil then
 				top = n
 			else
@@ -29,6 +30,7 @@ Create a file named `stack.bas` and paste follow code:
 			if top = nil then
 				return nil
 			endif
+
 			n = top
 			top = top.link
 
