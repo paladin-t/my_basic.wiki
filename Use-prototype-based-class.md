@@ -20,3 +20,5 @@ The `GET` statement of the collection lib can be also applied to a class instanc
 
 	print get(foo, "A");   ' result the value of "A"
 	print get(foo, "FUN"); ' result the routine object
+
+Note the `GET` statement is only available when the `MB_ENABLE_COLLECTION_LIB` macro is defined. See [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros) for details.
