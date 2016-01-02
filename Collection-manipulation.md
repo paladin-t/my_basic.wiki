@@ -38,4 +38,4 @@ For example:
 		print get(it);
 	wend
 
-Read the [Stack module](https://github.com/paladin-t/my_basic/wiki/Stack-module) page to get information about how implement a stack collection.
+Read the [Stack module](https://github.com/paladin-t/my_basic/wiki/Stack-module) page to get information about how to implement a stack collection.
