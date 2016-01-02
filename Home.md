@@ -62,4 +62,6 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Miscellaneous module](https://github.com/paladin-t/my_basic/wiki/Miscellaneous-module)
 
+ * [Stack module](https://github.com/paladin-t/my_basic/wiki/Stack-module)
+
 * [FAQ](https://github.com/paladin-t/my_basic/wiki/FAQ)
