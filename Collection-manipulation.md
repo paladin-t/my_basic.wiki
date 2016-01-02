@@ -37,3 +37,5 @@ For example:
 	while move_next(it)
 		print get(it);
 	wend
+
+Read the [Stack module](https://github.com/paladin-t/my_basic/wiki/Stack-module) page to get information about how implement a stack collection.
