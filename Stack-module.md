@@ -36,7 +36,7 @@ Create a file named `stack.bas` and paste follow code:
 		enddef
 	endclass
 
-In another file `stack_test.bas` write:
+Then write in another file `stack_test.bas`:
 
 	import "stack.bas"
 
