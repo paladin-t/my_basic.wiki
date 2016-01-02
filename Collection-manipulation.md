@@ -10,7 +10,7 @@ PEEK | Peeks the value of a tail of a list
 INSERT | Inserts a value at a specific position of a list
 SORT | Sorts a list increasingly
 EXIST | Tells whether a list contains a specific value, or whether a dictionary contains a specific key
-GET | Returns the value of a specific index in a list, or the value of a specific key in a dictionary
+GET | Returns the value of a specific index in a list, or the value of a specific key in a dictionary; or a member of a class instance
 SET | Sets the value of a specific index in a list, or the value of a specific key in a dictionary
 REMOVE | Removes the element of a specific index in a list, or the element of a specific key in a dictionary
 CLEAR | Clears a list or a dictionary
