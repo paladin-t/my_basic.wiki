@@ -42,7 +42,7 @@ Describes how to deal with Real numbers after an expression is evaluated. Just l
 
 **MB_ENABLE_MODULE**
 
-Enabled by default. Compiles with module (namespace) support if this macro defined. Use `IMPORT “@xxx”` to import a module, and all symbols in that module could be used without the module prefix.
+Enabled by default. Compiles with module (namespace) support if this macro defined. Use `IMPORT "@xxx"` to import a module, and all symbols in that module could be used without the module prefix.
 
 **MB_ENABLE_CLASS**
 
