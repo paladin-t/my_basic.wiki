@@ -32,6 +32,10 @@ Enabled by default. MY-BASIC can tell where it goes in source code when an error
 
 Disable this to reduce some memory occupation. Only do this on memory sensitive systems.
 
+**MB_ENABLE_STACK_TRACE**
+
+Enabled by default. MY-BASIC will record stack frames including sub routines and native functions if this macro defined.
+
 **MB_ENABLE_UNICODE**
 
 Enabled by default. Compiles with UTF8 manipulation ability if this macro is defined, to handle UTF8 string properly with functions such as `LEN`, `LEFT`, `RIGHT`, `MID`, etc.
