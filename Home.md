@@ -18,6 +18,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Sub routine](https://github.com/paladin-t/my_basic/wiki/Sub-routine)
 
+ * [Lambda abstraction](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction)
+
 * Understanding data type system in MY-BASIC
 
  * [Collection manipulation](https://github.com/paladin-t/my_basic/wiki/Collection-manipulation)
