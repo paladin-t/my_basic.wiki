@@ -52,6 +52,10 @@ Enabled by default. Compiles with module (namespace) support if this macro defin
 
 Enabled by default. Compiles with class (prototype) support if this macro defined.
 
+**MB_ENABLE_LAMBDA**
+
+Enabled by default. Compiles with Lambda (anonymous function) support if this macro defined.
+
 **MB_COMPACT_MODE**
 
 Enabled by default. C `struct` may use a compact memory layout.
