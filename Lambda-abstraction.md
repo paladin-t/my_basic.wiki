@@ -7,7 +7,14 @@ A Lambda becomes a [closure](https://en.wikipedia.org/wiki/Closure_(computer_pro
 
 MY-BASIC has a full support for Lambda, including invokable as a value, higher order function, closure and currying, etc.
 
-A Lambda abstraction begins with a `LAMBDA` keyword.
+The lambda syntax in MY-BASIC is:
+
+	LAMBDA ::= lambda "(" PARAMETERS ")" "(" BODY ")"
+	PARAMETERS ::= variable { "," PARAMETERS }
+	BODY ::= STATEMENTS
+	STATEMENTS ::= statement \n STATEMENTS
+
+It begins with a `LAMBDA` keyword, and follows by a parameter list (with none or multiple parameter identifiers), and the lambda body. It's able to write multiple line statements in a lambda body, use the `RETURN` statement to return a value in the lambda body. Let's have a look at some short samples as follow.
 
 Simple invoke:
 
@@ -18,13 +25,16 @@ Return as a value:
 
 	def counter()
 		c = 0
+
 		return lambda (n)
 		(
 			c = c + n
 			print c;
 		)
 	enddef
+
 	acc = counter()
+
 	acc(1)
 	acc(2)
 
@@ -32,16 +42,21 @@ Higher order function:
 
 	def foo()
 		y = 1
+
 		return lambda (x, z) (return x + y + z)
 	enddef
+
 	l = foo()
+
 	print l(2, 3);
 
 Closure:
 
 	s = 0
+
 	def create_lambda()
 		v = 0
+
 		return lambda ()
 		(
 			v = v + 1
@@ -50,8 +65,10 @@ Closure:
 			print s;
 		)
 	enddef
+
 	a = create_lambda()
 	b = create_lambda()
+
 	a()
 	b()
 
@@ -60,11 +77,14 @@ Currying:
 	def divide(x, y)
 		return x / y
 	enddef
+
 	def divisor(d)
 		return lambda (x) (return divide(x, d))
 	enddef
+
 	half = divisor(2)
 	third = divisor(3)
+
 	print half(32); third(32);
 
 It's extraordinary neat to implement a `foreach` loop with lambda:
