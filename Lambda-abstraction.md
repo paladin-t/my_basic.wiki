@@ -9,9 +9,9 @@ MY-BASIC has a full support for Lambda, including invokable as a value, higher o
 
 The lambda syntax in MY-BASIC is:
 
-	LAMBDA ::= lambda "(" PARAMETERS ")" "(" BODY ")"
+	    LAMBDA ::= lambda "(" PARAMETERS ")" "(" BODY ")"
 	PARAMETERS ::= variable { "," PARAMETERS }
-	BODY ::= STATEMENTS
+	      BODY ::= STATEMENTS
 	STATEMENTS ::= statement \n STATEMENTS
 
 It begins with a `LAMBDA` keyword, and follows by a parameter list (with none or multiple parameter identifiers), and the lambda body. It's able to write multiple line statements in a lambda body, use the `RETURN` statement to return a value in the lambda body. Let's have a look at some short samples as follow.
