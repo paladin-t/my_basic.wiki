@@ -87,6 +87,27 @@ Currying:
 
 	print half(32); third(32);
 
+Fold:
+
+	def fold(lst, func, seed)
+		r = seed
+		l = clone(lst)
+		while len(l) <> 0
+			r = func(r, l(0))
+			remove(l, 0)
+		wend
+
+		return r
+	enddef
+
+	lst = list(2, 3, 4)
+	func = lambda (l, r) (return l + r)
+	ret = fold(lst, func, 0)
+	print ret;
+
+	d = dict(1, 2, 3, 4)
+	print d(1); d(3);
+
 It's extraordinary neat to implement a `foreach` loop with lambda:
 
 	def foreach(c, f)
@@ -102,3 +123,46 @@ It's extraordinary neat to implement a `foreach` loop with lambda:
 	l = list(1, 2, 3, 4)
 
 	foreach(l, f)
+
+It's also able to implement a list iterator in another way by using a lambda to memorize:
+
+	class my_list
+		var l = list()
+
+		var tail = "__TAIL__"
+
+		def push_back(i)
+			push(l, i)
+		enddef
+
+		def pop_back()
+			return pop(l)
+		enddef
+
+		def get_iterator()
+			it = iterator(l)
+
+			return lambda ()
+			(
+				if not move_next(it) then
+					return tail
+				endif
+
+				return get(it)
+			)
+		enddef
+	endclass
+
+	lst = new(my_list)
+	lst.push_back(1)
+	lst.push_back(2)
+	lst.push_back(3)
+	lst.push_back(4)
+
+	iter = lst.get_iterator()
+	do
+		item = iter()
+		if item <> lst.tail then
+			print item;
+		endif
+	until item = lst.tail
