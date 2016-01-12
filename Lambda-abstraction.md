@@ -108,6 +108,38 @@ Fold:
 	d = dict(1, 2, 3, 4)
 	print d(1); d(3);
 
+Lazy evaluation:
+
+	def fib(n)
+		t0 = 0
+		t1 = 0
+		i = 0
+		return lambda()
+		(
+			if i = 0 then
+				t = 1
+			else
+				t = t0 + t1
+			endif
+			t0 = t1
+			t1 = t
+			i = i + 1
+			if i > n then
+				return 0
+			endif
+
+			return t
+		)
+	enddef
+
+	f = fib(20)
+	do
+		n = f()
+		if n then
+			print n;
+		endif
+	until not n
+
 It's extraordinary neat to implement a `foreach` loop with lambda:
 
 	def foreach(c, f)
