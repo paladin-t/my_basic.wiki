@@ -105,9 +105,6 @@ Fold:
 	ret = fold(lst, func, 0)
 	print ret;
 
-	d = dict(1, 2, 3, 4)
-	print d(1); d(3);
-
 Lazy evaluation:
 
 	def fib(n)
