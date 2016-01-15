@@ -6,6 +6,10 @@ Enabled by default. An entire array uses a unified type mark, which means there 
 
 Disable this macro if you would like to store generic type values in an array including `int_t`, `real_t`, `usertype`, etc. Besides, array of `string` is still another type. Note non simple array requires extra memory to store type mark of each element.
 
+**MB_ENABLE_ARRAY_REF**
+
+Enabled by default. Compiles with referenced array if this macro defined, otherwise compiles as value type array.
+
 **MB_MAX_DIMENSION_COUNT**
 
 Defined as 4 by default. Change this to support arrays of bigger maximum dimensions.
@@ -47,6 +51,10 @@ Describes how to deal with Real numbers after an expression is evaluated. Just l
 **MB_ENABLE_MODULE**
 
 Enabled by default. Compiles with module (namespace) support if this macro defined. Use `IMPORT "@xxx"` to import a module, and all symbols in that module could be used without the module prefix.
+
+**MB_ENABLE_USERTYPE_REF**
+
+Enabled by default. Compiles with referenced usertype support if this macro defined.
 
 **MB_ENABLE_CLASS**
 
