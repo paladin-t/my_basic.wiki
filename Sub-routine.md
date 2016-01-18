@@ -4,6 +4,8 @@ It is recommended to break a program into small sub routines. Sub routines can r
 
 This document describes structured sub routine in MY-BASIC, read [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf) for information about instructional sub routine.
 
+**How to use**
+
 A sub routine begins with a `DEF` statement and ends with `ENDDEF`, you can add any numbers of parameters to a sub routine. It’s quite similar to call a sub routine with calling a scripting interface, note you need to write an explicit `CALL` statement, if you were calling a sub routine which was defined after the calling statement. A sub routine returns the value of the last expression back to its caller, or you may use an explicit `RETURN` statement. See below for example:
 
 	a = 1
@@ -25,4 +27,20 @@ A sub routine begins with a `DEF` statement and ends with `ENDDEF`, you can add 
  
 As you may see, a variable defined in a sub routine is only visible inside the local routine scope.
 
+**Tail recursion**
+
 MY-BASIC supports recursive sub routines and tail recursion optimization.
+
+**Variable arguments**
+
+We can't tell how many parameters does a routine have while defining it; MY-BASIC uses variable arguments for this case. Use the variable argument list symbol, with triple dots, in the parameter list of a routine to represent "more arguments"; or pass it to a routine to tell it to take as many as it does:
+
+	def foo(a, b, ...)
+		return a + " " + b + " " + ... + ...
+	enddef
+
+	def bar(...)
+		return foo(...)
+	enddef
+
+	print bar("Variable", "argument", "list", "...");
