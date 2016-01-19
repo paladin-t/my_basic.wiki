@@ -16,9 +16,7 @@ MY-BASIC supports [prototype-based](https://en.wikipedia.org/wiki/Prototype-base
 
 `Bar` will simply link `Foo` as a meta class. But `inst` will create a new clone of `Bar` and keep the `Foo` meta link.
 
-The `GET` statement of the collection lib can be also applied to a class instance to get a member of it. It results the value of a field variable or the routine object of a sub routine:
+The `GET` statement can be also applied to a class instance to get a member of it. It results the value of a field variable or the routine object of a sub routine:
 
 	print get(foo, "A");   ' result the value of "A"
 	print get(foo, "FUN"); ' result the routine object
-
-Note the `GET` statement is only available when the `MB_ENABLE_COLLECTION_LIB` macro is defined. See [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros) for details.
