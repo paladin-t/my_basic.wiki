@@ -33,7 +33,7 @@ MY-BASIC supports recursive sub routines and tail recursion optimization.
 
 **Variable arguments**
 
-We can't tell how many parameters does a routine have while defining it; MY-BASIC uses variable arguments for this case. Use the variable argument list symbol, with triple dots, in the parameter list of a routine to represent "more arguments"; or pass it to a routine to tell it to take as many as it does:
+We can't tell how many arguments will a routine receive while defining it sometimes; MY-BASIC uses variable arguments for this case. Use the variable argument list symbol, with triple dots, in the parameter list of a routine to represent "more arguments" can be received; or pass it to a routine to tell it to take as many as it does; the symbol `...` pops arguments literally when using it in a routine body:
 
 	def foo(a, b, ...)
 		return a + " " + b + " " + ... + ...
@@ -45,4 +45,14 @@ We can't tell how many parameters does a routine have while defining it; MY-BASI
 
 	print bar("Variable", "argument", "list", "...");
 
-Use the `LEN` statement to tell how many arguments are still there in a variable argument list as `LEN(...)`.
+Use the `LEN` statement to tell how many arguments are still there in a variable argument list as `LEN(...)`. We may write something like below to enumerate all arguments:
+
+	for i = 0 to len(...)
+		s = s + ...
+	next
+
+Or:
+
+	while len(...)
+		s = s + ...
+	wend
