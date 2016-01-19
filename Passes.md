@@ -1,4 +1,4 @@
-MY-BASIC is a two pass interpreter. A loading pass and a running pass comprise a complete interpretation procedure.
+MY-BASIC is a two passes interpreter. A loading pass and a running pass comprise a complete interpretation procedure.
 
 **Loading**
 
