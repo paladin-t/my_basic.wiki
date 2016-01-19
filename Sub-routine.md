@@ -44,3 +44,5 @@ We can't tell how many parameters does a routine have while defining it; MY-BASI
 	enddef
 
 	print bar("Variable", "argument", "list", "...");
+
+Use the `LEN` statement to tell how many arguments are still there in a variable argument list as `LEN(...)`.
