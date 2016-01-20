@@ -56,3 +56,11 @@ Or:
 	while len(...)
 		s = s + ...
 	wend
+
+Or:
+
+	t = ...
+	while type(t) <> type("unknown")
+		s = s + t
+		t = ...
+	wend
