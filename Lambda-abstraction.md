@@ -112,7 +112,7 @@ Lazy evaluation:
 		t1 = 0
 		i = 0
 
-		return lambda()
+		return lambda ()
 		(
 			if i = 0 then
 				t = 1
