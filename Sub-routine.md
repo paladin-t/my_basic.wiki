@@ -12,7 +12,7 @@ A sub routine begins with a `DEF` statement and ends with `ENDDEF`, you can add 
 	b = 0
 	def fun(d)
 		d = call bar(d)
-	sin(10)
+		sin(10)
 		return d ' try comment this line
 	enddef
 	def foo(b)
