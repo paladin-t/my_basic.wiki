@@ -1,0 +1,32 @@
+There are some essential meta methods which MY-BASIC would use for particular contexts. Assuming we got a class as below:
+
+	class cls
+	endclass
+
+	print clz;               ' a)
+	d = dict(clz, 1, clz, 2) ' b)
+
+It will just print the type name "CLASS" at a). The collections use the raw pointer to get hash code or compare two class instances. It's useful to let us to specify behavior of these usage. See the code below:
+
+	class clz
+		var v = 123
+
+		def tostring()
+			return "test"
+		enddef
+
+		def hash()
+			return v
+		enddef
+
+		def compare(o)
+			return v - o.v
+		enddef
+	endclass
+
+	print clz;               ' a)
+	d = dict(clz, 1, clz, 2) ' b)
+	l = list(clz, clz)
+	sort(l)                  ' c)
+
+The `PRINT` statement will try to use a `TOSTRING` method to serialize the text at a). And collections will use `HASH` and `COMPARE` methods to get a hash code or compare two elements to do a dictionary insertion or a list sorting.
