@@ -34,6 +34,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Define a class in C](https://github.com/paladin-t/my_basic/wiki/Define-a-class-in-C)
 
+ * [Meta methods](https://github.com/paladin-t/my_basic/wiki/Meta-methods)
+
 * Integration
 
  * [Link with MY-BASIC](https://github.com/paladin-t/my_basic/wiki/Link-with-MY_BASIC)
