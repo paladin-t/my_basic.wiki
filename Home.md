@@ -36,6 +36,10 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Meta methods](https://github.com/paladin-t/my_basic/wiki/Meta-methods)
 
+* Standalone shell
+
+ * [Extra functions](https://github.com/paladin-t/my_basic/wiki/Extra-functions)
+
 * Integration
 
  * [Link with MY-BASIC](https://github.com/paladin-t/my_basic/wiki/Link-with-MY_BASIC)
