@@ -47,7 +47,8 @@ We can't tell how many arguments will a routine receive while defining it someti
 
 Use the `LEN` statement to tell how many arguments are still there in a variable argument list as `LEN(...)`. We may write something like below to enumerate all arguments:
 
-	for i = 0 to len(...)
+	l = len(...)
+	for i = 1 to l
 		s = s + ...
 	next
 
