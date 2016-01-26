@@ -6,6 +6,12 @@ MY-BASIC contains severial utility functions which are not written inside the co
 
 Beeps once with the speaker. The simplest sample for writing a customized scripting interface function.
 
+**gc**
+
+`gc()`
+
+Tries to trigger garbage collection, and returns how much bytes collected.
+
 **now**
 
 `now()`/`now(FORMAT_STRING)`
