@@ -14,6 +14,8 @@
  * [Use prototype-based class](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class)
  * [Define a class in C](https://github.com/paladin-t/my_basic/wiki/Define-a-class-in-C)
  * [Meta methods](https://github.com/paladin-t/my_basic/wiki/Meta-methods)
+* Standalone shell
+ * [Extra functions](https://github.com/paladin-t/my_basic/wiki/Extra-functions)
 * Integration
  * [Link with MY-BASIC](https://github.com/paladin-t/my_basic/wiki/Link-with-MY_BASIC)
  * [Write a debugger](https://github.com/paladin-t/my_basic/wiki/Write-a-debugger)
