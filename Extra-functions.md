@@ -42,3 +42,9 @@ Sets importing directories.
 `ticks()`
 
 Gets the elapsed tick count since system bootup in millisecond.
+
+**trace**
+
+`trace()`
+
+Gets and prints the execution stack frames.
