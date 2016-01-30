@@ -47,4 +47,14 @@ Gets the elapsed tick count since system bootup in millisecond.
 
 `trace()`
 
-Gets and prints the execution stack frames.
+Gets and prints the execution stack frames. Assuming we got below:
+
+	def foo()
+		trace()
+	enddef
+	def bar()
+		foo()
+	enddef
+	bar()
+
+It would print `TRACE <- FOO <- BAR`.
