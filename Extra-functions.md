@@ -49,12 +49,15 @@ Gets the elapsed tick count since system bootup in millisecond.
 
 Gets and prints the execution stack frames. Assuming we got below:
 
-	def foo()
+	def fun()
 		trace()
+	enddef
+	def foo()
+		fun()
 	enddef
 	def bar()
 		foo()
 	enddef
 	bar()
 
-It would print `TRACE <- FOO <- BAR`.
+It would print top down `FUN <- FOO <- BAR`.
