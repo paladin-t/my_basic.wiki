@@ -37,6 +37,12 @@ Sets importing directories.
 
 `DIRS` are directory pathes separated by semicolons, eg. `"data;data/res;../data;../data/res"`.
 
+**sys**
+
+`sys(COMMAND)`
+
+Invokes a system command.
+
 **ticks**
 
 `ticks()`
