@@ -69,26 +69,6 @@ An `IIF` statement which evaluates the first argument and returns the second arg
 		return result;
 	}
 
-A `SYSTEM` statement which invokes a system command as below:
-
-	static int _system(struct mb_interpreter_t* s, void** l) {
-		int result = MB_FUNC_OK;
-		char* arg = 0;
-
-		mb_assert(s && l);
-
-		mb_check(mb_attempt_open_bracket(s, l));
-
-		mb_check(mb_pop_string(s, l, &arg));
-
-		mb_check(mb_attempt_close_bracket(s, l));
-
-		if(arg)
-			system(arg);
-
-		return result;
-	}
-
 A `SWAP` statement which swaps the value of two variables:
 
 	static int _swap(struct mb_interpreter_t* s, void** l) {
@@ -165,7 +145,6 @@ Register them:
 
 	mb_register_func(bas, "ASSERT", _assert);
 	mb_register_func(bas, "IIF", _iif);
-	mb_register_func(bas, "SYSTEM", _system);
 	mb_register_func(bas, "SWAP", _swap);
 	mb_register_func(bas, "MIN", _min);
 	mb_register_func(bas, "MAX", _max);
@@ -186,10 +165,6 @@ See the script usage below.
 	print iif(1, "succeed", "fail");
 	print iif(0.1, "succeed", "fail");
 	print iif("", "succeed", "fail");
-
-`SYSTEM` statement:
-
-	system("ls")
 
 `SWAP` statement:
 
