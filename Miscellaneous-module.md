@@ -1,6 +1,36 @@
 This is a demonstration about how to implement miscellaneous module with MY-BASIC.
 
-Add implementation functions. An `IIF` statement which evaluates the first argument and returns the second argument if it results true, otherwise returns the third one. This is similar to `?:` ternary operator in some other languages, see below:
+Add implementation functions. An `ASSERT` statement which evaluates an expression, and triggers an assertion if it results false, then terminates the execution; otherwise it continue execution:
+
+	static int _assert(struct mb_interpreter_t* s, void** l) {
+		int result = MB_FUNC_OK;
+		int_t val = 0;
+		char* msg = 0;
+
+		mb_check(mb_attempt_open_bracket(s, l));
+
+		mb_check(mb_pop_int(s, l, &val));
+
+		if(mb_has_arg(s, l)) {
+			mb_check(mb_pop_string(s, l, &msg));
+		}
+
+		mb_check(mb_attempt_close_bracket(s, l));
+
+		if(!val) {
+			if(msg) {
+				_printf("ASSERTION: %s.\n", msg);
+			} else {
+				_printf("ASSERTION.");
+			}
+
+			result = MB_FUNC_ERR;
+		}
+
+		return result;
+	}
+
+An `IIF` statement which evaluates the first argument and returns the second argument if it results true, otherwise returns the third one. This is similar to `?:` ternary operator in some other languages, see below:
 
 	static int _iif(struct mb_interpreter_t* s, void** l) {
 		int result = MB_FUNC_OK;
@@ -133,6 +163,7 @@ A pair of `MIN` and `MAX` functions which evaluate arguments and return a minimu
 
 Register them:
 
+	mb_register_func(bas, "ASSERT", _assert);
 	mb_register_func(bas, "IIF", _iif);
 	mb_register_func(bas, "SYSTEM", _system);
 	mb_register_func(bas, "SWAP", _swap);
@@ -140,6 +171,11 @@ Register them:
 	mb_register_func(bas, "MAX", _max);
 
 See the script usage below.
+
+`ASSERT` statement:
+
+	assert(true, "t")
+	assert(false, "f")
 
 `IIF` statement:
 
