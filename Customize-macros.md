@@ -66,7 +66,7 @@ Enabled by default. C `struct` may use a compact memory layout.
 
 This might cause some strange pointer accessing bugs with some compilers (eg. Some MCU compilers). Try disable this if you met any strange behaviours.
 
-**_WARING_AS_ERROR**
+**_WARNING_AS_ERROR**
 
 Defined as 0 by default.
 
