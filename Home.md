@@ -36,6 +36,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Meta methods](https://github.com/paladin-t/my_basic/wiki/Meta-methods)
 
+ * [Override operators](https://github.com/paladin-t/my_basic/wiki/Override-operators)
+
 * Standalone shell
 
  * [Extra functions](https://github.com/paladin-t/my_basic/wiki/Extra-functions)
