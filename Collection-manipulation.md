@@ -16,6 +16,7 @@ SET | Sets the value of a specific index in a list, or the value of a specific k
 REMOVE | Removes the element of a specific index in a list, or the element of a specific key in a dictionary
 CLEAR | Clears a list or a dictionary
 CLONE | Clones a collection, each element will be duplicated
+TO_ARRAY | Copies all elements from a list to an array
 ITERATOR | Gets an iterator of a list or a dictionary
 MOVE_NEXT | Moves an iterator to next position for a list or a dictionary
 
