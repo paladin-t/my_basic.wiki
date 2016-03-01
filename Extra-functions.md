@@ -29,6 +29,12 @@ None | Represent Www Mmm dd hh:mm:ss yyyy | Tue Jan 26 08:00:00 2016
 %R | 24-hour HH:MM time | 14:55
 More... | Refer to [strftime](http://www.cplusplus.com/reference/ctime/strftime/) |
 
+**os**
+
+`os()`
+
+Gets current OS name.
+
 **raise**
 
 `raise()`/`raise(ABORT_CODE)`
