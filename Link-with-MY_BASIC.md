@@ -10,7 +10,7 @@ Different compilers recognize different compilation attributes specified by comp
 
 **GCC**: refer to "[Visibility](https://gcc.gnu.org/wiki/Visibility)".
 
-**XCode**: refer to "[Controlling Symbol Visibility](https://developer.apple.com/library/mac/documentation/DeveloperTools/Conceptual/CppRuntimeEnv/Articles/SymbolVisibility.html)".
+**Xcode**: refer to "[Controlling Symbol Visibility](https://developer.apple.com/library/mac/documentation/DeveloperTools/Conceptual/CppRuntimeEnv/Articles/SymbolVisibility.html)".
 
 **Other compilers**: refer to guide document provided by compiler manufacturers.
 
