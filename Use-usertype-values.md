@@ -19,66 +19,70 @@ A referenced usertype is tagged with `MB_DT_USERTYPE_REF`. MY-BASIC uses Referen
 
 For instance I'll show how to use an integer pointer referenced usertype. It requires a few functions to get a referenced usertype work:
 
-	static void _unref(struct mb_interpreter_t* s, void* d) {
-		int* p = (int*)d;
-		mb_unrefvar(s);
+~~~~~~~~~~c
+static void _unref(struct mb_interpreter_t* s, void* d) {
+	int* p = (int*)d;
+	mb_unrefvar(s);
 
-		free(p);
-	}
+	free(p);
+}
 
-	static void* _clone(struct mb_interpreter_t* s, void* d) {
-		int* p = (int*)d;
-		int* q = (int*)malloc(sizeof(int));
-		mb_unrefvar(s);
+static void* _clone(struct mb_interpreter_t* s, void* d) {
+	int* p = (int*)d;
+	int* q = (int*)malloc(sizeof(int));
+	mb_unrefvar(s);
 
-		*q = *p;
+	*q = *p;
 
-		return q;
-	}
+	return q;
+}
 
-	static unsigned int _hash(struct mb_interpreter_t* s, void* d) {
-		int* p = (int*)d;
-		mb_unrefvar(s);
+static unsigned int _hash(struct mb_interpreter_t* s, void* d) {
+	int* p = (int*)d;
+	mb_unrefvar(s);
 
-		return (unsigned)*p;
-	}
+	return (unsigned)*p;
+}
 
-	static int _cmp(struct mb_interpreter_t* s, void* l, void* r) {
-		int* p = (int*)l;
-		int* q = (int*)r;
-		mb_unrefvar(s);
+static int _cmp(struct mb_interpreter_t* s, void* l, void* r) {
+	int* p = (int*)l;
+	int* q = (int*)r;
+	mb_unrefvar(s);
 
-		return *p - *q;
-	}
+	return *p - *q;
+}
 
-	static void _fmt(struct mb_interpreter_t* s, void* d, mb_print_func_t r) {
-		int* p = (int*)d;
-		mb_unrefvar(s);
+static void _fmt(struct mb_interpreter_t* s, void* d, mb_print_func_t r) {
+	int* p = (int*)d;
+	mb_unrefvar(s);
 
-		r("%d", *p);
-	}
+	r("%d", *p);
+}
+~~~~~~~~~~
 
 And a `ref_int` function which returns a referenced integer:
 
-	static int ref_int(struct mb_interpreter_t* s, void** l) {
-		int result = MB_FUNC_OK;
+~~~~~~~~~~c
+static int ref_int(struct mb_interpreter_t* s, void** l) {
+	int result = MB_FUNC_OK;
 
-		mb_assert(s && l);
+	mb_assert(s && l);
 
-		mb_check(mb_attempt_func_begin(s, l));
+	mb_check(mb_attempt_func_begin(s, l));
 
-		mb_check(mb_attempt_func_end(s, l));
+	mb_check(mb_attempt_func_end(s, l));
 
-		{
-			mb_value_t ret;
-			int* p = (int*)malloc(sizeof(int));
-			*p = 123;
-			mb_make_ref_value(s, p, &ret, _unref, _clone, _hash, _cmp, _fmt);
-			mb_ref_value(s, l, ret);
-			mb_check(mb_push_value(s, l, ret));
-		}
-
-		return result;
+	{
+		mb_value_t ret;
+		int* p = (int*)malloc(sizeof(int));
+		*p = 123;
+		mb_make_ref_value(s, p, &ret, _unref, _clone, _hash, _cmp, _fmt);
+		mb_ref_value(s, l, ret);
+		mb_check(mb_push_value(s, l, ret));
 	}
+
+	return result;
+}
+~~~~~~~~~~
 
 It uses the `_unref` to release the actual usertype, `_clone` to duplicate it when cloning to another collections, etc. `_hash`, `_cmp`, `_fmt` are optional to do hash and comparison for collections, to serialize in the `PRINT` statement, respectively.
