@@ -37,9 +37,7 @@ _exit:
 
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int _file_close(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	FILE* fp = 0;
@@ -61,9 +59,7 @@ static int _file_close(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int _file_peek(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	FILE* fp = 0;
@@ -92,9 +88,7 @@ _exit:
 
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int _file_poke(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	FILE* fp = 0;
@@ -119,9 +113,7 @@ static int _file_poke(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int _file_read(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	FILE* fp = 0;
@@ -161,9 +153,7 @@ static int _file_read(struct mb_interpreter_t* s, void** l) {
 _exit:
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int _file_read_line(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	FILE* fp = 0;
@@ -211,9 +201,7 @@ static int _file_read_line(struct mb_interpreter_t* s, void** l) {
 _exit:
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int _file_write(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	FILE* fp = 0;
@@ -261,9 +249,7 @@ _exit:
 
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int _file_write_line(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	FILE* fp = 0;
@@ -332,24 +318,24 @@ mb_register_func(bas, "FWRITE_LINE", _file_write_line);
 Script usage:
 
 ~~~~~~~~~~bas
-	f = fopen("file.txt", "w+")
+f = fopen("file.txt", "w+")
 
-	fwrite(f, "123")               ' write a string
-	fwrite(f, 10, 13)              ' write \n\r
-	fwrite_line(f, "hello world!") ' write a line
+fwrite(f, "123")               ' write a string
+fwrite(f, 10, 13)              ' write \n\r
+fwrite_line(f, "hello world!") ' write a line
 
-	print fpeek(f);
+print fpeek(f);
 
-	fpoke(f, 0)
+fpoke(f, 0)
 
-	s = fread(f, 3)                ' read a string length 3
-	n = fread(f)                   ' read a byte
-	r = fread(f)                   ' read another byte
-	l = fread_line(f)              ' read a line
+s = fread(f, 3)                ' read a string length 3
+n = fread(f)                   ' read a byte
+r = fread(f)                   ' read another byte
+l = fread_line(f)              ' read a line
 
-	print fpeek(f);
+print fpeek(f);
 
-	print s, n, r, l;              ' note byte print as int symbol
+print s, n, r, l;              ' note byte print as int symbol
 
-	fclose(f)
+fclose(f)
 ~~~~~~~~~~
