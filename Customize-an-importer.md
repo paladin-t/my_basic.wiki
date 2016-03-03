@@ -2,11 +2,15 @@ When using an `import` statement without the module (namespace) prefix, MY-BASIC
 
 Use the following function to customize an importer:
 
-	int mb_set_import_handler(struct mb_interpreter_t* s, mb_import_handler_t h);
+~~~~~~~~~~c
+int mb_set_import_handler(struct mb_interpreter_t* s, mb_import_handler_t h);
+~~~~~~~~~~
 
 The handler type `mb_import_handler_t` is defined as:
 
-	typedef int (* mb_import_handler_t)(struct mb_interpreter_t*, const char*);
+~~~~~~~~~~c
+typedef int (* mb_import_handler_t)(struct mb_interpreter_t*, const char*);
+~~~~~~~~~~
 
 Assuming when coded as `import "somewhere"`, then the string argument will be passed with the second `const char*` parameter. A handler will be invoked during parsing pass; you could do some class, routine, interface, etc. registration in a handler body.
 
