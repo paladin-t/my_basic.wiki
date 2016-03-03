@@ -1,42 +1,50 @@
 Include a header file to use variable argument list:
 
-	#include <stdarg.h>
+~~~~~~~~~~c
+#include <stdarg.h>
+~~~~~~~~~~
 
 Customizable print handler:
 
-	int my_print(const char* fmt, ...) {
-		char buf[1024];
-		va_list argptr;
+~~~~~~~~~~c
+int my_print(const char* fmt, ...) {
+	char buf[1024];
+	va_list argptr;
 
-		va_start(argptr, fmt);
+	va_start(argptr, fmt);
 
-		vsnprintf(buf, sizeof(buf), fmt, argptr);
+	vsnprintf(buf, sizeof(buf), fmt, argptr);
 
-		va_end(argptr);
+	va_end(argptr);
 
-		printf(buf); // Change me
+	printf(buf); // Change me
 
-		return MB_FUNC_OK;
-	}
+	return MB_FUNC_OK;
+}
+~~~~~~~~~~
 
 Customizable input handler:
 
-	int my_input(char* buf, int s) {
-		int result = 0;
-		if(fgets(buf, s, stdin) == 0) { // Change me
-			fprintf(stderr, "Error reading.\n");
-			exit(1);
-		}
-		result = (int)strlen(buf);
-		if(buf[result - 1] == '\n')
-			buf[result - 1] = '\0';
-
-		return result;
+~~~~~~~~~~c
+int my_input(char* buf, int s) {
+	int result = 0;
+	if(fgets(buf, s, stdin) == 0) { // Change me
+		fprintf(stderr, "Error reading.\n");
+		exit(1);
 	}
+	result = (int)strlen(buf);
+	if(buf[result - 1] == '\n')
+		buf[result - 1] = '\0';
+
+	return result;
+}
+~~~~~~~~~~
 
 Register handlers to an interpreter:
 
-	mb_set_printer(bas, my_print);
-	mb_set_inputer(bas, my_input);
+~~~~~~~~~~c
+mb_set_printer(bas, my_print);
+mb_set_inputer(bas, my_input);
+~~~~~~~~~~
 
 Now your printer and inputer handlers would be invoked instead the standard ones.
