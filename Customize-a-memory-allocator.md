@@ -4,15 +4,21 @@ The memory is limited in embedded systems which can run for years and cause a se
 
 An allocator need to be in form of:
 
-	typedef char* (* mb_memory_allocate_func_t)(unsigned s);
+~~~~~~~~~~c
+typedef char* (* mb_memory_allocate_func_t)(unsigned s);
+~~~~~~~~~~
 
 And a freer:
 
-	typedef void (* mb_memory_free_func_t)(char* p);
+~~~~~~~~~~c
+typedef void (* mb_memory_free_func_t)(char* p);
+~~~~~~~~~~
 
 Then you could tell MY-BASIC to use them globally instead of standard `malloc` and `free` by:
 
-	MBAPI int mb_set_memory_manager(mb_memory_allocate_func_t a, mb_memory_free_func_t f);
+~~~~~~~~~~c
+MBAPI int mb_set_memory_manager(mb_memory_allocate_func_t a, mb_memory_free_func_t f);
+~~~~~~~~~~
 
 Note the functors only affect allocation inside `my_basic.c`, that is to say `main.c` still uses the raw allocator.
 
@@ -24,22 +30,24 @@ There are four functions in this implementation as a tutorial: `_open_mem_pool` 
 
 A typical workflow may looks like below:
 
-	_open_mem_pool(); // Open it
+~~~~~~~~~~c
+_open_mem_pool(); // Open it
 
-	mb_set_memory_manager(_pop_mem, _push_mem); // Register them
+mb_set_memory_manager(_pop_mem, _push_mem); // Register them
 	
-	{
-		mb_init();
+{
+	mb_init();
 
-		mb_open(&bas);
+	mb_open(&bas);
 		
-		// Other deals with MY-BASIC
+	// Other deals with MY-BASIC
 		
-		mb_close(&bas);
+	mb_close(&bas);
 
-		mb_dispose();
-	}
+	mb_dispose();
+}
 
-	_close_mem_pool(); // Finished
+_close_mem_pool(); // Finished
+~~~~~~~~~~
 
 Strictly speaking, the tutorial pool doesn't guarantee to allocate continuous address memory, it is an object pool other than a memory pool, which pops a free chunk of memory with an expected size to user, and pushes it to the stack back when user frees it instead of freeing it to system. This could be a good start if you would like to implement your own memory pool algorithm optimized for a specific system.
