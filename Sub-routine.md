@@ -8,22 +8,30 @@ This document describes structured sub routine in MY-BASIC, read [MY-BASIC Quick
 
 A sub routine begins with a `DEF` statement and ends with `ENDDEF`, you can add any numbers of parameters to a sub routine. It’s quite similar to call a sub routine with calling a scripting interface, note you need to write an explicit `CALL` statement, if you were calling a sub routine which was defined after the calling statement. A sub routine returns the value of the last expression back to its caller, or you may use an explicit `RETURN` statement. See below for example:
 
-	a = 1
-	b = 0
-	def fun(d)
-		d = call bar(d)
-		sin(10)
-		return d ' try comment this line
-	enddef
-	def foo(b)
-		a = 2
-		return a + b
-	enddef
-	def bar(c)
-		return foo(c)
-	enddef
-	r = fun(2 * 5)
-	print r; a; b; c;
+~~~~~~~~~~bas
+a = 1
+b = 0
+
+def fun(d)
+	d = call bar(d)
+	sin(10)
+
+	return d ' try comment this line
+enddef
+
+def foo(b)
+	a = 2
+
+	return a + b
+enddef
+
+def bar(c)
+	return foo(c)
+enddef
+
+r = fun(2 * 5)
+print r; a; b; c;
+~~~~~~~~~~
  
 As you may see, a variable defined in a sub routine is only visible inside the local routine scope.
 
@@ -35,33 +43,41 @@ MY-BASIC supports recursive sub routines and tail recursion optimization.
 
 We can't tell how many arguments will a routine receive while defining it sometimes; MY-BASIC uses variable arguments for this case. Use the variable argument list symbol, with triple dots, in the parameter list of a routine to represent "more arguments" can be received; or pass it to a routine to tell it to take as many as it does; the symbol `...` pops arguments literally when using it in a routine body:
 
-	def foo(a, b, ...)
-		return a + " " + b + " " + ... + ...
-	enddef
+~~~~~~~~~~bas
+def foo(a, b, ...)
+	return a + " " + b + " " + ... + ...
+enddef
 
-	def bar(...)
-		return foo(...)
-	enddef
+def bar(...)
+	return foo(...)
+enddef
 
-	print bar("Variable", "argument", "list", "...");
+print bar("Variable", "argument", "list", "...");
+~~~~~~~~~~
 
 Use the `LEN` statement to tell how many arguments are still there in a variable argument list as `LEN(...)`. We may write something like below to enumerate all arguments:
 
-	l = len(...)
-	for i = 1 to l
-		s = s + ...
-	next
+~~~~~~~~~~bas
+l = len(...)
+for i = 1 to l
+	s = s + ...
+next
+~~~~~~~~~~
 
 Or:
 
-	while len(...)
-		s = s + ...
-	wend
+~~~~~~~~~~bas
+while len(...)
+	s = s + ...
+wend
+~~~~~~~~~~
 
 Or:
 
+~~~~~~~~~~bas
+t = ...
+while type(t) <> type("unknown")
+	s = s + t
 	t = ...
-	while type(t) <> type("unknown")
-		s = s + t
-		t = ...
-	wend
+wend
+~~~~~~~~~~
