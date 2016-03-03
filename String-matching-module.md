@@ -148,19 +148,19 @@ _exit:
 Register them:
 
 ~~~~~~~~~~c
-	mb_register_func(bas, "FIND", _find);
-	mb_register_func(bas, "WILDCARD_FIND", _wildcard_find);
+mb_register_func(bas, "FIND", _find);
+mb_register_func(bas, "WILDCARD_FIND", _wildcard_find);
 ~~~~~~~~~~
 
 The `FIND` function accepts parameters in "(text, pattern, [begin index])". The `WILDCARD_FIND` function accepts "(text, pattern)", and the pattern allows both `?` for single character placeholder and `*` for none or multiple character placeholder. See the script usage below:
 
 ~~~~~~~~~~bas
-	print find("aabbccddaabb", "aabb");             ' search from the beginning, result 0
-	print find("aabbccddaabb", "aabb", 1);          ' search from index 1, results 8
-	print find("aabbccddaabb", "bbaa");             ' result -1
-	print wildcard_find("aabbccddaabb", "?a?b?c*"); ' result 1
-	print wildcard_find("aabbccddaabb", "a*b*a*b"); ' result 1
-	print wildcard_find("aabbccddaabb", "abcd");    ' result 0
+print find("aabbccddaabb", "aabb");             ' search from the beginning, result 0
+print find("aabbccddaabb", "aabb", 1);          ' search from index 1, results 8
+print find("aabbccddaabb", "bbaa");             ' result -1
+print wildcard_find("aabbccddaabb", "?a?b?c*"); ' result 1
+print wildcard_find("aabbccddaabb", "a*b*a*b"); ' result 1
+print wildcard_find("aabbccddaabb", "abcd");    ' result 0
 ~~~~~~~~~~
 
 **References**
