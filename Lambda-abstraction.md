@@ -18,181 +18,199 @@ It begins with a `LAMBDA` keyword, and follows by a parameter list (with none or
 
 Simple invoke:
 
-	f = lambda (x, y) (return x * x + y * y)
-	print f(3, 4);
+~~~~~~~~~~bas
+f = lambda (x, y) (return x * x + y * y)
+print f(3, 4);
+~~~~~~~~~~
 
 Return as a value:
 
-	def counter()
-		c = 0
+~~~~~~~~~~bas
+def counter()
+	c = 0
 
-		return lambda (n)
-		(
-			c = c + n
-			print c;
-		)
-	enddef
+	return lambda (n)
+	(
+		c = c + n
+		print c;
+	)
+enddef
 
-	acc = counter()
+acc = counter()
 
-	acc(1)
-	acc(2)
+acc(1)
+acc(2)
+~~~~~~~~~~
 
 Higher order function:
 
-	def foo()
-		y = 1
+~~~~~~~~~~bas
+def foo()
+	y = 1
 
-		return lambda (x, z) (return x + y + z)
-	enddef
+	return lambda (x, z) (return x + y + z)
+enddef
 
-	l = foo()
+l = foo()
 
-	print l(2, 3);
+print l(2, 3);
+~~~~~~~~~~
 
 Closure:
 
-	s = 0
+~~~~~~~~~~bas
+s = 0
 
-	def create_lambda()
-		v = 0
+def create_lambda()
+	v = 0
 
-		return lambda ()
-		(
-			v = v + 1
-			s = s + 1
-			print v;
-			print s;
-		)
-	enddef
+	return lambda ()
+	(
+		v = v + 1
+		s = s + 1
+		print v;
+		print s;
+	)
+enddef
 
-	a = create_lambda()
-	b = create_lambda()
+a = create_lambda()
+b = create_lambda()
 
-	a()
-	b()
+a()
+b()
+~~~~~~~~~~
 
 Currying:
 
-	def divide(x, y)
-		return x / y
-	enddef
+~~~~~~~~~~bas
+def divide(x, y)
+	return x / y
+enddef
 
-	def divisor(d)
-		return lambda (x) (return divide(x, d))
-	enddef
+def divisor(d)
+	return lambda (x) (return divide(x, d))
+enddef
 
-	half = divisor(2)
-	third = divisor(3)
+half = divisor(2)
+third = divisor(3)
 
-	print half(32); third(32);
+print half(32); third(32);
+~~~~~~~~~~
 
 Fold:
 
-	def fold(lst, func, seed)
-		r = seed
-		l = clone(lst)
-		while len(l) <> 0
-			r = func(r, l(0))
-			remove(l, 0)
-		wend
+~~~~~~~~~~bas
+def fold(lst, func, seed)
+	r = seed
+	l = clone(lst)
+	while len(l) <> 0
+		r = func(r, l(0))
+		remove(l, 0)
+	wend
 
-		return r
-	enddef
+	return r
+enddef
 
-	lst = list(2, 3, 4)
-	func = lambda (l, r) (return l + r)
-	ret = fold(lst, func, 0)
-	print ret;
+lst = list(2, 3, 4)
+func = lambda (l, r) (return l + r)
+ret = fold(lst, func, 0)
+print ret;
+~~~~~~~~~~
 
 Lazy evaluation:
 
-	def fib(n)
-		t0 = 0
-		t1 = 0
-		i = 0
+~~~~~~~~~~bas
+def fib(n)
+	t0 = 0
+	t1 = 0
+	i = 0
 
-		return lambda ()
-		(
-			if i = 0 then
-				t = 1
-			else
-				t = t0 + t1
-			endif
-			t0 = t1
-			t1 = t
-			i = i + 1
-			if i > n then
-				return 0
-			endif
-
-			return t
-		)
-	enddef
-
-	f = fib(20)
-	do
-		n = f()
-		if n then
-			print n;
+	return lambda ()
+	(
+		if i = 0 then
+			t = 1
+		else
+			t = t0 + t1
 		endif
-	until not n
+		t0 = t1
+		t1 = t
+		i = i + 1
+		if i > n then
+			return 0
+		endif
+
+		return t
+	)
+enddef
+
+f = fib(20)
+do
+	n = f()
+	if n then
+		print n;
+	endif
+until not n
+~~~~~~~~~~
 
 It's extraordinary neat to implement a `foreach` loop with lambda:
 
-	def foreach(c, f)
-		it = iterator(c)
-		while move_next(it)
-			item = get(it)
-			f(item)
-		wend
-	enddef
+~~~~~~~~~~bas
+def foreach(c, f)
+	it = iterator(c)
+	while move_next(it)
+		item = get(it)
+		f(item)
+	wend
+enddef
 
-	f = lambda (i) (print i;)
+f = lambda (i) (print i;)
 
-	l = list(1, 2, 3, 4)
+l = list(1, 2, 3, 4)
 
-	foreach(l, f)
+foreach(l, f)
+~~~~~~~~~~
 
 It's also able to implement a list iterator in another way by using a lambda to memorize:
 
-	class my_list
-		var l = list()
+~~~~~~~~~~bas
+class my_list
+	var l = list()
 
-		var tail = "__TAIL__"
+	var tail = "__TAIL__"
 
-		def push_back(i)
-			push(l, i)
-		enddef
+	def push_back(i)
+		push(l, i)
+	enddef
 
-		def pop_back()
-			return pop(l)
-		enddef
+	def pop_back()
+		return pop(l)
+	enddef
 
-		def get_iterator()
-			it = iterator(l)
+	def get_iterator()
+		it = iterator(l)
 
-			return lambda ()
-			(
-				if not move_next(it) then
-					return tail
-				endif
+		return lambda ()
+		(
+			if not move_next(it) then
+				return tail
+			endif
 
-				return get(it)
-			)
-		enddef
-	endclass
+			return get(it)
+		)
+	enddef
+endclass
 
-	lst = new(my_list)
-	lst.push_back(1)
-	lst.push_back(2)
-	lst.push_back(3)
-	lst.push_back(4)
+lst = new(my_list)
+lst.push_back(1)
+lst.push_back(2)
+lst.push_back(3)
+lst.push_back(4)
 
-	iter = lst.get_iterator()
-	do
-		item = iter()
-		if item <> lst.tail then
-			print item;
-		endif
-	until item = lst.tail
+iter = lst.get_iterator()
+do
+	item = iter()
+	if item <> lst.tail then
+		print item;
+	endif
+until item = lst.tail
+~~~~~~~~~~
