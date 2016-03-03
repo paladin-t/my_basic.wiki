@@ -21,9 +21,7 @@ static int bit_and(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int bit_or(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
@@ -42,9 +40,7 @@ static int bit_or(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int bit_not(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
@@ -61,9 +57,7 @@ static int bit_not(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int bit_xor(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
@@ -82,9 +76,7 @@ static int bit_xor(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int bit_lshift(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
@@ -103,9 +95,7 @@ static int bit_lshift(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
 
-~~~~~~~~~~c
 static int bit_rshift(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
