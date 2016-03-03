@@ -28,16 +28,18 @@ LEN | Get element count of a collection
 
 For example:
 
-	l = list(1, 2, 3, 4)
-	set(l, 1, “b”)
-	print exist(l, 2); pop(l); peek(l); len(l);
+~~~~~~~~~~bas
+l = list(1, 2, 3, 4)
+set(l, 1, “b”)
+print exist(l, 2); pop(l); peek(l); len(l);
 
-	d = dict(1, “one”, 2, “two”)
-	set(d, 3, “three”)
-	print len(d)
-	it = iterator(d)
-	while move_next(it)
-		print get(it);
-	wend
+d = dict(1, “one”, 2, “two”)
+set(d, 3, “three”)
+print len(d)
+it = iterator(d)
+while move_next(it)
+	print get(it);
+wend
+~~~~~~~~~~
 
 Read the [Stack module](https://github.com/paladin-t/my_basic/wiki/Stack-module) page to get information about how to implement a stack collection.
