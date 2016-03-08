@@ -18,6 +18,26 @@ Defined as 4 by default. Change this to support arrays of bigger maximum dimensi
 
 Enabled by default. Compiles including `LIST` and `DICT` libraries if this macro is defined.
 
+**MB_ENABLE_USERTYPE_REF**
+
+Enabled by default. Compiles with referenced usertype support if this macro defined.
+
+**MB_ENABLE_CLASS**
+
+Enabled by default. Compiles with class (prototype) support if this macro defined.
+
+**MB_ENABLE_LAMBDA**
+
+Enabled by default. Compiles with Lambda (anonymous function) support if this macro defined.
+
+**MB_ENABLE_MODULE**
+
+Enabled by default. Compiles with module (namespace) support if this macro defined. Use `IMPORT "@xxx"` to import a module, and all symbols in that module could be used without the module prefix.
+
+**MB_ENABLE_UNICODE**
+
+Enabled by default. Compiles with UTF8 manipulation ability if this macro is defined, to handle UTF8 string properly with functions such as `LEN`, `LEFT`, `RIGHT`, `MID`, etc.
+
 **MB_GC_GARBAGE_THRESHOLD**
 
 Defined as 16 by default. It will trigger a sweep-collect GC cycle when such number of deallocation occurred.
@@ -36,29 +56,9 @@ Disable this to reduce some memory occupation. Only do this on memory sensitive 
 
 Enabled by default. MY-BASIC will record stack frames including sub routines and native functions if this macro defined.
 
-**MB_ENABLE_UNICODE**
-
-Enabled by default. Compiles with UTF8 manipulation ability if this macro is defined, to handle UTF8 string properly with functions such as `LEN`, `LEFT`, `RIGHT`, `MID`, etc.
-
 **MB_CONVERT_TO_INT_LEVEL**
 
 Describes how to deal with Real numbers after an expression is evaluated. Just leave it a Real if it’s defined as `MB_CONVERT_TO_INT_LEVEL_NONE`; otherwise try to convert it to an Integer if it doesn’t contains decimal part if it’s defined as `MB_CONVERT_TO_INT_LEVEL_ALL`. Also you could use the `mb_convert_to_int_if_posible` macro to deal with an `mb_value_t` in your own scripting interface functions.
-
-**MB_ENABLE_MODULE**
-
-Enabled by default. Compiles with module (namespace) support if this macro defined. Use `IMPORT "@xxx"` to import a module, and all symbols in that module could be used without the module prefix.
-
-**MB_ENABLE_USERTYPE_REF**
-
-Enabled by default. Compiles with referenced usertype support if this macro defined.
-
-**MB_ENABLE_CLASS**
-
-Enabled by default. Compiles with class (prototype) support if this macro defined.
-
-**MB_ENABLE_LAMBDA**
-
-Enabled by default. Compiles with Lambda (anonymous function) support if this macro defined.
 
 **MB_COMPACT_MODE**
 
