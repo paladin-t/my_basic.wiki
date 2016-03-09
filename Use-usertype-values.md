@@ -82,7 +82,6 @@ static int ref_int(struct mb_interpreter_t* s, void** l) {
 		int* p = (int*)malloc(sizeof(int));
 		*p = 123;
 		mb_make_ref_value(s, p, &ret, _unref, _clone, _hash, _cmp, _fmt);
-		mb_ref_value(s, l, ret);
 		mb_check(mb_push_value(s, l, ret));
 	}
 
