@@ -10,12 +10,16 @@ And associated functions:
 
 ~~~~~~~~~~c
 static void _dtor_func(struct mb_interpreter_t* s, void* f) {
+	mb_assert(s);
+
 	free(f);
 }
 
 static void* _clone_func(struct mb_interpreter_t* s, void* f) {
 	_foo_t* ret = (_foo_t*)malloc(sizeof(_foo_t));
 	_foo_t* foo = (_foo_t*)f;
+
+	mb_assert(s);
 
 	ret->test = foo->test;
 
