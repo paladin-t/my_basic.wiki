@@ -22,7 +22,8 @@ For instance I'll show how to use an integer pointer referenced usertype. It req
 ~~~~~~~~~~c
 static void _unref(struct mb_interpreter_t* s, void* d) {
 	int* p = (int*)d;
-	mb_unrefvar(s);
+
+	mb_assert(s);
 
 	free(p);
 }
@@ -30,7 +31,8 @@ static void _unref(struct mb_interpreter_t* s, void* d) {
 static void* _clone(struct mb_interpreter_t* s, void* d) {
 	int* p = (int*)d;
 	int* q = (int*)malloc(sizeof(int));
-	mb_unrefvar(s);
+
+	mb_assert(s);
 
 	*q = *p;
 
@@ -39,7 +41,8 @@ static void* _clone(struct mb_interpreter_t* s, void* d) {
 
 static unsigned int _hash(struct mb_interpreter_t* s, void* d) {
 	int* p = (int*)d;
-	mb_unrefvar(s);
+
+	mb_assert(s);
 
 	return (unsigned)*p;
 }
@@ -47,14 +50,16 @@ static unsigned int _hash(struct mb_interpreter_t* s, void* d) {
 static int _cmp(struct mb_interpreter_t* s, void* l, void* r) {
 	int* p = (int*)l;
 	int* q = (int*)r;
-	mb_unrefvar(s);
+
+	mb_assert(s);
 
 	return *p - *q;
 }
 
 static void _fmt(struct mb_interpreter_t* s, void* d, mb_print_func_t r) {
 	int* p = (int*)d;
-	mb_unrefvar(s);
+
+	mb_assert(s);
 
 	r("%d", *p);
 }
