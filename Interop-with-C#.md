@@ -1,4 +1,4 @@
-This is a sample to represent how to interop MY-BASIC with C#. First of all we need to make a C# declaration as:
+This is a sample to represent how to interop MY-BASIC with C#. I assume you already know how to compile MY-BASIC to a shared library, we will need to specify the library name later. First of all we need to make a C# declaration as:
 
 ~~~~~~~~~~cs
 using System;
@@ -58,8 +58,6 @@ namespace script
 		[DllImport(LIB_NAME)]
 		public static extern int mb_push_real(IntPtr s, ref IntPtr l, real_t val);
 		[DllImport(LIB_NAME)]
-		public static extern int mb_push_string(IntPtr s, ref IntPtr l, string val);
-		[DllImport(LIB_NAME)]
 		public static extern int mb_push_usertype(IntPtr s, ref IntPtr l, IntPtr val);
 
 		[DllImport(LIB_NAME)]
@@ -102,7 +100,7 @@ System.IntPtr bas;
 script.my_basic.mb_init();
 script.my_basic.mb_open(out bas);
 script.my_basic.mb_register_func(bas, "FOO", foo);
-script.my_basic.mb_load_string(bas, "print foo(22, 7);", 1);
+script.my_basic.mb_load_string(bas, "print foo(22, 7);");
 script.my_basic.mb_run(bas);
 script.my_basic.mb_close(out bas);
 script.my_basic.mb_dispose();
