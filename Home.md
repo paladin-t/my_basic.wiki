@@ -50,6 +50,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Callback](https://github.com/paladin-t/my_basic/wiki/Callback)
 
+ * [Interop with C#](https://github.com/paladin-t/my_basic/wiki/Interop-with-C%23)
+
 * Customization
 
  * [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros)
