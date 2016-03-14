@@ -3,9 +3,9 @@ This is a sample to represent how to interop MY-BASIC with C#. I assume you alre
 ~~~~~~~~~~cs
 using System;
 using System.Runtime.InteropServices;
+using bool_t = System.Int32;
 using int_t = System.Int32;
 using real_t = System.Single;
-using bool_t = System.Int32;
 
 namespace script
 {
@@ -21,50 +21,50 @@ namespace script
 		[UnmanagedFunctionPointer(CallingConvention.Cdecl)]
 		public delegate int mb_func_t(IntPtr s, ref IntPtr l);
 
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_init();
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_dispose();
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_open(out IntPtr s);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_close(out IntPtr s);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_reset(out IntPtr s, bool_t clrf = FALSE);
 
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_register_func(IntPtr s, string n, [MarshalAs(UnmanagedType.FunctionPtr)]mb_func_t f);
 
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_attempt_func_begin(IntPtr s, ref IntPtr l);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_attempt_func_end(IntPtr s, ref IntPtr l);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_attempt_open_bracket(IntPtr s, ref IntPtr l);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_attempt_close_bracket(IntPtr s, ref IntPtr l);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_has_arg(IntPtr s, ref IntPtr l);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_pop_int(IntPtr s, ref IntPtr l, out int_t val);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_pop_real(IntPtr s, ref IntPtr l, out real_t val);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_pop_string(IntPtr s, ref IntPtr l, out string val);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_pop_usertype(IntPtr s, ref IntPtr l, out IntPtr val);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_push_int(IntPtr s, ref IntPtr l, int_t val);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_push_real(IntPtr s, ref IntPtr l, real_t val);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_push_usertype(IntPtr s, ref IntPtr l, IntPtr val);
 
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_load_string(IntPtr s, string l, bool_t reset = TRUE);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_load_file(IntPtr s, string f);
-		[DllImport(LIB_NAME)]
+		[DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
 		public static extern int mb_run(IntPtr s);
 	}
 }
