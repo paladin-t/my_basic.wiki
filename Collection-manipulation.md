@@ -45,7 +45,7 @@ wend
 It's able to implement other collection functions with these facilities, for example a `reverse` function as follow:
 
 ~~~~~~~~~~bas
-def reverse(l)
+def reversed(l)
 	if not l is type("list") then
 		return nil
 	endif
