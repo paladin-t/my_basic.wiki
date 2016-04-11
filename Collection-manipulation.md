@@ -42,4 +42,21 @@ while move_next(it)
 wend
 ~~~~~~~~~~
 
+It's able to implement other collection functions with these facilities, for example a `reverse` function as follow:
+
+~~~~~~~~~~bas
+def reverse(l)
+	if not l is type("list") then
+		return nil
+	endif
+
+	ret = list()
+	while len(l) <> 0
+		push(ret, pop(l))
+	wend
+
+	return ret
+enddef
+~~~~~~~~~~
+
 Read the [Stack module](https://github.com/paladin-t/my_basic/wiki/Stack-module) page to get information about how to implement a stack collection.
