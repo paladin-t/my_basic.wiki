@@ -38,7 +38,7 @@
 
 *Q: How could I use MY-BASIC as a standalone interpreter?*
 
-*A:* A compiled binary for Windows and OS X is available in the [output](https://github.com/paladin-t/my_basic/tree/master/output) folder. It would be easy to compile the source code directly to get a standalone interpreter for your own platform.
+*A:* A compiled binary for Windows and MacOS is available in the [output](https://github.com/paladin-t/my_basic/tree/master/output) folder. It would be easy to compile the source code directly to get a standalone interpreter for your own platform.
 
 *Q: How could I use MY-BASIC as an embedded scripting language?*
 
