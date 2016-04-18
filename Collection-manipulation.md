@@ -59,4 +59,35 @@ def reversed(l)
 enddef
 ~~~~~~~~~~
 
+CAR and CDR as well:
+
+~~~~~~~~~~bas
+def car(l)
+	if not (l is type("list")) then
+		return nil
+	endif
+
+	if len(l) = 0 then
+		return nil
+	endif
+
+	return l(0)
+enddef
+
+def cdr(l)
+	if not (l is type("list")) then
+		return nil
+	endif
+
+	if len(l) = 0 then
+		return nil
+	endif
+
+	ret = clone(l)
+	remove(ret, 0)
+
+	return ret
+enddef
+~~~~~~~~~~
+
 Read the [Stack module](https://github.com/paladin-t/my_basic/wiki/Stack-module) page to get information about how to implement a stack collection.
