@@ -3,10 +3,10 @@ There are some essential meta methods which MY-BASIC would use for particular co
 ~~~~~~~~~~bas
 class cls
 endclass
-~~~~~~~~~~
 
 print clz;               ' a)
 d = dict(clz, 1, clz, 2) ' b)
+~~~~~~~~~~
 
 It will just print the type name "CLASS" at a). The collections use the raw pointer to get hash code or compare two class instances. It's useful to let us to specify behavior of these usage. See the code below:
 
