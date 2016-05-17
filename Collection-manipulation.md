@@ -59,7 +59,7 @@ def reversed(l)
 enddef
 ~~~~~~~~~~
 
-CAR and CDR as well:
+`car` and `cdr` as well:
 
 ~~~~~~~~~~bas
 def car(l)
@@ -85,6 +85,23 @@ def cdr(l)
 
 	ret = clone(l)
 	remove(ret, 0)
+
+	return ret
+enddef
+~~~~~~~~~~
+
+A `join` function:
+
+~~~~~~~~~~bas
+def join(lst, sep)
+	ret = ""
+	l = len(lst)
+	for i = 0 to l - 1
+		ret = ret + lst(i)
+		if i <> l - 1 then
+			ret = ret + sep
+		endif
+	next
 
 	return ret
 enddef
