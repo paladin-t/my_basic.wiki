@@ -64,7 +64,7 @@ static int _file_peek(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	FILE* fp = 0;
 	void* up = 0;
-	long ft = -1; /* Push -1 if error */
+	long ft = -1; /* Push -1 for error */
 
 	mb_assert(s && l);
 
@@ -335,7 +335,7 @@ l = fread_line(f)              ' read a line
 
 print fpeek(f);
 
-print s, n, r, l;              ' note byte print as int symbol
+print s, n, r, l;              ' note bytes are printed as int
 
 fclose(f)
 ~~~~~~~~~~
