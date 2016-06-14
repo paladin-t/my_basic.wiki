@@ -33,4 +33,4 @@ l = list(clz, clz)
 sort(l)                  ' c)
 ~~~~~~~~~~
 
-The `PRINT` statement will try to use a `TOSTRING` method to serialize the text at a). And collections will use `HASH` and `COMPARE` methods to get a hash code or compare two elements to do a dictionary insertion or a list sorting.
+The `PRINT` statement will try to use a `TOSTRING` method to serialize the text at a). And collections will use `HASH` and `COMPARE` methods to get a hash code or compare two elements to do a dictionary insertion at b) or a list sorting at c).
