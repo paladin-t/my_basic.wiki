@@ -34,3 +34,12 @@ sort(l)                  ' c)
 ~~~~~~~~~~
 
 The `PRINT` statement will try to use a `TOSTRING` method to serialize the text at a). And collections will use `HASH` and `COMPARE` methods to get a hash code or compare two elements to do a dictionary insertion at b) or a list sorting at c).
+
+Note the hash and compare gist must be immutable once an object is created, or mutable hash value and compare result would bring about undetectable bug for collections. Thus the following code is **incorrect**:
+
+~~~~~~~~~~bas
+d = dict()
+set(d, clz, "original")
+clz.v = 321
+set(d, clz, "wrong")
+~~~~~~~~~~
