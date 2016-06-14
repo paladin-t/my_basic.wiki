@@ -1,6 +1,6 @@
-MY-BASIC implemented two kinds of advanced collections: `LIST` and `DICT`. It's easy to implement another useful `STACK` collection since it's able to define a prototype-based class in MY-BASIC.
+MY-BASIC implements two kinds of advanced collections: `LIST` and `DICT`. It's simple to implement another frequently used `STACK` collection with the prototype-based class support in MY-BASIC.
 
-Create a file named `stack.bas` and paste follow code:
+Create a file named `stack.bas` with following code:
 
 ~~~~~~~~~~bas
 class node
@@ -56,4 +56,4 @@ wend
 
 Now it's able to reuse the `STACK` expediently.
 
-Read the [Use prototype based class](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class) page to get information about how to write prototype-based class.
+Read the [Use prototype based class](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class) page to get information about how to write a class in MY-BASIC.
