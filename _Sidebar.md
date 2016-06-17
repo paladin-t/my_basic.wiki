@@ -2,6 +2,7 @@
  * [Passes](https://github.com/paladin-t/my_basic/wiki/Passes)
  * [Interpreter workflow diagram](https://github.com/paladin-t/my_basic/wiki/Interpreter-workflow-diagram)
 * Code with MY-BASIC
+ * [Support for Unicode](https://github.com/paladin-t/my_basic/wiki/Support-for-Unicode)
  * [Import another file](https://github.com/paladin-t/my_basic/wiki/Import-another-file)
  * [Module (namespace)](https://github.com/paladin-t/my_basic/wiki/Module-(namespace))
  * [Sub routine](https://github.com/paladin-t/my_basic/wiki/Sub-routine)
