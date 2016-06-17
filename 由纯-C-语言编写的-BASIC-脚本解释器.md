@@ -1,0 +1,31 @@
+## 简介
+
+MY-BASIC 是个由不到两万行纯 C 代码编写而成的轻量级，跨平台，易扩展的 BASIC 解释器。MY-BASIC 是一个动态类型语言。支持结构化语法，并实现了被称为[原型编程](https://en.wikipedia.org/wiki/Prototype-based_programming)的面向对象编程范式，甚至提供了一套基于 [lambda 表达式](https://en.wikipedia.org/wiki/Anonymous_function)的函数式编程范式。其定位于做为嵌入式脚本语言或可独立运行的解释器。它的核心相当精简，只由一个 C 文件和与其关联的头文件组成，简单的源码构成和极少的外部依赖给人以可靠的感觉。任何人，即使是 C 语言编程新手也可以在五分钟之内掌握如何添加新的脚本接口。可以轻松的把 MY-BASIC 和已有的 C, C++, Java, Objective-C, Swift, C# 等项目绑定到一起。脚本驱动将使你的项目更加强大、优雅和高效。当然也可以基于 MY-BASIC 学习如何从零构建一个解释器，或者打造属于你的方言。
+
+## 关键特性
+
+MY-BASIC 是一个具有动态类型属性的 BASIC 方言，像其他动态脚本或 BASIC 一样具有简单灵活的特点。MY-BASIC 提供一系列特性，包括但不限于：
+
+* 遵从 MIT 协议不论商用与否使用 MY-BASIC 完全**免费**
+* 使用 **ANSI C** 编写，源代码可广泛移植到大量其他平台
+* **轻量级**(内存占用低于 128KB)、高效、可裁剪
+* 兼顾大多数传统和现代 BASIC 语法
+* 大小写不敏感分词，及大量其他 BASIC 的味道
+* Unicode 支持
+* 基于**[原型编程](https://en.wikipedia.org/wiki/Prototype-based_programming)** 的(面向对象)编程范式，支持反射
+* 基于 **[Lambda 表达式](https://en.wikipedia.org/wiki/Anonymous_function)**的函数式编程
+* 整型、浮点、字符串、布尔、自定义等**动态**数据类型及数组支持
+* 标准数学和标准字符串库函数
+* 用户自定义引用类型支持
+* 实现了集合 **`LIST`** 和 **`DICT`** 及相关操作函数
+* 基于**引用记数**和**垃圾回收**的(列表、字典、自定义引用、原型、lambda 等)引用类型自动释放机制
+* `IMPORT` 语句导入多文件
+* 使用 **`DEF-ENDDEF`** 语句进行结构化自定义**子函数/子过程**定义，支持尾递归优化
+* 结构化 `IF-THEN-ELSEIF-ELSE-ENDIF` 支持
+* 结构化 `FOR-TO-STEP-NEXT/FOR-IN/WHILE-WEND/DO-UNTIL` 支持
+* Reserved retro `GOTO/GOSUB-RETURN` 支持
+* 调试 API
+* 可定制内存池
+* 高度可扩展性，易用的 API，易于编写自定义脚本接口
+* 强大的从本地代码操作脚本对象的能力；易于在脚本中调用本地功能，反之亦然
+* 更多特性，敬请期待
