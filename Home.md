@@ -12,6 +12,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 * Code with MY-BASIC
 
+ * [Support for Unicode](https://github.com/paladin-t/my_basic/wiki/Support-for-Unicode)
+
  * [Import another file](https://github.com/paladin-t/my_basic/wiki/Import-another-file)
 
  * [Module (namespace)](https://github.com/paladin-t/my_basic/wiki/Module-(namespace))
