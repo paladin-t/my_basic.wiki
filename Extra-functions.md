@@ -22,9 +22,9 @@ Parameter format:
 
 Specifier | Replaced by | Example
 ----- | ----- | -----
-None | Represent Www Mmm dd hh:mm:ss yyyy | Tue Jan 26 08:00:00 2016
-%D | Short MM/DD/YY date | 08/23/01
-%F | Short YYYY-MM-DD date | 2001-08-23
+None | Represent Www Mmm dd hh:mm:ss yyyy | Sat Jun 20 09:29:00 2015
+%D | Short MM/DD/YY date | 06/20/15
+%F | Short YYYY-MM-DD date | 2015-06-20
 %T | ISO 8601 time format (HH:MM:SS) | 14:55:02
 %R | 24-hour HH:MM time | 14:55
 More... | Refer to [strftime](http://www.cplusplus.com/reference/ctime/strftime/) |
