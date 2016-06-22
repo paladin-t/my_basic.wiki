@@ -97,13 +97,31 @@ We also need a script interface to make it possible to create a `_foo_t` from sc
 static int foo(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t i = 0;
+	mb_value_t val;
 	mb_value_t out;
+	_foo_t* f = 0;
 
 	mb_assert(s && l);
 
 	mb_check(mb_attempt_open_bracket(s, l));
 
-	mb_check(mb_pop_int(s, l, &i));
+	mb_check(mb_pop_value(s, l, &val));
+	switch(val.type) {
+	case MB_DT_USERTYPE_REF:
+		mb_check(mb_get_ref_value(s, l, val, (void**)(&f)));
+		i = f->test;
+		mb_check(mb_unref_value(s, l, val));
+
+		break;
+	case MB_DT_INT:
+		i = val.value.integer;
+
+		break;
+	default:
+		result = MB_FUNC_ERR;
+
+		break;
+	}
 
 	mb_check(mb_attempt_close_bracket(s, l));
 
