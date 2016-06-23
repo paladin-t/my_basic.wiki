@@ -15,6 +15,8 @@ static void* _clone_func(struct mb_interpreter_t* s, void* f);
 
 static int _add(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value_t* right, mb_value_t* ret);
 
+static int _neg(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value_t* right, mb_value_t* ret);
+
 static int _new_foo(struct mb_interpreter_t* s, void** l, mb_value_t* ret, int val) {
 	int result = MB_FUNC_OK;
 	_foo_t* f = 0;
@@ -26,6 +28,7 @@ static int _new_foo(struct mb_interpreter_t* s, void** l, mb_value_t* ret, int v
 	mb_make_nil(*ret);
 	mb_check(mb_make_ref_value(s, f, ret, _dtor_func, _clone_func, 0, 0, 0)); /* Make a referenced usertype */
 	mb_check(mb_override_value(s, l, *ret, MB_MF_ADD, _add));                 /* Override the + operator */
+	mb_check(mb_override_value(s, l, *ret, MB_MF_NEG, _neg));                 /* Override the unary - operator */
 
 	return result;
 }
@@ -91,6 +94,24 @@ static int _add(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value
 }
 ~~~~~~~~~~
 
+Another unary negative (-) operator as well:
+
+~~~~~~~~~~c
+static int _neg(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value_t* right, mb_value_t* ret) {
+	int result = MB_FUNC_OK;
+	_foo_t* lf = 0;
+
+	mb_assert(s && l && left && !right && ret);
+
+	mb_check(mb_get_ref_value(s, l, *left, (void**)(&lf)));
+
+	mb_check(_new_foo(s, l, ret, -lf->test));
+	mb_check(mb_ref_value(s, l, *ret));
+
+	return result;
+}
+~~~~~~~~~~
+
 We also need a script interface to make it possible to create a `_foo_t` from script:
 
 ~~~~~~~~~~c
@@ -143,6 +164,10 @@ After all these work done, it's able to apply the + operator to a `_foo_t` and a
 
 ~~~~~~~~~~bas
 f = foo(100)
-t = 2 + f + 1 + f
+t = -(2 + f + 1 + f)
 print t;
 ~~~~~~~~~~
+
+MY-BASIC supports overriding with `MB_MF_IS` for the `is` operator, `MB_MF_ADD` for `+`, `MB_MF_SUB` for `-`, `MB_MF_MUL` for `*`, `MB_MF_DIV` for `/`, `MB_MF_NEG` for unary `-`.
+
+Note that it requires `MB_ENABLE_USERTYPE_REF` defined to use referenced usertype.
