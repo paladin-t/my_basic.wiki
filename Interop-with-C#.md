@@ -230,7 +230,7 @@ namespace lib
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int mb_routine_func_t(IntPtr s, ref IntPtr l, ref mb_value_t va, uint ca, IntPtr r, [MarshalAs(UnmanagedType.FunctionPtr)]mb_has_routine_arg_func_t has_arg, [MarshalAs(UnmanagedType.FunctionPtr)]mb_pop_routine_arg_func_t pop_arg);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        public delegate void mb_debug_stepped_handler_t(IntPtr s, string f, int p, ushort row, ushort col);
+        public delegate void mb_debug_stepped_handler_t(IntPtr s, ref IntPtr l, string f, int p, ushort row, ushort col);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate void mb_error_handler_t(IntPtr s, mb_error_e e, string m, string f, int p, ushort row, ushort col, int abort_code);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
