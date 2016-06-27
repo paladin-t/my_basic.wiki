@@ -27,7 +27,7 @@ enddef
 native ' this is a registered native function
 ~~~~~~~~~~
 
-Note it won't work if call `native` before the `def fun` statement because the interpreter doesn't know necessary information until a `def` statement is evaluated during runtime.
+Note it won't work if call `native` before the `DEF fun` statement because the interpreter doesn't know necessary information until a `DEF` statement is evaluated during runtime.
 
 Now we are able to callback `fun` at C side as follow:
 
@@ -55,7 +55,7 @@ static int native(struct mb_interpreter_t* s, void** l) {
 }
 ~~~~~~~~~~
 
-Not it needs uppercase identifier to lookup a routine (and other symbols in MY-BASIC). It need to pass an `mb_value_t args[1]` to `mb_eval_routine(s, l, routine, args, 0);` even it's a parameterless routine.
+Not it needs uppercase identifier to lookup a routine (and other symbols in MY-BASIC). You still have to pass an `mb_value_t args[1]` array to `mb_eval_routine(s, l, routine, args, 0);` even if it's a parameterless routine.
 
 **Call from script to C**
 
