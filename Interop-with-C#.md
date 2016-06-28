@@ -248,7 +248,7 @@ namespace lib
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int mb_cmp_func_t(IntPtr s, IntPtr lptr, IntPtr rptr);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        public delegate void mb_fmt_func_t(IntPtr s, IntPtr ptr, [MarshalAs(UnmanagedType.FunctionPtr)]mb_print_func_t prt);
+        public delegate void mb_fmt_func_t(IntPtr s, IntPtr ptr, IntPtr buf, uint lb);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int mb_meta_operator_t(IntPtr s, ref IntPtr l, ref mb_value_t lv, ref mb_value_t rf, ref mb_value_t ret);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
