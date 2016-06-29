@@ -1,4 +1,4 @@
-It's able to import another script source file in MY-BASIC. Use an `import` statement as follow to do so:
+It's able to import another script source file in MY-BASIC. Use an `IMPORT` statement as follow to do so:
 
 ~~~~~~~~~~bas
 import "some_file.bas"
@@ -8,4 +8,4 @@ Assuming there's a "some_file.bas" file at the working directory on disk, this s
 
 Read the [Customize an importer](https://github.com/paladin-t/my_basic/wiki/Customize-an-importer) page to get information about how to customize an importer.
 
-Read the [Module (namespace)](https://github.com/paladin-t/my_basic/wiki/Module-(namespace)) page to get information about import a module (using a namespace).
+Read the [Module (namespace)](https://github.com/paladin-t/my_basic/wiki/Module-(namespace)) page to get information about importing a module (using a namespace) with the `IMPORT` statement.
