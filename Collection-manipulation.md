@@ -42,7 +42,7 @@ while move_next(it)
 wend
 ~~~~~~~~~~
 
-It's able to implement other collection functions with these facilities, for example a `reverse` function as follow:
+It's able to implement other collection functions with these facilities, for example a `REVERSED` function as follow:
 
 ~~~~~~~~~~bas
 def reversed(l)
@@ -59,7 +59,7 @@ def reversed(l)
 enddef
 ~~~~~~~~~~
 
-`car` and `cdr` as well:
+`CAR` and `CDR` as well:
 
 ~~~~~~~~~~bas
 def car(l)
@@ -90,7 +90,7 @@ def cdr(l)
 enddef
 ~~~~~~~~~~
 
-A `join` function:
+A `JOIN` function:
 
 ~~~~~~~~~~bas
 def join(lst, sep)
