@@ -1,4 +1,4 @@
-Unicode is widely used nowadays for international text representation, MY-BASIC supports both Unicode code identifier and string manipulation. For instance:
+Unicode is widely used nowadays for international text representation, MY-BASIC supports both using identifier and string manipulation with Unicode. For instance:
 
 ~~~~~~~~~~bas
 print "你好" + "世界";
