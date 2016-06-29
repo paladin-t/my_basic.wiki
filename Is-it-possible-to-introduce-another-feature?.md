@@ -1,3 +1,5 @@
+This page may more or less look like a TODO list. XD
+
 **Syntax**
 
 *Q: Are you going to implement `select-case` statement?*
@@ -7,6 +9,10 @@
 *Q: Do you have any plan for concurrency?*
 
 *A:* Yes. But I won't add it to the core code base, I' going to implement it in another extension library.
+
+*Q: Is it possible to do error/exception handling elegantly?*
+
+*A:* Yes. That will be done after concurrency.
 
 **Scripting APIs**
 
