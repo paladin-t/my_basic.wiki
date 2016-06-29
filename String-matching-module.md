@@ -1,6 +1,6 @@
 This is a demonstration about how to implement a string matching module with MY-BASIC.
 
-Add implementation functions. A strict searching algorithm as below:
+Add implementation functions. A strict matching algorithm as below:
 
 ~~~~~~~~~~c
 static int _find(struct mb_interpreter_t* s, void** l) {
@@ -49,7 +49,7 @@ _exit:
 }
 ~~~~~~~~~~
 
-And a wildcard algorithm:
+And a matching algorithm with wildcard:
 
 ~~~~~~~~~~c
 static int _wildcard_find(struct mb_interpreter_t* s, void** l) {
