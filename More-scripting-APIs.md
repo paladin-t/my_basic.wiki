@@ -1,6 +1,6 @@
-I would like to introduce more facilities to MY-BASIC, such as file manipulations, bit operations, network, http, encryption, zip, database, graphics, gui, regex, thread, etc. My principle is to keep the interpreter kernel as neat as possible, thus I won't add extended function to this source code repository, but I'll write some small ones of them down on Wiki pages instead; and I'll make another extension library with every frequently required scripting interface.
+I would like to introduce more facilities to MY-BASIC, such as file manipulations, bit operations, network, http, encryption, zip, database, graphics, gui, regex, thread, etc. My principle is to keep the interpreter kernel as thin as possible, thus I won't add extended function which is domain specific or platform dependent to this source code repository, but I'll write some small ones of them down on Wiki pages instead, more as tutorials; and I may going to make another extension library with every frequently required scripting interface someday.
 
-There're already a few modules. They're good demonstration which you could start with writing your own modules. More small modules might be added here.
+There're already a few modules, some in C and some in MY-BASIC itself. They'd be good demonstration which you could start with writing your own modules. More small modules might be added here.
 
 Feel free to make extensions to MY-BASIC. For more information about write your own script interface, see the "Customizing MY-BASIC/Write scripting APIs" section in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf).
 
@@ -8,4 +8,4 @@ Feel free to make extensions to MY-BASIC. For more information about write your 
 
 *Q: Why I got "Invalid identifier usage" error message?*
 
-*A:* This error occurs when the function is not registered.
+*A:* This error occurs when the function is not or is not properly registered.
