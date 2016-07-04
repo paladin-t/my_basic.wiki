@@ -70,6 +70,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [String matching module](https://github.com/paladin-t/my_basic/wiki/String-matching-module)
 
+ * [String manipulation module](https://github.com/paladin-t/my_basic/wiki/String-manipulation-module)
+
  * [File module](https://github.com/paladin-t/my_basic/wiki/File-module)
 
  * [Bit operation module](https://github.com/paladin-t/my_basic/wiki/Bit-operation-module)
