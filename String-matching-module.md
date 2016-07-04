@@ -156,7 +156,7 @@ The `FIND` function accepts parameters in "(text, pattern, [begin index])". The 
 
 ~~~~~~~~~~bas
 print find("aabbccddaabb", "aabb");             ' search from the beginning, result 0
-print find("aabbccddaabb", "aabb", 1);          ' search from index 1, results 8
+print find("aabbccddaabb", "aabb", 1);          ' search from index 1, result 8
 print find("aabbccddaabb", "bbaa");             ' result -1
 print wildcard_find("aabbccddaabb", "?a?b?c*"); ' result 1
 print wildcard_find("aabbccddaabb", "a*b*a*b"); ' result 1
