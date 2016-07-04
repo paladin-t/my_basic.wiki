@@ -3,9 +3,9 @@ Users may add more and more scripting interfaces to MY-BASIC, it will soon cause
 Use `mb_begin_module` to begin a module with a module name, all functions registered after a module began will be put in that module; use `mb_end_module` to end the current module. See the sample below:
 
 ~~~~~~~~~~c
-mb_begin_module(s, "naming");
+mb_begin_module(s, "NAMING");
 
-mb_register_func(s, "foo", _foo); // Register "foo" in module "naming"
+mb_register_func(s, "FOO", _foo); // Register "foo" in module "naming"
 
 mb_end_module(s);
 ~~~~~~~~~~
