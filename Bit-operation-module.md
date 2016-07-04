@@ -3,7 +3,7 @@ This is a demonstration about how to implement a bit operation module with MY-BA
 Add implementation functions:
 
 ~~~~~~~~~~c
-static int bit_and(struct mb_interpreter_t* s, void** l) {
+static int _bit_and(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
 	int_t n = 0;
@@ -22,7 +22,7 @@ static int bit_and(struct mb_interpreter_t* s, void** l) {
 	return result;
 }
 
-static int bit_or(struct mb_interpreter_t* s, void** l) {
+static int _bit_or(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
 	int_t n = 0;
@@ -41,7 +41,7 @@ static int bit_or(struct mb_interpreter_t* s, void** l) {
 	return result;
 }
 
-static int bit_not(struct mb_interpreter_t* s, void** l) {
+static int _bit_not(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
 
@@ -58,7 +58,7 @@ static int bit_not(struct mb_interpreter_t* s, void** l) {
 	return result;
 }
 
-static int bit_xor(struct mb_interpreter_t* s, void** l) {
+static int _bit_xor(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
 	int_t n = 0;
@@ -77,7 +77,7 @@ static int bit_xor(struct mb_interpreter_t* s, void** l) {
 	return result;
 }
 
-static int bit_lshift(struct mb_interpreter_t* s, void** l) {
+static int _bit_lshift(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
 	int_t n = 0;
@@ -96,7 +96,7 @@ static int bit_lshift(struct mb_interpreter_t* s, void** l) {
 	return result;
 }
 
-static int bit_rshift(struct mb_interpreter_t* s, void** l) {
+static int _bit_rshift(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
 	int_t n = 0;
@@ -119,12 +119,12 @@ static int bit_rshift(struct mb_interpreter_t* s, void** l) {
 Register them:
 
 ~~~~~~~~~~c
-mb_reg_fun(bas, bit_and);
-mb_reg_fun(bas, bit_or);
-mb_reg_fun(bas, bit_not);
-mb_reg_fun(bas, bit_xor);
-mb_reg_fun(bas, bit_lshift);
-mb_reg_fun(bas, bit_rshift);
+mb_register_func(bas, "BIT_AND", _bit_and);
+mb_register_func(bas, "BIT_OR", _bit_or);
+mb_register_func(bas, "BIT_NOT", _bit_not);
+mb_register_func(bas, "BIT_XOR", _bit_xor);
+mb_register_func(bas, "BIT_LSHIFT", _bit_lshift);
+mb_register_func(bas, "BIT_RSHIFT", _bit_rshift);
 ~~~~~~~~~~
 
 Note:
