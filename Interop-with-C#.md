@@ -36,10 +36,6 @@ namespace lib
         public const int MB_LOOP_BREAK = 101;
         public const int MB_LOOP_CONTINUE = 102;
         public const int MB_SUB_RETURN = 103;
-        public const int MB_NEED_COMPLEX_ARRAY = 201;
-        public const int MB_RANK_OUT_OF_BOUNDS = 202;
-        public const int MB_INDEX_OUT_OF_BOUNDS = 203;
-        public const int MB_DEBUG_ID_NOT_FOUND = 211;
         public const int MB_EXTENDED_ABORT = 1001;
 
         public static int mb_check(int hr)
@@ -76,7 +72,8 @@ namespace lib
             SE_RN_OPERATION_FAILED,
             SE_RN_INVALID_OPERATION_USAGE,
             SE_RN_DIMENSION_COUNT_OUT_OF_BOUND,
-            SE_RN_ARRAY_OUT_OF_BOUND,
+            SE_RN_RANK_OUT_OF_BOUND,
+            SE_RN_NEED_COMPLEX_ARRAY,
             SE_RN_LABEL_NOT_EXISTS,
             SE_RN_NO_RETURN_POINT,
             SE_RN_COLON_EXPECTED,
@@ -108,6 +105,7 @@ namespace lib
             SE_RN_MOD_BY_ZERO,
             SE_RN_INVALID_EXPRESSION,
             SE_RN_OUT_OF_MEMORY,
+            SE_RN_MODULE_NOT_MATCH,
             SE_RN_WRONG_FUNCTION_REACHED,
             SE_RN_DO_NOT_SUSPEND_IN_A_ROUTINE,
             SE_RN_DO_NOT_MIX_INSTRUCTIONAL_AND_STRUCTURED,
@@ -130,6 +128,7 @@ namespace lib
             SE_RN_INVALID_ITERATOR,
             SE_RN_EMPTY_COLLECTION,
             SE_RN_REFERENCED_TYPE_EXPECTED,
+            SE_RN_DEBUG_ID_NOT_FOUND,
             SE_RN_STACK_TRACE_DISABLED,
             /** Extended abort */
             SE_EA_EXTENDED_ABORT,
