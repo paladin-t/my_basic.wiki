@@ -172,3 +172,5 @@ print t;
 MY-BASIC supports overriding with `MB_MF_IS` for the `is` operator, `MB_MF_ADD` for `+`, `MB_MF_SUB` for `-`, `MB_MF_MUL` for `*`, `MB_MF_DIV` for `/`, `MB_MF_NEG` for unary `-`.
 
 Note that it requires `MB_ENABLE_USERTYPE_REF` defined to use referenced usertype.
+
+Read the [Override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions) page to get information about overriding meta functions.
