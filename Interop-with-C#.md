@@ -166,6 +166,17 @@ namespace lib
             MB_MF_MUL = 1 << 3,
             MB_MF_DIV = 1 << 4,
             MB_MF_NEG = 1 << 5
+            MB_MF_NEG = 1 << 5,
+            MB_MF_CALC = MB_MF_IS | MB_MF_ADD | MB_MF_SUB | MB_MF_MUL | MB_MF_DIV | MB_MF_NEG,
+            MB_MF_COLL = 1 << 6,
+            MB_MF_FUNC = 1 << 7
+        }
+
+        public enum mb_meta_status_u
+        {
+            MB_MS_NONE = 0,
+            MB_MS_DONE = 1 << 0,
+            MB_MS_RETURNED = 1 << 1
         }
 
         [StructLayout(LayoutKind.Explicit, Pack = 1)]
@@ -251,6 +262,8 @@ namespace lib
         public delegate void mb_fmt_func_t(IntPtr s, IntPtr ptr, IntPtr buf, uint lb);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int mb_meta_operator_t(IntPtr s, ref IntPtr l, ref mb_value_t lv, ref mb_value_t rf, ref mb_value_t ret);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        public delegate mb_meta_status_u mb_meta_func_t(IntPtr s, ref IntPtr l, string f);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate IntPtr mb_memory_allocate_func_t(uint s);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -360,7 +373,7 @@ namespace lib
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_unref_value(IntPtr s, ref IntPtr l, mb_value_t val);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_override_value(IntPtr s, ref IntPtr l, mb_value_t val, mb_meta_func_u m, [MarshalAs(UnmanagedType.FunctionPtr)]mb_meta_operator_t f);
+        public static extern int mb_override_value(IntPtr s, ref IntPtr l, mb_value_t val, mb_meta_func_u m, [MarshalAs(UnmanagedType.FunctionPtr)]IntPtr f);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_dispose_value(IntPtr s, mb_value_t val);
 
