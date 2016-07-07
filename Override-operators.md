@@ -126,6 +126,7 @@ static int foo(struct mb_interpreter_t* s, void** l) {
 
 	mb_check(mb_attempt_open_bracket(s, l));
 
+	mb_make_nil(val);
 	mb_check(mb_pop_value(s, l, &val));
 	switch(val.type) {
 	case MB_DT_USERTYPE_REF:
