@@ -40,6 +40,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Override operators](https://github.com/paladin-t/my_basic/wiki/Override-operators)
 
+ * [Override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions)
+
 * Standalone shell
 
  * [Extra functions](https://github.com/paladin-t/my_basic/wiki/Extra-functions)
