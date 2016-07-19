@@ -131,6 +131,7 @@ namespace lib
             SE_RN_EMPTY_COLLECTION,
             SE_RN_REFERENCED_TYPE_EXPECTED,
             SE_RN_REFERENCE_COUNT_OVERFLOW,
+            SE_RN_WEAK_REFERENCE_COUNT_OVERFLOW,
             SE_RN_DEBUG_ID_NOT_FOUND,
             SE_RN_STACK_TRACE_DISABLED,
             /** Extended abort */
