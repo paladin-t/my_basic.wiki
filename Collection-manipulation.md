@@ -108,4 +108,49 @@ def join(lst, sep)
 enddef
 ~~~~~~~~~~
 
+Sorted iterator for dictionary, with usage:
+
+~~~~~~~~~~bas
+class iterator_node
+	var key = nil
+	var value = nil
+endclass
+
+def sorted_iterator(d)
+	l = list()
+	i = iterator(d)
+	while move_next(i)
+		push(l, get(i))
+	wend
+	sort(l)
+
+	i = iterator(l)
+	n = new(iterator_node)
+
+	return lambda()
+	(
+		if not move_next(i) then
+			return nil
+		endif
+
+		k = get(i)
+		n.key = k
+		n.value = d(k)
+
+		return n
+	)
+enddef
+
+d = dict()
+d(1) = "uno"
+d(2) = "dos"
+d(3) = "thres"
+i = sorted_iterator(d)
+p = i()
+while p
+	print p.key, ", ", p.value;
+	p = i()
+wend
+~~~~~~~~~~
+
 Read the [Stack module](https://github.com/paladin-t/my_basic/wiki/Stack-module) page to get information about how to implement a stack collection.
