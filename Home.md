@@ -1,6 +1,6 @@
 Welcome to the MY-BASIC Wiki!
 
-Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf), such as how the grammar is, how to interact/communicate from host with it, and how to customize it. Besides, there are some other scattered topics, I'll issue them in this Wiki. Feel free to [ask](mailto:hellotony521@gmail.com) any questions if it's not documented.
+Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf), such as how the grammar is, how to interact/communicate from host with it, and how to customize it. Besides, there are some other scattered topics, I'll issue them in this Wiki.
 
 # Table of content
 
