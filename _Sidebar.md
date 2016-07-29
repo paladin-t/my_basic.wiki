@@ -1,6 +1,7 @@
 * Principles
  * [Passes](https://github.com/paladin-t/my_basic/wiki/Passes)
  * [Interpreter workflow diagram](https://github.com/paladin-t/my_basic/wiki/Interpreter-workflow-diagram)
+ * [Language design](https://github.com/paladin-t/my_basic/wiki/Language-design)
 * Code with MY-BASIC
  * [Support for Unicode](https://github.com/paladin-t/my_basic/wiki/Support-for-Unicode)
  * [Import another file](https://github.com/paladin-t/my_basic/wiki/Import-another-file)
