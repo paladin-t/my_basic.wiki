@@ -86,4 +86,4 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 * [FAQ](https://github.com/paladin-t/my_basic/wiki/FAQ)
 
- * [Is it possible to introduce another feature?](https://github.com/paladin-t/my_basic/wiki/Is-it-possible-to-introduce-another-feature%3F)
+ * [Is it possible to introduce another feature](https://github.com/paladin-t/my_basic/wiki/Is-it-possible-to-introduce-another-feature)
