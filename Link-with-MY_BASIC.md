@@ -20,7 +20,7 @@ A much portable `MBAPI` declaration maybe like below, use this instead to expose
 #ifdef _MSC_VER
 #	ifdef INTE_COMPILE /* Define INTE_COMPILE as export when build a DLL */
 #		define MBAPI __declspec(dllexport)
-#	else /* Otherwise import for refering */
+#	else /* Otherwise import for referring */
 #		define MBAPI __declspec(dllimport)
 #	endif
 #else
