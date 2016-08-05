@@ -17,9 +17,9 @@ Different compilers recognize different compilation attributes specified by comp
 A much portable `MBAPI` declaration maybe like below, use this instead to expose all `MBAPI` functions:
 
 ~~~~~~~~~~c
-#ifndef MBAPI
-#	ifdef _MSC_VER
-#		ifdef INTE_COMPILE /* Define INTE_COMPILE as export when build a DLL */
+#if !defined MBAPI
+#	if defined _MSC_VER
+#		if defined INTE_COMPILE /* Define INTE_COMPILE as export when build a DLL */
 #			define MBAPI __declspec(dllexport)
 #		else /* Otherwise import for referring */
 #			define MBAPI __declspec(dllimport)
