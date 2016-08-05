@@ -12,7 +12,7 @@ The first thing I'd like to talk about is the data type system. We use different
 
 MY-BASIC is a hybrid dynamic language with a few different programming paradigms. [Prototype-based programming](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class) OOP and [functional programming](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction) were introduced to MY-BASIC, besides retro procedural paradigm.
 
-Unlike the fake prototype in JavaScript, or the simulated prototype in Lua, a `prototype` in MY-BASIC is exactly a prototype. With prototype chain and clone support. But it doesn't support mixin or extended prototype for the moment.
+Unlike the fake prototype in JavaScript, or the simulated prototype in Lua, a `prototype` in MY-BASIC is exactly a prototype. With prototype chain, clone and reflection support. But it doesn't support mixin or extended prototype for the moment.
 
 There are quite some differences between functional programming and imperative programming. Some classic imperative languages evolved with functional ability during the last decade. Functional programming could solve two problems elegantly comparing with imperative programming. The first is it's hard to write asynchronous and concurrent code, because of human brain works in a synchronous and linear way, it cannot turn into a multi-core processor when writing asynchronous and concurrent code. On the other hand, it's hard to debug concurrent code, because breaking is inconsistent with concurrency, and the time sequence is totally unpredictable. That's why it's difficult to tell the reason of a concurrent bug clearly. Since functional programming could pend procedure for lazy execution, thus we are able to write asynchronous code with a synchronous mind flow. Functions in a pure functional programming language take no side effect. MY-BASIC doesn't support immutable constant, but it doesn't matter, programmers could still borrow functional concepts to reduce or avoid side effect for functions. MY-BASIC provided guarantee for doing these things with the lambda and closure support.
 
@@ -43,8 +43,6 @@ Need to add constructor to prototype.
 Will allow to split a single statement into multi-lines for convenience. Eg. collection initialization with data, constructor with arguments.
 
 Need to unify accessing methods to `list`, `dict`, `prototype`, `referenced usertype`. Will be possible to apply collection functions to `prototype`, and apply `.` (dot accessor) to `referenced usertype`.
-
-Need to improve the reflection for the monolithic dynamic point, by fully implementing `get/set` for `prototype` dynamically.
 
 Might going to add concurrency support at two levels, the first one is to add coroutine in the language kernel, the other one is to add some concurrent paradigms in an extended library, such as thread and actor paradigms.
 
