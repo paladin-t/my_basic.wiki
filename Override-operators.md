@@ -51,7 +51,7 @@ static void* _clone_func(struct mb_interpreter_t* s, void* f) {
 }
 ~~~~~~~~~~
 
-Now let's define an add operator (+) function which accepts a `_foo_t` with an integer or another `_foo_t` then calculates a sum:
+Now let's define an add operator (`+`) function which accepts a `_foo_t` with an integer or another `_foo_t` then calculates a sum:
 
 ~~~~~~~~~~c
 static int _add(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value_t* right, mb_value_t* ret) {
