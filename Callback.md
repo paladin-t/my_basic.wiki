@@ -7,8 +7,8 @@ def fun(msg)
 	print msg;
 enddef
 
-routine = call(fun) ' get a routine value
-routine("hello")    ' invoke a routine value
+routine = call(fun) ' Get a routine value
+routine("hello")    ' Invoke a routine value
 ~~~~~~~~~~
 
 Be aware it requires a pair of brackets comes along with a `CALL` statement to get a routine value, otherwise it means call the routine immediately.
@@ -24,7 +24,7 @@ def fun(num)
 	print num;
 enddef
 
-native ' this is a registered native function
+native ' This is a registered native function
 ~~~~~~~~~~
 
 Note it won't work if call `native` before the `DEF fun` statement because the interpreter doesn't know necessary information until a `DEF` statement is evaluated during runtime.
@@ -106,7 +106,7 @@ mb_reg_fun(bas, test);
 Now we can call the C function `foo` as a routine:
 
 ~~~~~~~~~~bas
-test     ' call "test"
+test     ' Call "test"
 
 foo(123) ' "foo" is defined as a routine when calling "test"
 ~~~~~~~~~~
