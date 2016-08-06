@@ -44,11 +44,11 @@ static int native(struct mb_interpreter_t* s, void** l) {
 		mb_value_t routine;
 		mb_value_t args[1];
 
-		mb_get_routine(s, l, "FUN", &routine);   // Get the "FUN" routine
+		mb_get_routine(s, l, "FUN", &routine);   /* Get the "FUN" routine */
 
 		args[0].type = MB_DT_INT;
 		args[0].value.integer = 123;
-		mb_eval_routine(s, l, routine, args, 1); // Evaluate the "FUN" routine with arguments
+		mb_eval_routine(s, l, routine, args, 1); /* Evaluate the "FUN" routine with arguments */
 	}
 
 	return result;
@@ -91,7 +91,7 @@ static int test(struct mb_interpreter_t* s, void** l) {
 	mb_check(mb_attempt_func_begin(s, l));
 	mb_check(mb_attempt_func_end(s, l));
 
-	mb_set_routine(s, l, "FOO", foo, true); // Define a routine named "FOO"
+	mb_set_routine(s, l, "FOO", foo, true); /* Define a routine named "FOO" */
 
 	return result;
 }

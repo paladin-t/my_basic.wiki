@@ -5,7 +5,7 @@ Use `mb_begin_module` to begin a module with a module name, all functions regist
 ~~~~~~~~~~c
 mb_begin_module(s, "NAMING");
 
-mb_register_func(s, "FOO", _foo); // Register "foo" in module "naming"
+mb_register_func(s, "FOO", _foo); /* Register "foo" in module "naming" */
 
 mb_end_module(s);
 ~~~~~~~~~~

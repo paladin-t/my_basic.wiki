@@ -31,23 +31,23 @@ There are four functions in this implementation as a tutorial: `_open_mem_pool` 
 A typical workflow may looks like below:
 
 ~~~~~~~~~~c
-_open_mem_pool(); // Open it
+_open_mem_pool(); /* Open it */
 
-mb_set_memory_manager(_pop_mem, _push_mem); // Register them
+mb_set_memory_manager(_pop_mem, _push_mem); /* Register them */
 	
 {
 	mb_init();
 
 	mb_open(&bas);
 		
-	// Other deals with MY-BASIC
+	/* Other deals with MY-BASIC */
 		
 	mb_close(&bas);
 
 	mb_dispose();
 }
 
-_close_mem_pool(); // Finished
+_close_mem_pool(); /* Finished */
 ~~~~~~~~~~
 
 Strictly speaking, the tutorial pool doesn't guarantee to allocate continuous address memory, it is an object pool other than a memory pool, which pops a free chunk of memory with an expected size to user, and pushes it to the stack back when user frees it instead of freeing it to system. This could be a good start if you would like to implement your own memory pool algorithm optimized for a specific system.

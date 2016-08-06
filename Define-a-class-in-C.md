@@ -41,14 +41,14 @@ static int do_something_in_c(struct mb_interpreter_t* s, void** l) {
 	mb_check(mb_attempt_close_bracket(s, l));
 
 	mb_make_nil(script_base);
-	mb_check(mb_get_value_by_name(s, l, "SCRIPT_BASE", &script_base));    // Get the "SCRIPT_BASE" class from script
+	mb_check(mb_get_value_by_name(s, l, "SCRIPT_BASE", &script_base));    /* Get the "SCRIPT_BASE" class from script */
 	metas[0] = &script_base;
 
 	mb_make_nil(clz);
-	mb_check(mb_begin_class(s, l, "NATIVE_BASE", metas, 1, &clz));        // Declare a "NATIVE_BASE" class which links "SCRIPT_BASE" as a meta class
+	mb_check(mb_begin_class(s, l, "NATIVE_BASE", metas, 1, &clz));        /* Declare a "NATIVE_BASE" class which links "SCRIPT_BASE" as a meta class */
 	mb_make_int(cval, 123);
-	mb_check(mb_add_var(s, l, "C", cval, true));                          // Add a member variable "C"
-	mb_check(mb_set_routine(s, l, "NATIVE_METHOD", native_method, true)); // Add a member method "NATIVE_METHOD"
+	mb_check(mb_add_var(s, l, "C", cval, true));                          /* Add a member variable "C" */
+	mb_check(mb_set_routine(s, l, "NATIVE_METHOD", native_method, true)); /* Add a member method "NATIVE_METHOD" */
 	mb_check(mb_end_class(s, l));
 
 	return result;
