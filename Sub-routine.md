@@ -16,7 +16,7 @@ def fun(d)
 	d = call bar(d)
 	sin(10)
 
-	return d ' try comment this line
+	return d ' Try comment this line
 enddef
 
 def foo(b)
