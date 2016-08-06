@@ -199,13 +199,13 @@ namespace lib
         public struct mb_value_u
         {
             [FieldOffset(0)]
-            mb_data_e type;
-            [FieldOffset(0)]
             int_t integer;
             [FieldOffset(0)]
             real_t float_point;
             [FieldOffset(0)]
             string str;
+            [FieldOffset(0)]
+            mb_data_e type;
             [FieldOffset(0)]
             IntPtr usertype;
             [FieldOffset(0)]
