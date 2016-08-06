@@ -10,26 +10,26 @@ class foo
 	enddef
 endclass
 
-class bar(foo)  ' use foo as a meta class (inheriting)
+class bar(foo)  ' Use foo as a meta class (inheriting)
 	var a = 2
 endclass
 
-inst = new(bar) ' create a new clone of bar
+inst = new(bar) ' Create a new clone of bar
 print inst.fun(3);
 ~~~~~~~~~~
 
-`Bar` will simply link `Foo` as a meta class. But `inst` will create a new clone of `Bar` and keep the meta link from `Foo`.
+`bar` will simply link `foo` as a meta class. But `inst` will create a new clone of `bar` and keep the meta link from `foo`.
 
 The `GET` statement can be also applied to a class instance to get a member of it. It results the value of a field variable or the routine object of a sub routine:
 
 ~~~~~~~~~~bas
-print get(foo, "A");   ' result the value of "A"
-print get(foo, "FUN"); ' result the routine object
+print get(foo, "A");   ' Result the value of "A"
+print get(foo, "FUN"); ' Result the routine object
 ~~~~~~~~~~
 
 The `SET` statement can be applied to a class instance to set the value of a member variable:
 
 ~~~~~~~~~~bas
 set(foo, "A", 42)
-print get(foo, "A"); ' result 42
+print get(foo, "A"); ' Result 42
 ~~~~~~~~~~
