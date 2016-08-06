@@ -58,18 +58,18 @@ static int do_something_in_c(struct mb_interpreter_t* s, void** l) {
 Now let's roll with some magic in script:
 
 ~~~~~~~~~~bas
-class script_base       ' a script class
+class script_base       ' A script class
 	def add(a, b)
 		return a + b
 	enddef
 endclass
 
-do_something_in_c()     ' do something in c
+do_something_in_c()     ' Do something in c
 
-class foo(native_base)  ' another script class links "native_base" as a meta class
+class foo(native_base)  ' Another script class links "native_base" as a meta class
 endclass
 
-print foo.add(1, 2);    ' a method in meta class
-print foo.c;            ' a variable in native meta class
-foo.native_method(456); ' a method in native meta class
+print foo.add(1, 2);    ' A method in meta class
+print foo.c;            ' A variable in native meta class
+foo.native_method(456); ' A method in native meta class
 ~~~~~~~~~~
