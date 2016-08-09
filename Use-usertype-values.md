@@ -56,12 +56,15 @@ static int _cmp(struct mb_interpreter_t* s, void* l, void* r) {
 	return *p - *q;
 }
 
-static void _fmt(struct mb_interpreter_t* s, void* d, mb_print_func_t r) {
+static void _fmt(struct mb_interpreter_t* s, void* d, char* b, unsigned z) {
+	int result = 0;
 	int* p = (int*)d;
 
 	mb_assert(s);
 
-	r("%d", *p);
+	result = snprintf(b, z, "%d", *p) + 1;
+
+	return result;
 }
 ~~~~~~~~~~
 
