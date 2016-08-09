@@ -4,17 +4,17 @@ Name | Description
 ----- | -----
 LIST | Creates a list
 DICT | Creates a dictionary
-PUSH | Pushes a value to the tail of a list, overridable for referenced usertype
-POP | Pops a value from the tail of a list, overridable for referenced usertype
-PEEK | Peeks the value of a tail of a list, overridable for referenced usertype
-INSERT | Inserts a value at a specific position of a list, overridable for referenced usertype
-SORT | Sorts a list increasingly, overridable for referenced usertype
-EXIST | Tells whether a list contains a specific value, or whether a dictionary contains a specific key, overridable for referenced usertype
-INDEX_OF | Gets the index of a value in a list, overridable for referenced usertype
-GET | Returns the value of a specific index in a list, or the value of a specific key in a dictionary, or a member of a class instance, overridable for referenced usertype
-SET | Sets the value of a specific index in a list, or the value of a specific key in a dictionary, or a member variable of a class instance, overridable for referenced usertype
-REMOVE | Removes the element of a specific index in a list, or the element of a specific key in a dictionary, overridable for referenced usertype
-CLEAR | Clears a list or a dictionary, overridable for referenced usertype
+PUSH | Pushes a value to the tail of a list, overridable for referenced usertype and class instance
+POP | Pops a value from the tail of a list, overridable for referenced usertype and class instance
+PEEK | Peeks the value of a tail of a list, overridable for referenced usertype and class instance
+INSERT | Inserts a value at a specific position of a list, overridable for referenced usertype and class instance
+SORT | Sorts a list increasingly, overridable for referenced usertype and class instance
+EXIST | Tells whether a list contains a specific value, or whether a dictionary contains a specific key, overridable for referenced usertype and class instance
+INDEX_OF | Gets the index of a value in a list, overridable for referenced usertype and class instance
+GET | Returns the value of a specific index in a list, or the value of a specific key in a dictionary, or a member of a class instance, overridable for referenced usertype and class instance
+SET | Sets the value of a specific index in a list, or the value of a specific key in a dictionary, or a member variable of a class instance, overridable for referenced usertype and class instance
+REMOVE | Removes the element of a specific index in a list, or the element of a specific key in a dictionary, overridable for referenced usertype and class instance
+CLEAR | Clears a list or a dictionary, overridable for referenced usertype and class instance
 CLONE | Clones a collection, each element will be duplicated
 TO_ARRAY | Copies all elements from a list to an array
 ITERATOR | Gets an iterator of a list or a dictionary
@@ -24,8 +24,8 @@ Besides, it's also able to apply some other generic function to collections:
 
 Name | Description
 ----- | -----
-VAL | Returns the number type value of a string, or the value of a dictionary iterator, overridable for referenced usertype
-LEN | Get element count of a collection, overridable for referenced usertype
+VAL | Returns the number type value of a string, or the value of a dictionary iterator, overridable for referenced usertype and class instance
+LEN | Get element count of a collection, overridable for referenced usertype and class instance
 
 For example:
 

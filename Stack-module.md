@@ -54,6 +54,65 @@ while not s.empty()
 wend
 ~~~~~~~~~~
 
+Or another way to write it:
+
+~~~~~~~~~~bas
+class node
+	var data = nil
+	var link = nil
+endclass
+
+class stack
+	var top = nil
+	var count = 0
+
+	def _len()
+		return count
+	enddef
+
+	def _push(d)
+		n = new(node)
+		n.data = d
+
+		if top = nil then
+			top = n
+		else
+			n.link = top
+			top = n
+		endif
+
+		count = count + 1
+	enddef
+
+	def _pop()
+		if top = nil then
+			return nil
+		endif
+
+		n = top
+		top = top.link
+
+		count = count - 1
+
+		return n.data
+	enddef
+endclass
+~~~~~~~~~~
+
+With this version, it's possible to use some builtin functions to these [overridden methods](https://github.com/paladin-t/my_basic/wiki/Override-functions) as:
+
+~~~~~~~~~~bas
+import "stack.bas"
+
+s = new(stack)
+push(s, 1)
+push(s, 2)
+push(s, 3)
+while len(s) <> 0
+	print pop(s);
+wend
+~~~~~~~~~~
+
 Now it's able to reuse the `STACK` expediently.
 
 Read the [Use prototype based class](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class) page to get information about how to write a class in MY-BASIC.
