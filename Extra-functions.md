@@ -41,14 +41,6 @@ Gets current OS name.
 
 Raises an error with or without an abort code.
 
-**set_importing_dirs**
-
-`set_importing_dirs(DIRS)`
-
-Sets importing directories.
-
-`DIRS` are directory pathes separated by semicolons, eg. `"data;data/res;../data;../data/res"`.
-
 **sys**
 
 `sys(COMMAND)`
