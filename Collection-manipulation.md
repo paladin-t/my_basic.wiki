@@ -153,4 +153,25 @@ while p
 wend
 ~~~~~~~~~~
 
+Besides ITERATOR, it's also able to visit every value in a list or every key in a dictionary using FOR IN statement. For example:
+
+~~~~~~~~~~bas
+l = list(1, 2, 3, 4, 5)
+for i in l
+	print i;
+next
+
+d = dict(1, 2, 3, 4, 5, 6)
+for i in d
+	print i, ", ", d(i);
+next
+~~~~~~~~~~
+
+Use TO statement to create a ranged integer list as:
+
+~~~~~~~~~~bas
+list(100 to 0) ' [100, 0]
+list(0 to 100) ' [0, 100]
+~~~~~~~~~~
+
 Read the [Stack module](https://github.com/paladin-t/my_basic/wiki/Stack-module) page to get information about how to implement a stack collection.
