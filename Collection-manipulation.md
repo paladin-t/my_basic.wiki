@@ -170,8 +170,8 @@ next
 Use TO statement to create a ranged integer list as:
 
 ~~~~~~~~~~bas
-list(100 to 0) ' [100, 0]
-list(0 to 100) ' [0, 100]
+list(100 to 0)
+list(0 to 100)
 ~~~~~~~~~~
 
 Read the [Stack module](https://github.com/paladin-t/my_basic/wiki/Stack-module) page to get information about how to implement a stack collection.
