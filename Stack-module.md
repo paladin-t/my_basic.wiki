@@ -4,7 +4,7 @@ Create a file named `stack.bas` with following code:
 
 ~~~~~~~~~~bas
 class node
-	var data = nil
+	var dt = nil
 	var link = nil
 endclass
 
@@ -17,7 +17,7 @@ class stack
 
 	def push(d)
 		n = new(node)
-		n.data = d
+		n.dt = d
 
 		if top = nil then
 			top = n
@@ -35,7 +35,7 @@ class stack
 		n = top
 		top = top.link
 
-		return n.data
+		return n.dt
 	enddef
 endclass
 ~~~~~~~~~~
@@ -58,7 +58,7 @@ Or another way to write it:
 
 ~~~~~~~~~~bas
 class node
-	var data = nil
+	var dt = nil
 	var link = nil
 endclass
 
@@ -72,7 +72,7 @@ class stack
 
 	def _push(d)
 		n = new(node)
-		n.data = d
+		n.dt = d
 
 		if top = nil then
 			top = n
@@ -94,7 +94,7 @@ class stack
 
 		count = count - 1
 
-		return n.data
+		return n.dt
 	enddef
 endclass
 ~~~~~~~~~~
