@@ -1,8 +1,8 @@
 This is a demonstration about how to implement an inline data sequence module with MY-BASIC.
 
-Using of the classical `DATA`, `READ`, `RESTORE` statements is an oversimplified and crude way for data enumeration, using dedicated data file fits more appropriately to this. But they works very well since BASIC was introduced, and even now it does make sense for short and quick code.
+Using of the classical `DATA`, `READ`, `RESTORE` statements is an oversimplified and crude way for data enumeration, it fits more appropriately to it by using dedicated data file. But they works very well since BASIC was introduced, and even now it does make sense for short and quick code.
 
-For a habit compatibility purpose I write this inline data sequence module. But there're some differences. Retro BASIC collects data before the program is run, and only accepts simple data; but with this module, MY-BASIC really executes a `DATA` statement at runtime and it must appear before `READ`, it can also collect advanced data types in MY-BASIC. The `DATA`, `READ`, `RESTORE` statements act some different behaviour for cursor restoration: `DATA` returns total collected count until the last data argument; `READ` returns latest reading cursor; `RESTORE` accepts an indicated position, or zero as default. See the code for details.
+I write this inline data sequence module for a habit compatibility purpose. But there're some differences. Retro BASIC collects data before the program is run, and only accepts simple data; but with this module, MY-BASIC really executes a `DATA` statement at runtime and it must appear before `READ`, it can also collect advanced data types in MY-BASIC. The `DATA`, `READ`, `RESTORE` statements act some different behaviour for cursor restoration: `DATA` returns total collected count until the last data argument; `READ` returns latest reading cursor; `RESTORE` accepts an indicated target position, or zero as default. See the code for details.
 
 Add implementation:
 
