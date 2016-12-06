@@ -78,6 +78,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [File module](https://github.com/paladin-t/my_basic/wiki/File-module)
 
+ * [Inline data sequence module](https://github.com/paladin-t/my_basic/wiki/Inline-data-sequence-module)
+
  * [Bit operation module](https://github.com/paladin-t/my_basic/wiki/Bit-operation-module)
 
  * [Miscellaneous module](https://github.com/paladin-t/my_basic/wiki/Miscellaneous-module)
