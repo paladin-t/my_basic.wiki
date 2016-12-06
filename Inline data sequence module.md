@@ -143,13 +143,13 @@ _free_data_seq();
 Script usage:
 
 ~~~~~~~~~~bas
-data 22, 7, 355, 113, list(1 to 42)
+data 22, 7, 355, 113, "hello", list(1 to 42)
 
 pos = read a, b
 read c, d
 print a / b; c / d;
 
 restore pos
-read x, y, z
-print x; y; len(z);
+read w, x, y, z
+print w; x; y; len(z);
 ~~~~~~~~~~
