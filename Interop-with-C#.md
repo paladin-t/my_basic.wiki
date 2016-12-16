@@ -60,6 +60,7 @@ namespace lib
             SE_PS_INVALID_CHAR,
             /** Running */
             SE_RN_EMPTY_PROGRAM,
+            SE_RN_PROGRAM_TOO_LONG,
             SE_RN_SYNTAX_ERROR,
             SE_RN_INVALID_DATA_TYPE,
             SE_RN_TYPE_NOT_MATCH,
@@ -77,6 +78,7 @@ namespace lib
             SE_RN_LABEL_NOT_EXISTS,
             SE_RN_NO_RETURN_POINT,
             SE_RN_COLON_EXPECTED,
+            SE_RN_COMMA_EXPECTED,
             SE_RN_COMMA_OR_SEMICOLON_EXPECTED,
             SE_RN_ARRAY_IDENTIFIER_EXPECTED,
             SE_RN_OPEN_BRACKET_EXPECTED,
