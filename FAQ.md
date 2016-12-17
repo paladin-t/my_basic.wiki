@@ -6,15 +6,15 @@
 
 *Q: Why use MY-BASIC?*
 
-*A:* MY-BASIC is tiny, easy to embed and use, its grammar is friendly to newcomers, its features are powerful and helpful to old hand users, its C API is effectively retrenched. You could play with it for a minute, it won't take you much time to tell whether MY-BASIC is suitable to your requirements.
+*A:* MY-BASIC is tiny, easy to embed and use, its grammar is friendly to newcomers, its features are powerful and helpful to old hand users, its C API is elaborately designed. You could play with it for a minute, it won't take you much time to tell whether MY-BASIC is suitable to your requirements.
 
 *Q: Where can I learn some basic grammar about MY-BASIC?*
 
-*A:* MY-BASIC is a dynamic typed programming language. It supports structured grammar, and implements a style of OOP called prototype-based programming paradigm. It supports common modern programming concepts. Experiences on any other BASIC dialects will be helpful to understand and think in MY-BASIC. Anyway, necessary introductions are available in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf).
+*A:* MY-BASIC is a dynamic typed programming language. It supports structured grammar, and implements a style of OOP called prototype-based programming paradigm, furthermore it offers a functional programming ability with lambda abstraction. It supports common modern programming concepts. Experiences on any other BASIC dialects will be helpful to understand and think in MY-BASIC. Anyway, necessary introductions are available in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf).
 
 *Q: Where can I get some samples?*
 
-*A:* There are some simple samples come along with the source code package, it's available in the [sample](https://github.com/paladin-t/my_basic/tree/master/sample) folder.
+*A:* There are some samples come along with the source code package, it's available in the [sample](https://github.com/paladin-t/my_basic/tree/master/sample) folder.
 
 *Q: How is MY-BASIC documented?*
 
@@ -22,23 +22,23 @@
 
 *Q: Why do you put the implementation in a single file?*
 
-*A:* Because it feels extraordinarily tough.
+*A:* Because it feels extraordinarily tough. And a single file is enough.
 
 # History
 
 *Q: Where did MY-BASIC come from?*
 
-*A:* The project founder created MY-BASIC for his own need; Wang Renxin is a video game developer, before making MY-BASIC, he had been working with some other scripting libraries painfully. He decided to make his own scripting language one day when he was tired diving into those libraries' entangled APIs. MY-BASIC's grammar referenced the famous BASIC family because it was the primer language for Wang Renxin when he was teaching himself programming. He tended to make it easy to use, to embed, to maintain and to read, and kept it a free to use open source software; it appears some impressive milestones were established while approaching this goal.
+*A:* The project author created MY-BASIC for his own need; Wang Renxin is a video game developer, before making MY-BASIC, he had been working with some other scripting libraries painfully. He decided to make his own scripting language one day when he was tired diving into those libraries' entangled APIs. MY-BASIC's grammar referenced the famous BASIC family because it was the primer language for Wang Renxin when he was teaching himself programming. He tends to make it easy to use, to embed, to maintain and to read, and keeps it an open source, free to use software; it appears some impressive milestones were established while approaching this goal.
 
 # Programming
 
-*Q: What platforms does MY-BASIC support?*
+*Q: Which platforms supports MY-BASIC?*
 
-*A:* Since MY-BASIC is written in C, We can almost say all the platforms with a C compiler would support it. Except some really old compilers which cannot even fully load the source code of MY-BASIC such as TC. MY-BASIC was tested to compile with some essential commercial or noncommercial compilers, such as GCC, Clang, TCC, PellesC, BCB, VC, etc. It would be easy to modify for those compilers which would prompt errors when compiling MY-BASIC, changing the header files including and substituting with equivalent library functions will solve the problem most of the time.
+*A:* Since MY-BASIC is written in C, We can almost say all the platforms with a C compiler support it. Except some really old compilers which cannot even fully load the source code of MY-BASIC, such as TC. MY-BASIC was tested to compile with some essential commercial or noncommercial compilers, such as GCC, Clang, TCC, PellesC, BCB, VC, etc. It won't be difficult to resolve errors with other compilers I haven't tested with, changing the header files including and substituting with equivalent library functions will solve platform depended problems most of the time.
 
 *Q: How could I use MY-BASIC as a standalone interpreter?*
 
-*A:* A compiled binary for Windows and macOS is available in the [output](https://github.com/paladin-t/my_basic/tree/master/output) folder. It would be easy to compile the source code directly to get a standalone interpreter for your own platform.
+*A:* Compiled binaries for Windows and macOS are available in the [output](https://github.com/paladin-t/my_basic/tree/master/output) folder. It would be easy to compile the source code directly to get a standalone interpreter for your own platform.
 
 *Q: How could I use MY-BASIC as an embedded scripting language?*
 
@@ -52,7 +52,7 @@
 
 *Q: How often does MY-BASIC update?*
 
-*A:* It's eventuality. I'm still adding new features, and keeping it as stable as possible.
+*A:* It's eventuality. I'm still adding new features, and keeping it as good as possible.
 
 *Q: How could I get technical support?*
 
