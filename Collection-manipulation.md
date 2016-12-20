@@ -43,7 +43,9 @@ while move_next(it)
 wend
 ~~~~~~~~~~
 
-It's able to implement other collection functions with these facilities, for example a `REVERSED` function as follow:
+It's able to implement other collection functions with these facilities.
+
+A `REVERSED` function as:
 
 ~~~~~~~~~~bas
 def reversed(l)
@@ -60,7 +62,7 @@ def reversed(l)
 enddef
 ~~~~~~~~~~
 
-`CAR` and `CDR` as well:
+`CAR` and `CDR`:
 
 ~~~~~~~~~~bas
 def car(l)
@@ -153,7 +155,7 @@ while p
 wend
 ~~~~~~~~~~
 
-Besides ITERATOR, it's also able to visit every value in a list or every key in a dictionary using FOR IN statement. For example:
+It's also able to visit each value in a list or each key in a dictionary using FOR IN statement, besides using iterators. For example:
 
 ~~~~~~~~~~bas
 l = list(1, 2, 3, 4, 5)
@@ -167,7 +169,7 @@ for i in d
 next
 ~~~~~~~~~~
 
-Use TO statement to create a ranged integer list as:
+Use `TO` statement to create a ranged integer list as:
 
 ~~~~~~~~~~bas
 list(100 to 0)

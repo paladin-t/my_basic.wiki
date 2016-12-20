@@ -4,7 +4,7 @@ It's able to import another script source file in MY-BASIC. Use an `IMPORT` stat
 import "some_file.bas"
 ~~~~~~~~~~
 
-Assuming there's a "some_file.bas" file at the working directory on disk, this statement will load it at parsing pass, just the same as copied the content of "some_file.bas" right there.
+Assuming there's a "some_file.bas" file at the working directory on the disk, this statement will load it at the loading pass, just the same as copied the content of "some_file.bas" right there.
 
 Read the [Customize an importer](https://github.com/paladin-t/my_basic/wiki/Customize-an-importer) page to get information about how to customize an importer.
 

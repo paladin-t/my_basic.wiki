@@ -1,4 +1,4 @@
-This is a sample to represent how to interop MY-BASIC with C#. I assume you already know how to compile MY-BASIC to a shared library, we will need to specify the library name later. First of all we need to make a C# declaration as:
+This is a sample to represent how to interop MY-BASIC with C#. I assume you already know how to compile MY-BASIC to a shared library, we will need to specify the library name in C# for P/Invoke. First of all we need to make a C# declaration as:
 
 ~~~~~~~~~~cs
 using System;

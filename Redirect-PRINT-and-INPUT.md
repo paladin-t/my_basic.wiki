@@ -47,4 +47,4 @@ mb_set_printer(bas, my_print);
 mb_set_inputer(bas, my_input);
 ~~~~~~~~~~
 
-Now your printer and inputer handlers would be invoked instead the standard ones.
+Now your customized printer and inputer handlers would be invoked instead of the standard ones.

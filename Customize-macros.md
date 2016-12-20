@@ -12,7 +12,7 @@ Enabled by default. Compiles with referenced array if this macro defined, otherw
 
 **MB_MAX_DIMENSION_COUNT**
 
-Defined as 4 by default. Change this to support arrays of bigger maximum dimensions.
+Defined as 4 by default. Change this to support arrays of bigger maximum dimensions. Note it cannot be greater than the maximum number which an `unsigned char` precision can hold.
 
 **MB_ENABLE_COLLECTION_LIB**
 

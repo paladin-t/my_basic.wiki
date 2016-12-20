@@ -33,7 +33,7 @@ r = fun(2 * 5)
 print r; a; b; c;
 ~~~~~~~~~~
  
-As you may see, a variable defined in a sub routine is only visible inside the local routine scope.
+As you may see, a variable defined in a sub routine is only visible inside the routine scope.
 
 **Tail recursion**
 
