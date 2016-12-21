@@ -9,6 +9,7 @@ Customizable print handler:
 ~~~~~~~~~~c
 int my_print(const char* fmt, ...) {
 	char buf[1024];
+
 	va_list argptr;
 
 	va_start(argptr, fmt);
@@ -28,6 +29,7 @@ Customizable input handler:
 ~~~~~~~~~~c
 int my_input(char* buf, int s) {
 	int result = 0;
+
 	if(fgets(buf, s, stdin) == 0) { /* Change me */
 		fprintf(stderr, "Error reading.\n");
 		exit(1);
