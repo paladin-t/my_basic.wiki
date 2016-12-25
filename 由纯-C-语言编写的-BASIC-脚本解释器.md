@@ -22,10 +22,10 @@ MY-BASIC 是一个具有动态类型属性的 BASIC 方言，像其他动态脚�
 * 实现了集合 **`LIST`** 和 **`DICT`** 及相关操作函数
 * 基于**引用记数**和**垃圾回收**的(列表、字典、自定义引用、原型、lambda 等)引用类型内存自动释放机制
 * 使用 `IMPORT` 语句导入多文件
-* 使用 **`DEF-ENDDEF`** 语句进行结构化自定义**子函数/子过程**定义，并支持尾递归优化
-* 结构化 `IF-THEN-ELSEIF-ELSE-ENDIF` 支持
-* 结构化 `FOR-TO-STEP-NEXT/FOR-IN-NEXT/WHILE-WEND/DO-UNTIL` 支持
-* 保留老式 `GOTO/GOSUB-RETURN` 支持
+* 使用 **`DEF/ENDDEF`** 语句进行结构化自定义**子函数/子过程**定义，并支持尾递归优化
+* 结构化 `IF/THEN/ELSEIF/ELSE/ENDIF` 支持
+* 结构化 `FOR/TO/STEP/NEXT`, `FOR/IN/NEXT`, `WHILE/WEND`, `DO/UNTIL` 支持
+* 保留老式 `GOTO`, `GOSUB/RETURN` 支持
 * 调试 API
 * 可定制内存池
 * 高度可扩展性，具易用性的 API，易于编写自定义脚本接口
