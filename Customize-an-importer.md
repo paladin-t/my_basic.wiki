@@ -1,4 +1,4 @@
-When using an `import` statement without the module (namespace) prefix, MY-BASIC tries to load a script source file in plain text format on disk as default. It's also able to customize an importer to make your own import algorithm. This is effective when you'd like to encrypt a part of your product.
+When using an `import` statement without the module prefix ('@'), MY-BASIC tries to load a script source file in plain text format on disk as default. It's also able to customize an importer to make your own import algorithm. This is effective when you'd like to encrypt a part of your product.
 
 Use the following function to customize an importer:
 
@@ -12,7 +12,7 @@ The handler type `mb_import_handler_t` is defined as:
 typedef int (* mb_import_handler_t)(struct mb_interpreter_t*, const char*);
 ~~~~~~~~~~
 
-Assuming when coded as `import "somewhere"`, then the string argument will be passed with the second `const char*` parameter. A handler will be invoked during parsing pass; you could do some class, routine, interface, etc. registration in a handler body.
+Assuming when coded as `import "somewhere"`, then the string argument will be passed to the second `const char*` parameter. A handler will be invoked during parsing pass; you may do some class, routine, interface, etc. registration in a handler body, or just load script text using a customized algorithm from IO.
 
 Read the [Import another file](https://github.com/paladin-t/my_basic/wiki/Import-another-file) page to get information about how import another plain source code file.
 
