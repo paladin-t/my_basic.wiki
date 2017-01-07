@@ -56,7 +56,7 @@ static int _cmp(struct mb_interpreter_t* s, void* l, void* r) {
 	return *p - *q;
 }
 
-static void _fmt(struct mb_interpreter_t* s, void* d, char* b, unsigned z) {
+static int _fmt(struct mb_interpreter_t* s, void* d, char* b, unsigned z) {
 	int result = 0;
 	int* p = (int*)d;
 
