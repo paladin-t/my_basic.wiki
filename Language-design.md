@@ -42,20 +42,18 @@ For addition, MY-BASIC supplies some other grammar make convenience. For example
 
 The code between `'[` and `']` won't be executed. The first line becomes `''[` if you add another `'`, which is a legal single line comment, and the last line `']` is a legal single line comment either, the commented code between them will be executed now! It's quick to switch from commented to uncommented and vice versa. It's pretty helpful for debugging.
 
-**Plan**
+**Future plan**
 
 I plan to develop MY-BASIC following several aspects: grammar and syntax, monolithic dynamic, concurrency, error handling, extended libraries. I couldn't guarantee to make no changes to the early plan; but I'll try to keep users' focus when writing and reading code in future versions.
 
-Need to add constructor to prototype.
+Since Aug. 2016:
 
-Will allow to split a single statement into multi-lines for convenience. Eg. collection initialization with data, constructor with arguments.
-
-Need to unify accessing methods to `list`, `dict`, `prototype`, `referenced usertype`. Will be possible to apply `.` (dot accessor) to `referenced usertype`.
-
-Might going to add concurrency support at two levels, the first one is to add coroutine in the language kernel, the other one is to add some concurrent paradigms in an extended library, such as thread and actor paradigms.
-
-I'd prefer to use structured exception handling for error handling. I'll add error handling after concurrency, since concurrency might be the last execution model.
-
-There are also a lot of extended library in plan, including but not limited to zip, file, network, text processing, database, encryption, date and time, pattern matching, GUI, threading; and some other enhancement for game development, including assets management, resource management, rendering, scene management, AI and behaviour patterns, etc. My goal is to make MY-BASIC an integrated application/game development kit, with an IDE.
+1. Need to add constructor to prototype.
+2. Will allow to split a single statement into multi-lines for convenience. Eg. collection initialization with data, constructor with arguments.
+3. ~~Need to unify accessing methods to `list`, `dict`, `prototype`, `referenced usertype`. Will be possible to apply `.` (dot accessor) to `referenced usertype`.~~ **DONE.**
+4. Might going to add concurrency support at two levels, the first one is to add coroutine in the language kernel, the other one is to add some concurrent paradigms in an extended library, such as thread and actor paradigms.
+5. I'd prefer to use structured exception handling for error handling. I'll add error handling after concurrency, since concurrency might be the last execution model.
+6. Will add a lightweight code editor.
+7. There are also a lot of extended library in plan, including but not limited to zip, file, network, text processing, database, encryption, date and time, pattern matching, GUI, threading; and some other enhancement for game development, including assets management, resource management, rendering, scene management, AI and behaviour patterns, etc. My goal is to make MY-BASIC an integrated application/game development kit, with an IDE.
 
 Sometimes we need a lightweight and flexible language, sometimes we need a ready to hand language to solve problems immediately. MY-BASIC will keep the compaction and simplification of the kernel for the first purpose; for the second purpose, an extension library should help users dedicating to specific domains conveniently, and inherit the simple style from the kernel.
