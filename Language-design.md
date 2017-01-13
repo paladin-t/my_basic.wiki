@@ -53,7 +53,7 @@ Since Aug. 2016:
 3. ~~Need to unify accessing methods to `list`, `dict`, `prototype`, `referenced usertype`. Will be possible to apply `.` (dot accessor) to `referenced usertype`.~~ [**DONE.**](https://github.com/paladin-t/my_basic/commit/1af1ecb5f1bfa92d523b773654c5b3b1be4d02c9)
 4. Might going to add concurrency support at two levels, the first one is to add coroutine in the language kernel, the other one is to add some concurrent paradigms in an extended library, such as thread and actor paradigms.
 5. I'd prefer to use structured exception handling for error handling. I'll add error handling after concurrency, since concurrency might be the last execution model.
-6. <u>Will add a lightweight code editor.</u> **IN PROGRESS.**
+6. <u>Will add a lightweight code editor.</u> [**IN PROGRESS.**](https://github.com/paladin-t/my_basic_code_editor_unity)
 7. <u>There are also a lot of extended library in plan, including but not limited to zip, file, network, text processing, database, encryption, date and time, pattern matching, GUI, threading; and some other enhancement for game development, including assets management, resource management, rendering, scene management, AI and behaviour patterns, etc. My goal is to make MY-BASIC an integrated application/game development kit, with an IDE.</u> **IN PROGRESS.**
 
 Sometimes we need a lightweight and flexible language, sometimes we need a ready to hand language to solve problems immediately. MY-BASIC will keep the compaction and simplification of the kernel for the first purpose; for the second purpose, an extension library should help users dedicating to specific domains conveniently, and inherit the simple style from the kernel.
