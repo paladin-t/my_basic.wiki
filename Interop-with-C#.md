@@ -3,7 +3,7 @@ This is a sample to represent how to interop MY-BASIC with C#. I assume you alre
 ~~~~~~~~~~cs
 using System;
 using System.Runtime.InteropServices;
-using bool_t = System.Int32;
+using bool_t = System.Char;
 using int_t = System.Int32;
 using real_t = System.Single;
 
@@ -23,8 +23,8 @@ namespace lib
 
         public const string LIB_NAME = "my_basic";
 
-        public const bool_t True = 1;
-        public const bool_t False = 0;
+        public const bool_t True = (bool_t)1;
+        public const bool_t False = (bool_t)0;
 
         public const int MB_FUNC_OK = 0;
         public const int MB_FUNC_IGNORE = 1;
@@ -184,53 +184,55 @@ namespace lib
             MB_MS_RETURNED = 1 << 1
         }
 
-        [StructLayout(LayoutKind.Explicit, Pack = 1)]
+        [StructLayout(LayoutKind.Explicit, CharSet = CharSet.Ansi, Pack = 1)]
         public struct mb_val_bytes_t
         {
             [FieldOffset(0)]
-            IntPtr ptr;
+            public IntPtr ptr;
             [FieldOffset(0)]
-            ulong ul;
+            public ulong ul;
             [FieldOffset(0)]
-            int_t i;
+            public int_t i;
             [FieldOffset(0)]
-            real_t r;
+            public real_t r;
         }
 
-        [StructLayout(LayoutKind.Explicit, Pack = 1)]
+        [StructLayout(LayoutKind.Explicit, CharSet = CharSet.Ansi, Pack = 1)]
         public struct mb_value_u
         {
             [FieldOffset(0)]
-            int_t integer;
+            public int_t integer;
             [FieldOffset(0)]
-            real_t float_point;
+            public real_t float_point;
             [FieldOffset(0)]
-            string str;
+            public IntPtr str;
             [FieldOffset(0)]
-            mb_data_e type;
+            public mb_data_e type;
             [FieldOffset(0)]
-            IntPtr usertype;
+            public IntPtr usertype;
             [FieldOffset(0)]
-            IntPtr usertype_ref;
+            public IntPtr usertype_ref;
             [FieldOffset(0)]
-            IntPtr array;
+            public IntPtr array;
             [FieldOffset(0)]
-            IntPtr list;
+            public IntPtr list;
             [FieldOffset(0)]
-            IntPtr list_it;
+            public IntPtr list_it;
             [FieldOffset(0)]
-            IntPtr dict;
+            public IntPtr dict;
             [FieldOffset(0)]
-            IntPtr dict_it;
+            public IntPtr dict_it;
             [FieldOffset(0)]
-            IntPtr instance;
+            public IntPtr instance;
             [FieldOffset(0)]
-            IntPtr routine;
+            public IntPtr routine;
             [FieldOffset(0)]
-            mb_val_bytes_t bytes;
+            public mb_val_bytes_t bytes;
+
+            public string String { get { return Marshal.PtrToStringAnsi(str); } }
         }
 
-        [StructLayout(LayoutKind.Sequential, Pack = 1)]
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi, Pack = 1)]
         public struct mb_value_t
         {
             public mb_data_e type;
