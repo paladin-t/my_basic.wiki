@@ -46,6 +46,11 @@ The code between `'[` and `']` won't be executed. The first line becomes `''[` i
 
 I plan to develop MY-BASIC following several aspects: grammar and syntax, monolithic dynamic, concurrency, error handling, extended libraries. I couldn't guarantee to make no changes to the plan; but I'll try to keep users' focus when writing and reading code in future versions.
 
+Since Jan. 2017:
+
+1. Distribute a stable release of version 1.2.
+2. Rewrite a new kernel as version 2.0, will keep the API compatibility as much as possible at the same time. Will change the interpretation mode to a bytecode compiler plus VM runtime way.
+
 Since Aug. 2016:
 
 1. Need to add constructor to prototype.
