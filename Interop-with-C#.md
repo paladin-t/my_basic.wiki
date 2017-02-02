@@ -456,7 +456,7 @@ namespace lib
 It's able to use MY-BASIC in C# with the declaration, considering we have a scripting interface for later invoking:
 
 ~~~~~~~~~~cs
-private int foo(IntPtr s, ref IntPtr l)
+private int _foo(IntPtr s, ref IntPtr l)
 {
 	int x;
 	int y;
@@ -480,7 +480,7 @@ Try test it now:
 IntPtr bas;
 lib.my_basic.mb_init();
 lib.my_basic.mb_open(out bas);
-lib.my_basic.mb_register_func(bas, "FOO", foo);
+lib.my_basic.mb_register_func(bas, "FOO", _foo);
 lib.my_basic.mb_load_string(bas, "print foo(22, 7);");
 lib.my_basic.mb_run(bas);
 lib.my_basic.mb_close(out bas);

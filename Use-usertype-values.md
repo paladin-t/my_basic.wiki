@@ -68,7 +68,7 @@ static int _fmt(struct mb_interpreter_t* s, void* d, char* b, unsigned z) {
 }
 ~~~~~~~~~~
 
-And a `_make_ref_int` function which returns a referenced integer:
+And a `MAKE_REF_INT` statement which returns a referenced integer:
 
 ~~~~~~~~~~c
 static int _make_ref_int(struct mb_interpreter_t* s, void** l) {

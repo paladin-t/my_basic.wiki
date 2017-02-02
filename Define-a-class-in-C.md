@@ -1,6 +1,6 @@
 It's able to define a class, add member variable and routine at C side. There's no difference between a class prototype defined in script and in C, a C class can link a script class as meta class, and vice versa. Further more, it's able to add member variables and methods to a class in C.
 
-Assuming we have a `_native_method` sub routine defined in C for later use:
+Assuming we have a `NATIVE_METHOD` sub routine defined in C for later use:
 
 ~~~~~~~~~~c
 static int _native_method(struct mb_interpreter_t* s, void** l, mb_value_t* va, unsigned ca, void* r, mb_has_routine_arg_func_t has, mb_pop_routine_arg_func_t pop) {

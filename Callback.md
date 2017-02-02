@@ -27,12 +27,12 @@ enddef
 native ' This is a registered native function
 ~~~~~~~~~~
 
-Note it won't work if call `native` before the `DEF fun` statement because the interpreter doesn't know necessary information until a `DEF` statement is evaluated during runtime.
+Note it won't work if call `NATIVE` before the `DEF fun` statement because the interpreter doesn't know necessary information until a `DEF` statement is evaluated during runtime.
 
 Now it's able to callback `fun` at C side as follow:
 
 ~~~~~~~~~~c
-static int native(struct mb_interpreter_t* s, void** l) {
+static int _native(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 
 	mb_assert(s && l);

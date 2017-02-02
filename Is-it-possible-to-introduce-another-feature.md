@@ -2,9 +2,9 @@ This page may more or less look like a TODO list. XD
 
 **Syntax**
 
-*Q: Are you going to implement `select-case` statement?*
+*Q: Are you going to implement the `SELECT/CASE` statements?*
 
-*A:* No. The `if` statement does it very well on multiple condition.
+*A:* No. The `IF` statement does it very well on multiple condition.
 
 *Q: Do you have any plan for concurrency?*
 

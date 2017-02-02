@@ -161,7 +161,7 @@ Don't forget to register it:
 mb_reg_fun(bas, foo);
 ~~~~~~~~~~
 
-After all these work done, it's able to apply the + operator to a `_foo_t` and an integer in MY-BASIC:
+After all these work done, it's able to apply the `+` operator to a `_foo_t` and an integer in MY-BASIC:
 
 ~~~~~~~~~~bas
 f = foo(100)
