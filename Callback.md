@@ -29,7 +29,7 @@ native ' This is a registered native function
 
 Note it won't work if call `native` before the `DEF fun` statement because the interpreter doesn't know necessary information until a `DEF` statement is evaluated during runtime.
 
-Now we are able to callback `fun` at C side as follow:
+Now it's able to callback `fun` at C side as follow:
 
 ~~~~~~~~~~c
 static int native(struct mb_interpreter_t* s, void** l) {
@@ -62,7 +62,7 @@ Not it needs uppercase identifier to lookup a routine (and other symbols in MY-B
 The most attractive part of callback in MY-BASIC is that there is no difference between a routine defined in script and in C. Assuming we have two C functions as follow:
 
 ~~~~~~~~~~c
-static int foo(struct mb_interpreter_t* s, void** l, mb_value_t* va, unsigned ca, void* r, mb_has_routine_arg_func_t has, mb_pop_routine_arg_func_t pop) {
+static int _foo(struct mb_interpreter_t* s, void** l, mb_value_t* va, unsigned ca, void* r, mb_has_routine_arg_func_t has, mb_pop_routine_arg_func_t pop) {
 	int result = MB_FUNC_OK;
 	mb_value_t val;
 	unsigned ia = 0;
@@ -83,7 +83,7 @@ static int foo(struct mb_interpreter_t* s, void** l, mb_value_t* va, unsigned ca
 	return result;
 }
 
-static int test(struct mb_interpreter_t* s, void** l) {
+static int _test(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 
 	mb_assert(s && l);
@@ -91,22 +91,22 @@ static int test(struct mb_interpreter_t* s, void** l) {
 	mb_check(mb_attempt_func_begin(s, l));
 	mb_check(mb_attempt_func_end(s, l));
 
-	mb_set_routine(s, l, "FOO", foo, true); /* Define a routine named "FOO" */
+	mb_set_routine(s, l, "FOO", _foo, true); /* Define a routine named "FOO" */
 
 	return result;
 }
 ~~~~~~~~~~
 
-Don't forget to register `test`:
+Don't forget to register `_test`:
 
 ~~~~~~~~~~c
-mb_reg_fun(bas, test);
+mb_reg_fun(bas, _test);
 ~~~~~~~~~~
 
-Now we can call the C function `foo` as a routine:
+Now we can call the C function `_foo` as a routine:
 
 ~~~~~~~~~~bas
 test     ' Call "test"
 
-foo(123) ' "foo" is defined as a routine when calling "test"
+foo(123) ' "foo" is defined as a routine after calling "test"
 ~~~~~~~~~~

@@ -453,12 +453,10 @@ namespace lib
 }
 ~~~~~~~~~~
 
-Note this only a tutorial for the moment, so I didn't expose each API of MY-BASIC.
-
 It's able to use MY-BASIC in C# with the declaration, considering we have a scripting interface for later invoking:
 
 ~~~~~~~~~~cs
-private int foo(System.IntPtr s, ref System.IntPtr l)
+private int foo(IntPtr s, ref IntPtr l)
 {
 	int x;
 	int y;
@@ -479,7 +477,7 @@ private int foo(System.IntPtr s, ref System.IntPtr l)
 Try test it now:
 
 ~~~~~~~~~~cs
-System.IntPtr bas;
+IntPtr bas;
 lib.my_basic.mb_init();
 lib.my_basic.mb_open(out bas);
 lib.my_basic.mb_register_func(bas, "FOO", foo);

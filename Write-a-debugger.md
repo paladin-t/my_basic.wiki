@@ -1,15 +1,15 @@
 MY-BASIC supplies four simple debug APIs:
 
  * `MBAPI int mb_debug_get(struct mb_interpreter_t* s, const char* n, mb_value_t* val);`
-Retrieves the value of a variable with a variable identifier
+Retrieves the value of a variable with a variable identifier.
  * `MBAPI int mb_debug_set(struct mb_interpreter_t* s, const char* n, mb_value_t val);`
-Sets the value of a variable with a variable identifier
+Sets the value of a variable with a variable identifier.
  * `MBAPI int mb_debug_get_stack_trace(struct mb_interpreter_t* s, void** l, char** fs, unsigned fc);`
 Gets current stack frame trace. It requires the `MB_ENABLE_STACK_TRACE` macro enabled to use this function.
  * `MBAPI int mb_debug_set_stepped_handler(struct mb_interpreter_t* s, mb_debug_stepped_handler_t h);`
-Sets a single step handler to an interpreter
+Sets a step by step handler to an interpreter interface.
 
-The `int (* mb_debug_stepped_handler_t)(struct mb_interpreter_t*, void**, char*, int, unsigned short, unsigned short);` signatured step by step handler will be called each time after execution of a statement. The get/set function pair would be useful for variable watching and modification. Note identifiers must be uppercase at the host side, assuming there is a variable `A` in script:
+The `int (* mb_debug_stepped_handler_t)(struct mb_interpreter_t*, void**, char*, int, unsigned short, unsigned short);` signatured step by step handler will be called each time after executed a statement. The get/set function pair would be useful for variable watching and modification. Note identifiers must be uppercase at the host side, assuming there is a variable `A` in script:
 
 ~~~~~~~~~~bas
 a = 0
@@ -35,4 +35,4 @@ char* frames[8];
 mb_check(mb_debug_get_stack_trace(s, l, frames, _countof(frames)));
 ~~~~~~~~~~
 
-MY-BASIC fills latest stack frame names to `frames` and fills with `NULL` if current stack depth is shallower than size of `frames`, or abandon deeper ones. It fills from inner to outer.
+MY-BASIC fills latest stack frame names to `frames` and fills with `NULL` if current stack depth is shallower than size of `frames`, or abandon deeper ones. It fills from inner out.

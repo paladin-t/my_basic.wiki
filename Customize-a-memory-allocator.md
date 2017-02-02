@@ -1,6 +1,6 @@
 **Get started**
 
-The memory is limited in embedded systems which can run for years and cause a severe waste of memory due to fragmentation. Besides, it's efficient for MY-BASIC to customizing a memory allocator, even on systems, with a plenty of memory. MY-BASIC provides an interface that let you do so.
+The memory is limited on embedded systems which can run for years and cause a severe waste of memory due to fragmentation. Besides, it's efficient for MY-BASIC to customizing a memory allocator, even on systems, with a mass of memory. MY-BASIC provides an interface that let you do so.
 
 An allocator need to be in form of:
 
@@ -14,7 +14,7 @@ And a freer:
 typedef void (* mb_memory_free_func_t)(char* p);
 ~~~~~~~~~~
 
-Then you could tell MY-BASIC to use them globally instead of standard `malloc` and `free` by:
+Then you can tell MY-BASIC to use them globally instead of standard `malloc` and `free` by calling:
 
 ~~~~~~~~~~c
 MBAPI int mb_set_memory_manager(mb_memory_allocate_func_t a, mb_memory_free_func_t f);
@@ -33,7 +33,7 @@ A typical workflow may looks like below:
 ~~~~~~~~~~c
 _open_mem_pool(); /* Open it */
 
-mb_set_memory_manager(_pop_mem, _push_mem); /* Register them */
+mb_set_memory_manager(_pop_mem, _push_mem); /* Set them */
 	
 {
 	mb_init();

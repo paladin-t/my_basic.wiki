@@ -54,7 +54,7 @@ while not s.empty()
 wend
 ~~~~~~~~~~
 
-Or another way to write it:
+Or another way to implement it:
 
 ~~~~~~~~~~bas
 class node
@@ -99,7 +99,7 @@ class stack
 endclass
 ~~~~~~~~~~
 
-With this version, it's possible to use some builtin functions to these [overridden methods](https://github.com/paladin-t/my_basic/wiki/Override-functions) as:
+With the second version, it's possible to apply some builtin functions to these [overridden methods](https://github.com/paladin-t/my_basic/wiki/Override-functions) as:
 
 ~~~~~~~~~~bas
 import "stack.bas"
@@ -113,6 +113,6 @@ while len(s) <> 0
 wend
 ~~~~~~~~~~
 
-Now it's able to reuse the `STACK` expediently.
+Now it's able to reuse the `STACK` utility expediently.
 
 Read the [Use prototype based class](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class) page to get information about how to write a class in MY-BASIC.

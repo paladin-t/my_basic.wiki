@@ -48,7 +48,7 @@ I plan to develop MY-BASIC following several aspects: grammar and syntax, monoli
 
 Since Jan. 2017:
 
-1. Distribute a stable release of version 1.2.
+1. Make a stable release distribution of version 1.2.
 2. Rewrite a new kernel as version 2.0, will keep the API compatibility as much as possible at the same time. Will change the interpretation mode to a bytecode compiler plus VM runtime way.
 
 Since Aug. 2016:
@@ -59,6 +59,6 @@ Since Aug. 2016:
 4. Might going to add concurrency support at two levels, the first one is to add coroutine in the language kernel, the other one is to add some concurrent paradigms in an extended library, such as thread and actor paradigms.
 5. I'd prefer to use structured exception handling for error handling. I'll add error handling after concurrency, since concurrency might be the last execution model.
 6. ~~Will add a lightweight code editor.~~ [**DONE.**](https://github.com/paladin-t/my_basic_code_editor_unity)
-7. <u>There are also a lot of extended library in plan, including but not limited to zip, file, network, text processing, database, encryption, date and time, pattern matching, GUI, threading; and some other enhancement for game development, including assets management, resource management, rendering, scene management, AI and behaviour patterns, etc. My goal is to make MY-BASIC an integrated application/game development kit, with an IDE.</u> [**IN PROGRESS.**](https://github.com/my-basic/my_basic_builder)
+7. <u>There are also a lot of extended library in plan, including without limitation the zip, file, network, text processing, database, encryption, date and time, pattern matching, GUI, threading; and some other enhancement for game development, including assets management, resource management, rendering, scene management, AI and behaviour patterns, etc. My goal is to make MY-BASIC an integrated application/game development kit, with an IDE.</u> [**IN PROGRESS.**](https://github.com/my-basic/my_basic_builder)
 
 Sometimes we need a lightweight and flexible language, sometimes we need a ready to hand language to solve problems immediately. MY-BASIC will keep the compaction and simplification of the kernel for the first purpose; for the second purpose, an extension library should help users dedicating to specific domains conveniently, and inherit the simple style from the kernel.

@@ -42,7 +42,7 @@ int my_input(char* buf, int s) {
 }
 ~~~~~~~~~~
 
-Register handlers to an interpreter:
+Register handlers to an interpreter instance:
 
 ~~~~~~~~~~c
 mb_set_printer(bas, my_print);

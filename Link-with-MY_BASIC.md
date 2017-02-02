@@ -1,4 +1,4 @@
-It's easy to either use MY-BASIC as a standalone interpreter or integrate it with your own projects by just copying the implementation files. But sometimes we'd like to link with MY-BASIC as a library. In this page, I'll explain how to expose MY-BASIC functions to make a library.
+It's easy to either use MY-BASIC as a standalone interpreter or integrate it with your own projects by just copying the kernel files. But sometimes we'd like to link with MY-BASIC as a library. In this page, I'll explain how to expose MY-BASIC functions to make a library.
 
 # Public functions
 
@@ -36,6 +36,6 @@ Private refers to functions which are only visible in a single C compilation uni
 
 Although, you can expose these static function by changing the symbol visibility if you really wish to. Follow below steps to make it:
 
-1. Remove the `static` keyword;
-2. Add an `MBAPI` attribute;
-3. Make sure your project referencing the MY-BASIC library could include the declaration of exposed functions, you can simply add them to `my_basic.h` or declare them in your projects.
+1. Remove the `static` keyword
+2. Add an `MBAPI` attribute
+3. Make sure your project referencing the MY-BASIC library could include the declaration of exposed functions, you can simply add them to `my_basic.h` or declare them in your projects

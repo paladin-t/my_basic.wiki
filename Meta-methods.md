@@ -35,9 +35,9 @@ sort(l)                  ' c)
 
 The `PRINT` statement will try to use a `tostring` method to serialize the text at a). And collections will use `hash` and `compare` methods to get a hash code or compare two elements to do a dictionary insertion at b) or a list sorting at c).
 
-The `hash` and `compare` meta function must be overridden together, because overriding only one of them is incomplete.
+The `hash` and `compare` meta function must be overridden together, because incompletely overriding only one of them will cause problems.
 
-Note the gist of hash and compare must be immutable once an object is created, or mutable hash value and compare result would bring about undetectable bug for collections. Thus the following code is **incorrect**:
+Note the gist is that the return values of hash and compare must be immutable once an object is created, or mutable hash value and compare result would bring about undetectable bug for collections. Thus the following code is **incorrect**:
 
 ~~~~~~~~~~bas
 d = dict()

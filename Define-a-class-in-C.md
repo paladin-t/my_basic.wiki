@@ -1,9 +1,9 @@
 It's able to define a class, add member variable and routine at C side. There's no difference between a class prototype defined in script and in C, a C class can link a script class as meta class, and vice versa. Further more, it's able to add member variables and methods to a class in C.
 
-Assuming we have a `native_method` sub routine defined in C for later use:
+Assuming we have a `_native_method` sub routine defined in C for later use:
 
 ~~~~~~~~~~c
-static int native_method(struct mb_interpreter_t* s, void** l, mb_value_t* va, unsigned ca, void* r, mb_has_routine_arg_func_t has, mb_pop_routine_arg_func_t pop) {
+static int _native_method(struct mb_interpreter_t* s, void** l, mb_value_t* va, unsigned ca, void* r, mb_has_routine_arg_func_t has, mb_pop_routine_arg_func_t pop) {
 	int result = MB_FUNC_OK;
 	mb_value_t val;
 	unsigned ia = 0;
@@ -28,7 +28,7 @@ static int native_method(struct mb_interpreter_t* s, void** l, mb_value_t* va, u
 There are two functions `mb_begin_class`, `mb_end_class` correspond to the `CLASS`/`ENDCLASS` statements which can be used to declare a class in C; and we can use `mb_add_var` and `mb_set_routine` to set member of a class. For instance, we can do something in C:
 
 ~~~~~~~~~~c
-static int do_something_in_c(struct mb_interpreter_t* s, void** l) {
+static int _do_something_in_c(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	mb_value_t clz;
 	mb_value_t script_base;
@@ -48,7 +48,7 @@ static int do_something_in_c(struct mb_interpreter_t* s, void** l) {
 	mb_check(mb_begin_class(s, l, "NATIVE_BASE", metas, 1, &clz));        /* Declare a "NATIVE_BASE" class which links "SCRIPT_BASE" as a meta class */
 	mb_make_int(cval, 123);
 	mb_check(mb_add_var(s, l, "C", cval, true));                          /* Add a member variable "C" */
-	mb_check(mb_set_routine(s, l, "NATIVE_METHOD", native_method, true)); /* Add a member method "NATIVE_METHOD" */
+	mb_check(mb_set_routine(s, l, "NATIVE_METHOD", _native_method, true)); /* Add a member method "NATIVE_METHOD" */
 	mb_check(mb_end_class(s, l));
 
 	return result;

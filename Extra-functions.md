@@ -1,4 +1,4 @@
-MY-BASIC contains severial utility functions which are not written inner the "core/my_basic.c", but in the "**shell/main.c**". This page describes all these functions.
+MY-BASIC contains severial utility functions which are not written in the "core/my_basic.c", but in the "**shell/main.c**". This page describes all these functions.
 
 **beep**
 
@@ -10,7 +10,7 @@ Beeps once with the speaker. The simplest sample for writing a customized script
 
 `gc()`
 
-Tries to trigger garbage collection, and returns how much bytes collected.
+Tries to trigger garbage collection, and returns how much bytes have been collected.
 
 **now**
 
@@ -33,13 +33,13 @@ More... | Refer to [strftime](http://www.cplusplus.com/reference/ctime/strftime/
 
 `os()`
 
-Gets current OS name.
+Gets the name of current OS.
 
 **raise**
 
 `raise()`/`raise(ABORT_CODE)`
 
-Raises an error with or without an abort code.
+Raises an error, with an optional abort code.
 
 **sys**
 

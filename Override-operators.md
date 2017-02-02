@@ -94,7 +94,7 @@ static int _add(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value
 }
 ~~~~~~~~~~
 
-Another unary negative (-) operator as well:
+Another unary negative (`-`) operator as well:
 
 ~~~~~~~~~~c
 static int _neg(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value_t* right, mb_value_t* ret) {

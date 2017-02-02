@@ -129,4 +129,4 @@ mb_register_func(bas, "BIT_RSHIFT", _bit_rshift);
 
 Note:
 
-Since MY-BASIC use signed int for `int_t` as default, you might need to redefine `int_t` to support precise unsigned bit operations and `mb_strtol` as well.
+Since MY-BASIC use signed int for `int_t` as default, you might need to redefine `int_t` to support bit operations of unsigned integer, and don't forget to redefine `mb_strtol` as well.

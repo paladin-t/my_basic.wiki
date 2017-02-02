@@ -1,4 +1,4 @@
-MY-BASIC build-in types are quite few. It’s easy to use usertype in MY-BASIC. It can accept whatever type you give it.
+There are quite few buildin types in MY-BASIC. It’s easy to use usertype in MY-BASIC. It can accept data whatever the type is you give it.
 
 MY-BASIC doesn’t care what the usertype is; it just holds a usertype value at a variable or an array element. Note `MB_SIMPLE_ARRAY` macro must be disabled when you wish to store usertype in arrayes.
 
@@ -11,7 +11,7 @@ There are only two essential interfaces to get or set a simple usertype: `mb_pop
 If you'd like to assign a value bigger than `sizeof(void*)`, you need to do the follow steps:
 
 1. Redefine `typedef unsigned char mb_val_bytes_t[...];` in `my_basic.h` to enlarge the type
-2. Copy a value to `mb_value_t.value.bytes`
+2. Copy a value to `mb_value_t.value.bytes` to assign it
 
 **Referenced usertype**
 
@@ -68,10 +68,10 @@ static int _fmt(struct mb_interpreter_t* s, void* d, char* b, unsigned z) {
 }
 ~~~~~~~~~~
 
-And a `make_ref_int` function which returns a referenced integer:
+And a `_make_ref_int` function which returns a referenced integer:
 
 ~~~~~~~~~~c
-static int make_ref_int(struct mb_interpreter_t* s, void** l) {
+static int _make_ref_int(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 
 	mb_assert(s && l);
@@ -97,7 +97,7 @@ It uses the `_unref` to release the actual usertype, `_clone` to duplicate it wh
 Then here's a function that uses the integer pointer:
 
 ~~~~~~~~~~bas
-static int use_ref_int(struct mb_interpreter_t* s, void** l) {
+static int _use_ref_int(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 
 	mb_assert(s && l);
