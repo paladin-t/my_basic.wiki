@@ -68,6 +68,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Redefine int_t and real_t](https://github.com/paladin-t/my_basic/wiki/Redefine-int_t-and-real_t)
 
+ * [Convert between string and real](https://github.com/paladin-t/my_basic/wiki/Convert-between-string-and-real)
+
  * [Customize an importer](https://github.com/paladin-t/my_basic/wiki/Customize-an-importer)
 
 * [More scripting APIs](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs)
