@@ -3,7 +3,7 @@ This is a sample to represent how to interop MY-BASIC with C#. I assume you alre
 ~~~~~~~~~~cs
 using System;
 using System.Runtime.InteropServices;
-using bool_t = System.Char;
+using bool_t = System.Byte;
 using int_t = System.Int32;
 using real_t = System.Single;
 
