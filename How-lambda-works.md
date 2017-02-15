@@ -1,14 +1,14 @@
-I'll explain how does lambda works in MY-BASIC in this page.
+I'll explain how does lambda work in MY-BASIC in this page.
 
-MY-BASIC deals with lambda creation during runtime but not parsing time according to its interpretation mechanism. The implementation is simple. There are five key points:
+MY-BASIC deals with lambda creation during runtime than parsing time according to its interpretation mechanism. The implementation is simple. There are five key points:
 
 1. **Create a lambda.** And its own scope, mark parameter list and upvalues (values in outer scope referenced in a lambda)
 2. **Prepare scope information.** Store lambda information into its outer scopes which its upvalues refer to. This is a preparation for the 3rd step
 3. **Maintain the scope.** Iterate through and check lambda information marked in step 2 when the scope went out of use, generate a new hanged scope and duplicate upvalues into it. Note different lambdas referencing the same outer scope should share a same new generated scope; so the hanged scope is also managed by Reference Counting and GC, lambdas should reference hanged scopes instead of its original ones
-4. **Invoke a lambda.** Similar to ordinary sub routines, the only difference is we have to link the hanged scope chain properly before invoking to let a lambda know where to lookup values, and unlink them after invoking
+4. **Invoke a lambda.** Similar to ordinary sub routines, the only difference is that we have to link the hanged scope chain properly before invoking to let a lambda know where to lookup values, and unlink them after invoking
 5. **Release a lambda.** Unreference a lambda and each node of its hanged scope chain because both lambda and hanged scope are referenced type
 
-I’ve written another wiki [page](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction) to describe the usage of lambda in MY-BASIC. Now I’d like to talk some detail of my implementation. For example assuming we have a piece of code:
+I’ve written another wiki [page](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction) to describe the usage of lambda in MY-BASIC. Now I’d like to talk some detail of the implementation. For example assuming we have a piece of code:
 
 ~~~~~~~~~~bas
 global_factor = 2
@@ -34,7 +34,7 @@ After returning from `multiplier` at Step b, the “multiplier” scope goes to 
 
 ![](https://github.com/paladin-t/my_basic/wiki/img/lambda_2.png)
 
-Wait a moment, our lambda expression captured an outer `n` and another `global_factor`, what we need to do when the "multiplier" scope went out is duplicating the scope, and put all values which were referenced by lambda into the new generated scope:
+Wait a moment, the lambda expression captured an outer `n` and another `global_factor`, what we need to do when the "`multiplier`" scope went out is duplicating the scope, and put all values which were referenced by lambda into the new generated scope:
 
 ![](https://github.com/paladin-t/my_basic/wiki/img/lambda_3.png)
 
