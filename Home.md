@@ -8,6 +8,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
  * [Language design](https://github.com/paladin-t/my_basic/wiki/Language-design)
 
+ * [How lambda works](https://github.com/paladin-t/my_basic/wiki/How-lambda-works)
+
  * [Passes](https://github.com/paladin-t/my_basic/wiki/Passes)
 
  * [Interpreter workflow diagram](https://github.com/paladin-t/my_basic/wiki/Interpreter-workflow-diagram)
