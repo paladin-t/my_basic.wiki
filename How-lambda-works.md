@@ -1,4 +1,4 @@
-I'll explain how does lambda work in MY-BASIC in this page.
+I'll explain how lambda works in MY-BASIC in this page.
 
 MY-BASIC deals with lambda creation during runtime than parsing time according to its interpretation mechanism. The implementation is simple. There are five key points:
 
