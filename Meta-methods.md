@@ -1,4 +1,4 @@
-There are some essential meta methods which MY-BASIC would use for particular contexts. Assuming we got a class as below:
+There are some essential meta methods which are called in MY-BASIC for particular contexts. Assuming we get a class as below:
 
 ~~~~~~~~~~bas
 class cls
@@ -8,7 +8,7 @@ print clz;               ' a)
 d = dict(clz, 1, clz, 2) ' b)
 ~~~~~~~~~~
 
-It will just print the type name "CLASS" at a). The collections use the raw pointer to get hash code or compare two class instances. It's useful to let us to specify behavior of these usage. See the code below:
+It just prints the type name "CLASS" at a). The address of an object is not operable in MY-BASIC code, however the collections use the address of advanced types to get hash values or to compare two class instances. Sometimes it's necessary to be able to customize behavior of these operations. See the code below:
 
 ~~~~~~~~~~bas
 class clz
@@ -33,11 +33,11 @@ l = list(clz, clz)
 sort(l)                  ' c)
 ~~~~~~~~~~
 
-The `PRINT` statement will try to use a `tostring` method to serialize the text at a). And collections will use `hash` and `compare` methods to get a hash code or compare two elements to do a dictionary insertion at b) or a list sorting at c).
+The `PRINT` statement will try to use a method named `tostring` to prompt the text at a). And collections will use methods named `hash` and `compare` to get a hash value or to compare two elements to make a dictionary insertion at b) or a list sorting at c).
 
-The `hash` and `compare` meta function must be overridden together, because incompletely overriding only one of them will cause problems.
+The `hash` and `compare` meta functions must be overridden both together, or incompletely overriding only one of them will cause problems.
 
-Note the gist is that the return values of hash and compare must be immutable once an object is created, or mutable hash value and compare result would bring about undetectable bug for collections. Thus the following code is **incorrect**:
+Note the gist is that the return values of hash and compare must be immutable once an object is created, or mutable hash value and compare result would bring about undetectable bug for collections. Thus the following code is **incorrect** with the previous `clz` by changing something that would affect the return values:
 
 ~~~~~~~~~~bas
 d = dict()

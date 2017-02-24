@@ -2,7 +2,7 @@ MY-BASIC supports overridden functions for `prototype` and `referenced usertype`
 
 **Class instance**
 
-It allowes to override functions for: `TYPE`, `VAL`, `LEN`, `GET`, `SET`; `PUSH`, `POP`, `PEEK`, `INSERT`, `SORT`, `EXIST`, `INDEX_OF`, `REMOVE`, `CLEAR`. Define a member function with a `_` (underline) prefix to redirect execution to it. For example `_LEN` for overridding `LEN`, `_PUSH` for overridding `PUSH`, and so on. Overridden member functions accept any number and type of arguments, and could return any type of result.
+It's allowed to override functions of: `TYPE`, `VAL`, `LEN`, `GET`, `SET`; `PUSH`, `POP`, `PEEK`, `INSERT`, `SORT`, `EXIST`, `INDEX_OF`, `REMOVE`, `CLEAR`. Define a member function with an underline (`_`) prefix to redirect execution to it. For example `_LEN` for overridding `LEN`, `_PUSH` for overridding `PUSH`, and so on. Overridden member functions accept any type and count of arguments, and could return any type of result.
 
 **Referenced usertype**
 

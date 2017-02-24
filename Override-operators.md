@@ -1,4 +1,4 @@
-MY-BASIC allows meta operator overriding for a referenced usertype. Assuming we got a referenced usertype defined as follow:
+It's allowed to override meta operators in MY-BASIC for a referenced usertype. Assuming we get a referenced usertype defined as follow:
 
 ~~~~~~~~~~c
 typedef struct _foo_t {
@@ -51,7 +51,7 @@ static void* _clone_func(struct mb_interpreter_t* s, void* f) {
 }
 ~~~~~~~~~~
 
-Now let's define an add operator (`+`) function which accepts a `_foo_t` with an integer or another `_foo_t` then calculates a sum:
+Now let's define an add operator (`+`) function which accepts a `_foo_t` with an integer or another `_foo_t`, then calculates a sum:
 
 ~~~~~~~~~~c
 static int _add(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value_t* right, mb_value_t* ret) {
@@ -169,7 +169,7 @@ t = -(2 + f + 1 + f)
 print t;
 ~~~~~~~~~~
 
-MY-BASIC supports overriding with `MB_MF_IS` for the `is` operator, `MB_MF_ADD` for `+`, `MB_MF_SUB` for `-`, `MB_MF_MUL` for `*`, `MB_MF_DIV` for `/`, `MB_MF_NEG` for unary `-`.
+It's supported in MY-BASIC to override with `MB_MF_IS` for the `IS` operator, `MB_MF_ADD` for `+`, `MB_MF_SUB` for `-`, `MB_MF_MUL` for `*`, `MB_MF_DIV` for `/`, `MB_MF_NEG` for unary `-`.
 
 Note that it requires `MB_ENABLE_USERTYPE_REF` defined to use referenced usertype.
 
