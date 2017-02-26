@@ -49,4 +49,4 @@ mb_set_printer(bas, my_print);
 mb_set_inputer(bas, my_input);
 ~~~~~~~~~~
 
-Now your customized printer and inputer handlers would be invoked instead of the standard ones.
+Now your customized printer and inputer handlers would be invoked instead of the standard ones. Note you still need to use `PRINT` and `INPUT` in script after redirecting them.
