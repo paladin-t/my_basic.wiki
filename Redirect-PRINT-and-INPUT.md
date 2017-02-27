@@ -8,19 +8,28 @@ Customizable print handler:
 
 ~~~~~~~~~~c
 int my_print(const char* fmt, ...) {
-	char buf[1024];
-
+	char buf[64];
+	char* ptr = buf;
+	size_t len = sizeof(buf);
+	int result = 0;
 	va_list argptr;
 
 	va_start(argptr, fmt);
-
-	vsnprintf(buf, sizeof(buf), fmt, argptr);
-
+	result = vsnprintf(ptr, len, fmt, argptr);
+	if(result < 0) {
+		fprintf(stderr, "Encoding error.\n");
+	} else if(result > (int)len) {
+		len = result + 1;
+		ptr = (char*)malloc(result + 1);
+		result = vsnprintf(ptr, len, fmt, argptr);
+	}
 	va_end(argptr);
+	if(result >= 0)
+		printf(ptr); /* Change me */
+	if(ptr != buf)
+		free(ptr);
 
-	printf(buf); /* Change me */
-
-	return MB_FUNC_OK;
+	return result;
 }
 ~~~~~~~~~~
 
