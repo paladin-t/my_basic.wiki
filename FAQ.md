@@ -10,7 +10,7 @@
 
 *Q: Where can I learn some basic grammar about MY-BASIC?*
 
-*A:* MY-BASIC is a dynamic typed programming language. It supports structured grammar, and implements a style of OOP called prototype-based programming paradigm, furthermore it offers a functional programming ability with lambda abstraction. It supports common modern programming concepts. Experiences on any other BASIC dialects will be helpful to understand and think in MY-BASIC. Anyway, necessary introductions are available in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf).
+*A:* MY-BASIC is a dynamic typed programming language. It supports structured grammar, and implements a style of OOP called prototype-based programming paradigm, furthermore it offers a functional programming ability with lambda abstraction. It supports common modern programming concepts. Experiences on any other BASIC dialects will be helpful to understand and think in MY-BASIC. Anyway, necessary introductions are available in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf).
 
 *Q: Where can I get some samples?*
 
@@ -18,7 +18,7 @@
 
 *Q: How is MY-BASIC documented?*
 
-*A:* You can download a latest [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf), it's a reference handbook for quick query. Some other principles and patterns are documented on the [Wiki](https://github.com/paladin-t/my_basic/wiki/Home).
+*A:* You can download a latest [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf), it's a reference handbook for quick query. Some other principles and patterns are documented on the [Wiki](https://github.com/paladin-t/my_basic/wiki/Home).
 
 *Q: Why do you put the implementation in a single file?*
 
@@ -46,7 +46,7 @@
 
 *Q: How about programming libraries?*
 
-*A:* MY-BASIC supplies a small set of frequently used functions as a standard library which provides some fundamental numeric, string and collection functions. You can see the "Core and Standard Libraries" and "Collection Libraries" section in the [MY-BASIC Quick Reference](https://github.com/paladin-t/my_basic/blob/master/MY-BASIC%20Quick%20Reference.pdf) for details. See the [Wiki](https://github.com/paladin-t/my_basic/wiki/More-scripting-API) page to get information about more scripting APIs.
+*A:* MY-BASIC supplies a small set of frequently used functions as a standard library which provides some fundamental numeric, string and collection functions. You can see the "Core and Standard Libraries" and "Collection Libraries" section in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf) for details. See the [Wiki](https://github.com/paladin-t/my_basic/wiki/More-scripting-API) page to get information about more scripting APIs.
 
 # Others
 
