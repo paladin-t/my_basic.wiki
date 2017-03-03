@@ -24,8 +24,8 @@ static int _find(struct mb_interpreter_t* s, void** l) {
 	mb_check(mb_attempt_close_bracket(s, l));
 
 	found = -1;
-	hlen = strlen(haystack);
-	nlen = strlen(needle);
+	hlen = (int)strlen(haystack);
+	nlen = (int)strlen(needle);
 	for( ; i < hlen; i++) {
 		for(j = 0; j < nlen; j++) {
 			if(haystack[i + j] != needle[j])
