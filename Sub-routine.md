@@ -39,9 +39,9 @@ As you may see, a variable defined in a sub routine is only visible inside the r
 
 MY-BASIC supports recursive sub routines and tail recursion optimization.
 
-**Variable arguments**
+**Variadic arguments**
 
-We can't tell how many arguments will a routine receive while defining it sometimes; MY-BASIC uses variable arguments for this case. Use the variable argument list symbol, with triple dots, in the parameter list of a routine to represent "more arguments" can be received; or pass it to a routine to tell it to take as many as it does; the symbol `...` pops arguments literally when using it in a routine body:
+We can't tell the exact arity that a routine receives while defining it sometimes; MY-BASIC uses variadic arguments for this case. Use the variadic arguments symbol, with triple dots, in the parameter list of a routine to represent "more arguments" can be received; or pass it to a routine to tell it to take as many as it does; the symbol `...` pops arguments literally when using it in a routine body:
 
 ~~~~~~~~~~bas
 def foo(a, b, ...)
@@ -52,10 +52,10 @@ def bar(...)
 	return foo(...)
 enddef
 
-print bar("Variable", "argument", "list", "...");
+print bar("Variadic", "argument", "list", "...");
 ~~~~~~~~~~
 
-Use the `LEN` statement to tell how many arguments are still there in a variable argument list as `LEN(...)`. We may write something like below to enumerate all arguments:
+Use the `LEN` statement to tell how many arguments are still there in a variadic argument list as `LEN(...)`. We may write something like below to enumerate all arguments:
 
 ~~~~~~~~~~bas
 l = len(...)

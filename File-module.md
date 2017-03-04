@@ -222,7 +222,7 @@ static int _file_write(struct mb_interpreter_t* s, void** l) {
 
 	fp = (FILE*)up;
 
-	while(mb_has_arg(s, l)) { /* Support variable arguments */
+	while(mb_has_arg(s, l)) { /* Support variadic arguments */
 		mb_check(mb_pop_value(s, l, &val));
 		switch(val.type) {
 		case MB_DT_INT:
@@ -270,7 +270,7 @@ static int _file_write_line(struct mb_interpreter_t* s, void** l) {
 
 	fp = (FILE*)up;
 
-	while(mb_has_arg(s, l)) { /* Support variable arguments */
+	while(mb_has_arg(s, l)) { /* Support variadic arguments */
 		mb_check(mb_pop_value(s, l, &val));
 		switch(val.type) {
 		case MB_DT_INT:
