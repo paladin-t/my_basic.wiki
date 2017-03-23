@@ -337,3 +337,34 @@ s.set_member1(7)
 r = s.get_member0() / s.get_member1()
 print r;
 ~~~~~~~~~~
+
+But the fact is developers often would use more than one type. You may wrap the actual pointer of data in a typed struct as following pseudo code:
+
+~~~~~~~~~~c
+struct TypedRef {
+	enum type;
+	void* data;
+};
+~~~~~~~~~~
+
+Or make them inheriting from a common C++ base class:
+
+~~~~~~~~~~c++
+struct RefBase {
+	virtual int getType(void) const = 0;
+};
+
+struct Ref0 : public RefBase {
+	virtual int getType(void) const {
+		return 0;
+	}
+};
+
+struct Ref1 : public RefBase {
+	virtual int getType(void) const {
+		return 1;
+	}
+};
+~~~~~~~~~~
+
+As whatever how you can check the type. It's up to you.
