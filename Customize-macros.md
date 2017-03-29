@@ -22,6 +22,10 @@ Enabled by default. Compiles including `LIST` and `DICT` libraries if this macro
 
 Enabled by default. Compiles with referenced usertype support if this macro defined.
 
+**MB_ENABLE_ALIVE_CHECKING_ON_USERTYPE_REF**
+
+Enabled by default. Compiles with alive object checking functionality on referenced usertype if this macro defined.
+
 **MB_ENABLE_CLASS**
 
 Enabled by default. Compiles with class (prototype) support if this macro defined.
