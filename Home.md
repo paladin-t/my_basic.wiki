@@ -26,6 +26,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 	* [Lambda abstraction](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction)
 
+	* [Multiple condition](https://github.com/paladin-t/my_basic/wiki/Multiple-condition)
+
 * Understanding data type system in MY-BASIC
 
 	* [Collection manipulation](https://github.com/paladin-t/my_basic/wiki/Collection-manipulation)

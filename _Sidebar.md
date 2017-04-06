@@ -9,6 +9,7 @@
 	* [Module (namespace)](https://github.com/paladin-t/my_basic/wiki/Module-(namespace))
 	* [Sub routine](https://github.com/paladin-t/my_basic/wiki/Sub-routine)
 	* [Lambda abstraction](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction)
+	* [Multiple condition](https://github.com/paladin-t/my_basic/wiki/Multiple-condition)
 * Understanding data type system in MY-BASIC
 	* [Collection manipulation](https://github.com/paladin-t/my_basic/wiki/Collection-manipulation)
 	* [Manipulate an array](https://github.com/paladin-t/my_basic/wiki/Manipulate-an-array)

@@ -54,7 +54,7 @@ Since Jan. 2017:
 Since Aug. 2016:
 
 1. Need to add constructor to prototype
-2. Will allow to split a single statement into multi-lines for convenience. Eg. collection initialization with data, constructor with arguments
+2. ~~Will allow to split a single statement into multi-lines for convenience~~ [**DONE**](https://github.com/paladin-t/my_basic/commit/4079cfd7d1c0897bd59aabcdc0285a378b934d78)
 3. ~~Need to unify accessing methods to `list`, `dict`, `prototype`, `referenced usertype`. Will be possible to apply `.` (dot accessor) to `referenced usertype`~~ [**DONE**](https://github.com/paladin-t/my_basic/commit/1af1ecb5f1bfa92d523b773654c5b3b1be4d02c9)
 4. Might going to add concurrency support at two levels, the first one is to add coroutine in the language kernel, the other one is to add some concurrent paradigms in an extended library, such as thread and actor paradigms
 5. I'd prefer to use structured exception handling for error handling. I'll add error handling after concurrency, since concurrency might be the last execution model
