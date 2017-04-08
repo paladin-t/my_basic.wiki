@@ -6,7 +6,7 @@ LIST | Creates a list
 DICT | Creates a dictionary
 PUSH | Pushes a value to the tail of a list, overridable for referenced usertype and class instance
 POP | Pops a value from the tail of a list, overridable for referenced usertype and class instance
-PEEK | Peeks the value of a tail of a list, overridable for referenced usertype and class instance
+BACK | Peeks the value of a tail of a list, overridable for referenced usertype and class instance
 INSERT | Inserts a value at a specific position of a list, overridable for referenced usertype and class instance
 SORT | Sorts a list increasingly, overridable for referenced usertype and class instance
 EXIST | Tells whether a list contains a specific **value** (**not index**), or whether a dictionary contains a specific key, overridable for referenced usertype and class instance
@@ -32,7 +32,7 @@ For example:
 ~~~~~~~~~~bas
 l = list(1, 2, 3, 4)
 set(l, 1, “b”)
-print exist(l, 2); pop(l); peek(l); len(l);
+print exist(l, 2); pop(l); back(l); len(l);
 
 d = dict(1, “one”, 2, “two”)
 set(d, 3, “three”)
