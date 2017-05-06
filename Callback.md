@@ -22,6 +22,8 @@ Besides, it's able to call a script routine from C side as well, for instance, a
 ~~~~~~~~~~bas
 def fun(num)
 	print num;
+
+	return num * 2 ' Return a new value back
 enddef
 
 native ' This is a registered native function
@@ -43,19 +45,22 @@ static int _native(struct mb_interpreter_t* s, void** l) {
 	{
 		mb_value_t routine;
 		mb_value_t args[1];
+		mb_value_t ret;
 
 		mb_get_routine(s, l, "FUN", &routine);   /* Get the "FUN" routine */
 
 		args[0].type = MB_DT_INT;
 		args[0].value.integer = 123;
-		mb_eval_routine(s, l, routine, args, 1); /* Evaluate the "FUN" routine with arguments */
+		mb_make_nil(ret);
+		mb_eval_routine(s, l, routine, args, 1, &ret); /* Evaluate the "FUN" routine with arguments, and get back the returned value */
+		printf("Returned %d.\n", ret.value.integer);
 	}
 
 	return result;
 }
 ~~~~~~~~~~
 
-Not it needs uppercase identifier to lookup a routine (and other symbols in MY-BASIC). You still have to pass an `mb_value_t args[1]` array to `mb_eval_routine(s, l, routine, args, 0);` even if it's a parameterless routine.
+Note it needs uppercase identifier to lookup a routine (and other symbols in MY-BASIC). You still have to pass an `mb_value_t args[1]` array to `mb_eval_routine(s, l, routine, args, 0, NULL);` even if it's a parameterless routine. The last parameter `mb_value_t* ret` is optional.
 
 **Call from script to C**
 
