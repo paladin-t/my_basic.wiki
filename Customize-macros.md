@@ -46,6 +46,10 @@ Enabled by default. Compiles with UTF8 manipulation ability if this macro is def
 
 Enabled by default. Compiles with UTF8 token support if this macro defined, this feature requires MB_ENABLE_UNICODE enabled.
 
+**MB_ENABLE_FORK**
+
+Enabled by default. Compiles with fork support if this macro defined.
+
 **MB_GC_GARBAGE_THRESHOLD**
 
 Defined as 16 by default. It will trigger a sweep-collect GC cycle when such number of deallocation occurred.

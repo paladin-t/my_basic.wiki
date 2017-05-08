@@ -306,6 +306,13 @@ namespace lib
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_reset(ref IntPtr s, bool_t clrf = False);
 
+        [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
+        public static extern int mb_fork(out IntPtr s, IntPtr r);
+        [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
+        public static extern int mb_close_forked(out IntPtr s);
+        [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
+        public static extern int mb_get_forked_from(IntPtr s, out IntPtr src);
+
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_register_func(IntPtr s, string n, [MarshalAs(UnmanagedType.FunctionPtr)]mb_func_t f);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
