@@ -278,7 +278,9 @@ namespace lib
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate void mb_alive_marker(IntPtr s, IntPtr h, mb_value_t val);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        public delegate void mb_alive_checker(IntPtr s, IntPtr h, mb_value_t val, [MarshalAs(UnmanagedType.FunctionPtr)]mb_alive_marker marker);
+        public delegate void mb_alive_checker(IntPtr s, IntPtr h, [MarshalAs(UnmanagedType.FunctionPtr)]mb_alive_marker marker);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        public delegate void mb_alive_value_checker(IntPtr s, IntPtr h, mb_value_t val, [MarshalAs(UnmanagedType.FunctionPtr)]mb_alive_marker marker);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int mb_meta_operator_t(IntPtr s, ref IntPtr l, ref mb_value_t lv, ref mb_value_t rf, ref mb_value_t ret);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -392,7 +394,9 @@ namespace lib
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_unref_value(IntPtr s, ref IntPtr l, mb_value_t val);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_set_alive_checker_of_value(IntPtr s, ref IntPtr l, mb_value_t val, [MarshalAs(UnmanagedType.FunctionPtr)]mb_alive_checker f);
+        public static extern int mb_set_alive_checker(IntPtr s, [MarshalAs(UnmanagedType.FunctionPtr)]mb_alive_checker f);
+        [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
+        public static extern int mb_set_alive_checker_of_value(IntPtr s, ref IntPtr l, mb_value_t val, [MarshalAs(UnmanagedType.FunctionPtr)]mb_alive_value_checker f);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_override_value(IntPtr s, ref IntPtr l, mb_value_t val, mb_meta_func_u m, [MarshalAs(UnmanagedType.FunctionPtr)]IntPtr f);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
