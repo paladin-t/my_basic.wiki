@@ -6,13 +6,13 @@ MY-BASIC 是个由不到两万行纯 C 代码编写而成的轻量级、跨平�
 
 ## 关键特性
 
-MY-BASIC 是一个具有动态类型属性的 BASIC 方言，像其他动态脚本和 BASIC 一样具有简单灵活的特点。MY-BASIC 具有一系列特点，包括但不限于：
+MY-BASIC 是一门动态类型的 BASIC 方言，兼具 BASIC 简单易学的语法和动态语言的天性；造就了其灵活简洁的优点。MY-BASIC 具有一系列特性，包括但不限于：
 
 * 遵从 MIT 协议不论商用与否使用 MY-BASIC 完全**免费**
 * 使用 **ANSI C** 编写，源代码可广泛移植到大量其他平台
 * **轻量级**(内存占用低于 128KB)、高效、可裁剪
 * 兼顾大多数传统和现代 BASIC 语法
-* 保留传统大小写不敏感等大量 BASIC 味儿
+* 保留传统大小写不敏感等大量 BASIC 范儿
 * [Unicode 支持](https://github.com/paladin-t/my_basic/wiki/Support-for-Unicode)
 * 基于**[原型编程](https://en.wikipedia.org/wiki/Prototype-based_programming)**的(面向对象)编程范式，支持反射
 * 基于 **[Lambda 表达式](https://en.wikipedia.org/wiki/Anonymous_function)**的函数式编程
@@ -31,3 +31,7 @@ MY-BASIC 是一个具有动态类型属性的 BASIC 方言，像其他动态脚�
 * 高度可扩展性，具易用性的 API，易于编写自定义脚本接口
 * 强大的从本地代码操作脚本对象的能力；易于在脚本中调用本地功能，反之亦然
 * 更多特性，敬请期待
+
+## 其他
+
+如你所见，本页面并不是 README 的完全翻译，我相信原文页面没那么难理解。除此之外另有一个[开发日志](http://blog.sina.com.cn/s/articlelist_1584387113_12_1.html)，作为中文的补充说明。详细信息可阅读 [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf) 或 [Wiki](https://github.com/paladin-t/my_basic/wiki)。
