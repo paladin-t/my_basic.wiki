@@ -18,7 +18,7 @@ CLEAR | Clears a list or a dictionary, overridable for referenced usertype and c
 CLONE | Clones a collection, each element will be duplicated
 TO_ARRAY | Copies all elements from a list to an array
 ITERATOR | Gets an iterator of a list or a dictionary
-MOVE_NEXT | Moves an iterator to next position for a list or a dictionary
+MOVE_NEXT | Moves an iterator to next position for a list or a dictionary, overridable for referenced usertype and class instance
 
 Besides, it's also able to apply some other generic function to collections:
 
