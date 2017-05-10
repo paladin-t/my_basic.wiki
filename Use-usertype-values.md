@@ -4,14 +4,29 @@ MY-BASIC doesn’t care what the usertype is; it just holds a usertype value at 
 
 ## Simple usertype
 
-Simple usertype is a value type that means MY-BASIC simply copy a value to another, but don't take care about disposing of values. A simple usertype is tagged with `MB_DT_USERTYPE`.
+Simple usertype is a value type which MY-BASIC simply copies a value to another, no matter whatever the value is, but it doesn't dispose a simple usertype value. A simple usertype is tagged with `MB_DT_USERTYPE`.
 
 There are only two essential interfaces to get or set a simple usertype: `mb_pop_usertype` and `mb_push_usertype`; and these interfaces CANNOT be used for referenced usertype. You can push a `void*` to an interpreter and pop a value as `void*` as well. For the usage, you might need to encapsulate and decapsulate data yourself.
 
-If you'd like to assign a value bigger than `sizeof(void*)`, you need to do the follow steps:
+If you'd like to assign a value bigger than `sizeof(void*)`, or a customized structure, you need to follow these steps:
 
-1. Redefine `typedef unsigned char mb_val_bytes_t[...];` in `my_basic.h` to enlarge the type
+1. Redefine `typedef unsigned char mb_val_bytes_t[...];` in `my_basic.h` to enlarge the type, at least large enough to store your struct
 2. Copy a value to `mb_value_t.value.bytes` to assign it
+
+For instance:
+
+~~~~~~~~~~c
+typedef struct Tag {
+	...
+} Tag;
+
+Tag tag;
+...
+mb_value_t val;
+val.type = MB_DT_USERTYPE;
+memset(&val.value.bytes, 0, sizeof(mb_val_bytes_t));
+memcpy(&val.value.bytes, &tag, mb_min(sizeof(mb_val_bytes_t), sizeof(Tag)));
+~~~~~~~~~~
 
 ## Referenced usertype
 
