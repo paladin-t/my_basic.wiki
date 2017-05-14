@@ -421,7 +421,7 @@ namespace lib
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_load_file(IntPtr s, string f);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_run(IntPtr s);
+        public static extern int mb_run(IntPtr s, bool_t clear_parser = True);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_suspend(IntPtr s, ref IntPtr l);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
@@ -500,7 +500,7 @@ lib.my_basic.mb_init();
 lib.my_basic.mb_open(out bas);
 lib.my_basic.mb_register_func(bas, "FOO", _foo);
 lib.my_basic.mb_load_string(bas, "print foo(22, 7);");
-lib.my_basic.mb_run(bas);
+lib.my_basic.mb_run(bas, true);
 lib.my_basic.mb_close(out bas);
 lib.my_basic.mb_dispose();
 ~~~~~~~~~~

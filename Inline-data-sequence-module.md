@@ -135,7 +135,7 @@ You have to call `_alloc_data_seq` before `mb_run` and `_free_data_seq` after it
 ~~~~~~~~~~c
 _alloc_data_seq();
 
-mb_run(bas);
+mb_run(bas, true);
 
 _free_data_seq();
 ~~~~~~~~~~
