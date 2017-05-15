@@ -454,6 +454,10 @@ namespace lib
         public static extern int mb_set_inputer(IntPtr s, [MarshalAs(UnmanagedType.FunctionPtr)]mb_input_func_t p);
 
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
+        public static extern bool_t mb_get_gc_enabled(IntPtr s);
+        [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
+        public static extern int mb_set_gc_enabled(IntPtr s, bool_t gc);
+        [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_gc(IntPtr s, ref int_t collected/* = null*/);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_get_userdata(IntPtr s, ref IntPtr d);
