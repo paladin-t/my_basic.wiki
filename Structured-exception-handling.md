@@ -100,8 +100,9 @@ The `TRY` statement accepts three arguments. And works as:
 
 1. It invokes the first "try" invokable argument
 2. Invokes the second "catch" routine by passing the error text, if any error occurred in the "try" routine
-3. The third "finally" routine is always invoked whether error occurred or not
-4. A `TRY` statement returns the value of the returned one from "try" routine
+3. The third "finally" routine is always invoked no matter error occurred or not
+4. It raises an occurred error outter if it's not caught yet
+5. A `TRY` statement returns the value of the returned one from "try" routine
 
 For example:
 
@@ -126,7 +127,7 @@ ret = try
 print ret;
 ~~~~~~~~~~
 
-The "catch" and "finally" routines are optional:
+The "catch" and "finally" routines are optional, it's a "try" only call below:
 
 ~~~~~~~~~~bas
 try
@@ -138,7 +139,7 @@ try
 )
 ~~~~~~~~~~
 
-You may test it with error:
+And a test with error:
 
 ~~~~~~~~~~bas
 try

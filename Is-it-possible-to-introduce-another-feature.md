@@ -2,7 +2,7 @@
 
 *Q: Are you going to implement the `SELECT/CASE` statements?*
 
-*A:* No. The `IF` statement does it very well on multiple condition. And it's also possible to implement conditional execution table with `dict` and sub routine. Or write an imitative [`SELECT`](https://github.com/paladin-t/my_basic/wiki/Multiple-condition) routine.
+*A:* No. The `IF` statement does it very well on multiple condition. And it's also possible to implement conditional execution table with `dict` and sub routine. Or write an alternative [`SELECT`](https://github.com/paladin-t/my_basic/wiki/Multiple-condition) routine.
 
 *Q: Do you have any plan for concurrency?*
 
@@ -16,7 +16,7 @@
 
 *Q: Is it possible to add more scripting APIs?*
 
-*A:* Yes. Read the [More scripting APIs](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs) page for more details.
+*A:* Please read the [More scripting APIs](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs) page for details.
 
 **Others**
 
