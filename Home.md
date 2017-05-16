@@ -26,6 +26,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 	* [Lambda abstraction](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction)
 
+	* [Structured exception handling](https://github.com/paladin-t/my_basic/wiki/Structured-exception-handling)
+
 	* [Multiple condition](https://github.com/paladin-t/my_basic/wiki/Multiple-condition)
 
 * Understanding data type system in MY-BASIC

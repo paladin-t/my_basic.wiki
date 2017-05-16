@@ -1,5 +1,3 @@
-This page may more or less look like a TODO list. XD
-
 **Syntax**
 
 *Q: Are you going to implement the `SELECT/CASE` statements?*
@@ -12,7 +10,7 @@ This page may more or less look like a TODO list. XD
 
 *Q: Is it possible to do error/exception handling elegantly?*
 
-*A:* Yes. That will be done after concurrency.
+*A:* Yes. It's supported by a customized [`TRY` statement](https://github.com/paladin-t/my_basic/wiki/Structured-exception-handling).
 
 **Scripting APIs**
 

@@ -106,16 +106,20 @@ The `TRY` statement accepts three arguments. And works as:
 For example:
 
 ~~~~~~~~~~bas
-ret = try(
-	lambda () (
+ret = try
+(
+	lambda ()
+	(
 		print "Try.";
 
 		return 42
 	),
-	lambda (_) (
+	lambda (_)
+	(
 		print "Catch: ", _, ".";
 	),
-	lambda () (
+	lambda ()
+	(
 		print "Finally.";
 	)
 )
@@ -125,8 +129,10 @@ print ret;
 The "catch" and "finally" routines are optional:
 
 ~~~~~~~~~~bas
-try(
-	lambda () (
+try
+(
+	lambda ()
+	(
 		print "Try.";
 	)
 )
@@ -135,16 +141,20 @@ try(
 You may test it with error:
 
 ~~~~~~~~~~bas
-try(
-	lambda () (
+try
+(
+	lambda ()
+	(
 		print "Try.";
 
 		raise(0)
 	),
-	lambda (_) (
+	lambda (_)
+	(
 		print "Catch: ", _, ".";
 	),
-	lambda () (
+	lambda ()
+	(
 		print "Finally.";
 	)
 )
