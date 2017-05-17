@@ -14,6 +14,7 @@ static int _try_catch_finally(struct mb_interpreter_t* s, void** l) {
 	mb_value_t catch_routine;
 	mb_value_t finally_routine;
 	mb_value_t ret;
+	bool_t gc = false;
 
 	mb_assert(s && l);
 
@@ -21,6 +22,9 @@ static int _try_catch_finally(struct mb_interpreter_t* s, void** l) {
 	mb_make_nil(catch_routine);
 	mb_make_nil(finally_routine);
 	mb_make_nil(ret);
+
+	/* Begin of reserving routines */
+	begin_reserving(...);
 
 	/* Get arguments */
 	_mb_check_mark(mb_attempt_open_bracket(s, l), result, _exit);
@@ -72,7 +76,12 @@ static int _try_catch_finally(struct mb_interpreter_t* s, void** l) {
 	} while(0);
 
 _exit:
+	/* End of reserving routines */
+	end_reserving(...);
+
 	/* Clean up routines */
+	gc = mb_get_gc_enabled(s);
+	mb_set_gc_enabled(s, false);
 	if(try_routine.type == MB_DT_ROUTINE) {
 		mb_check(mb_unref_value(s, l, try_routine));
 	}
@@ -82,6 +91,7 @@ _exit:
 	if(finally_routine.type == MB_DT_ROUTINE) {
 		mb_check(mb_unref_value(s, l, finally_routine));
 	}
+	mb_set_gc_enabled(s, gc);
 
 	/* Return the value of the returned one from try routine */
 	mb_check(mb_push_value(s, l, ret));
@@ -95,6 +105,8 @@ Then register it:
 ~~~~~~~~~~c
 mb_register_func(bas, "TRY", _try_catch_finally);
 ~~~~~~~~~~
+
+GC may be triggered when evaluating a routine within `mb_eval_routine`. Please be aware that `begin_reserving` and `end_reserving` are placeholder functions, there are different ways to replace them; they are responsible for ensuring three of the routines will not be collected before evaluation done. A simple way is to use `mb_set_gc_enabled` to pause GC earlier, at where `begin_reserving` is. A properer way is to use `mb_set_alive_checker` to let the collector know that the routines are still alive; a specific implementation depends on how you've organized your program to use the global `mb_set_gc_enabled`.
 
 The `TRY` statement accepts three arguments. And works as:
 
