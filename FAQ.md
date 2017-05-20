@@ -6,7 +6,7 @@
 
 *Q: Why use MY-BASIC?*
 
-*A:* MY-BASIC is tiny, easy to embed and use, its grammar is friendly to newcomers, its features are powerful and helpful to old hand users, its C API is elaborately designed. You could play with it for a minute, it won't take you much time to tell whether MY-BASIC is suitable to your requirements.
+*A:* MY-BASIC is tiny, easy to embed and use, its grammar is friendly to newcomers, its features are powerful and helpful to experienced users, its C API is elaborately designed. You could play with it for a minute, it won't take you much time to tell whether MY-BASIC is suitable to your requirements.
 
 *Q: Where can I learn some basic grammar about MY-BASIC?*
 
@@ -18,7 +18,7 @@
 
 *Q: How is MY-BASIC documented?*
 
-*A:* You can download a latest [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf), it's a reference handbook for quick query. Some other principles and patterns are documented on the [Wiki](https://github.com/paladin-t/my_basic/wiki/Home).
+*A:* You can download a latest [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf), it's a reference handbook for quick query. Some other principles, patterns and practices are documented on the [Wiki](https://github.com/paladin-t/my_basic/wiki/Home).
 
 *Q: Why do you put the implementation in a single file?*
 
@@ -28,13 +28,13 @@
 
 *Q: Where did MY-BASIC come from?*
 
-*A:* The project author created MY-BASIC for his own need; Wang Renxin is a video game developer, before making MY-BASIC, he had been working with some other scripting libraries painfully. He decided to make his own scripting language one day when he was tired diving into those libraries' APIs. MY-BASIC's grammar referenced the famous BASIC family because it was the primer language for Wang Renxin when he was teaching himself programming. He tends to make it easy to use, to embed, to maintain and to read, and keeps the source open, free to use.
+*A:* I created MY-BASIC for my own need; I'm a video game developer, before making MY-BASIC, I had been working with some other scripting libraries painfully. Then I decided to make my own scripting language in a clear way one day when I was tired diving into those libraries' details. MY-BASIC's grammar referenced the famous BASIC family because it was the primer language for me when I was teaching himself programming. I tend to make it easy to use, to embed, to maintain and to read, and keeps the source open, free to use.
 
 # Programming
 
 *Q: Which platforms does MY-BASIC support?*
 
-*A:* Since MY-BASIC is written in C, I can almost say MY-BASIC supports all platforms with a C compiler. Except some really old compilers which cannot even fully load the source code of MY-BASIC, such as TC. MY-BASIC was tested to compile with some essential commercial or noncommercial compilers, such as GCC, Clang, TCC, PellesC, BCB, VC, etc. It won't be difficult to resolve compiling errors with other compilers I haven't tested with, changing the header file paths and substituting with equivalent library functions will solve platform depended problems most of the time.
+*A:* Since MY-BASIC is written in C, I can almost say MY-BASIC supports all platforms with a C compiler. Except some really old compilers which cannot even load the source code completely. MY-BASIC was tested to compile with some common commercial or noncommercial compilers, such as GCC, Clang, TCC, PellesC, BCB, VC, etc. It won't be difficult to resolve compiling errors with other compilers which I haven't tested with, changing the including of header files and substituting with equivalent library functions will solve some platform depended problems most of the time.
 
 *Q: How could I use MY-BASIC as a standalone interpreter?*
 
@@ -46,7 +46,7 @@
 
 *Q: How about programming libraries?*
 
-*A:* MY-BASIC supplies a small set of frequently used functions as a standard library which provides some fundamental numeric, string and collection functions. You can see the "Core and Standard Libraries" and "Collection Libraries" section in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf) for details. See the [Wiki](https://github.com/paladin-t/my_basic/wiki/More-scripting-API) page to get information about more scripting APIs.
+*A:* MY-BASIC supplies a small set of frequently used functions as a standard library which provides some fundamental numeric, string and collection functions. You can see the "Core and Standard Libraries" and "Collection Libraries" section in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf) for details. See the [Wiki](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs) page to get information about more scripting APIs.
 
 # Others
 
