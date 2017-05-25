@@ -1,4 +1,4 @@
-The retro `ON ERROR GOTO` error handling works fine with line number based BASIC, but it's bad for a language with modern syntax. Error handling in MY-BASIC is simple, it just prompts an error message, then terminates execution flow. However it's possible to fork an isolated execution environment, with which code runs as if in a sub environment. A forked environment shares the same parsed AST, scope chain, GC context, etc. but separates some states such as error state. So we can check execution state without breaking the main execution flow when an error occurred.
+The retro `ON ERROR GOTO` error handling works fine with line number based BASIC, but it's bad for a language with structured syntax. The `ON ERROR RESUME NEXT` is even worse, that covers up any error instead of exposing it, which is supposed to be fixed. Error handling in MY-BASIC is simple, it just prompts an error message, then terminates the execution flow. However it's possible to fork an isolated execution environment, with which code runs as if in a sub context. A forked environment shares the same parsed AST, scope chain, GC context, etc. but separates some states such as error state. So we can check execution state without breaking the main execution flow when an error occurs.
 
 The `mb_fork` function is used to fork an environment from an exist one.
 
@@ -106,15 +106,15 @@ Then register it:
 mb_register_func(bas, "TRY", _try_catch_finally);
 ~~~~~~~~~~
 
-GC may be triggered when evaluating a routine within `mb_eval_routine`. Please be aware that `begin_reserving` and `end_reserving` are placeholder functions, there are different ways to replace them; they are responsible for ensuring three of the routines will not be collected before evaluation done. A simple way is to use `mb_set_gc_enabled` to pause GC earlier, at where `begin_reserving` is. A properer way is to use `mb_set_alive_checker` to let the collector know that the routines are still alive; a specific implementation depends on how you've organized your program to use the global `mb_set_gc_enabled`.
+GC may be triggered when evaluating a routine within `mb_eval_routine`. Please be aware that `begin_reserving` and `end_reserving` are placeholder functions, there are different ways to implement them; they are responsible for ensuring all of the three routines will not be collected before evaluation done. A simple way is to use `mb_set_gc_enabled` to pause GC earlier, at where `begin_reserving` is. A properer way is to use `mb_set_alive_checker` to let the collector know that the routines are still alive; a specific implementation depends on how you've organized your program to use the global `mb_set_gc_enabled`.
 
-The `TRY` statement accepts three arguments. And works as:
+The `TRY` statement accepts three arguments. And works as follow:
 
 1. It invokes the first "try" invokable argument
-2. Invokes the second "catch" routine by passing the error text, if any error occurred in the "try" routine
+2. Invokes the second "catch" routine by passing the error text, if any error occurred during the "try" routine
 3. The third "finally" routine is always invoked no matter error occurred or not
-4. It raises an occurred error outter if it's not caught yet
-5. A `TRY` statement returns the value of the returned one from "try" routine
+4. It raises an occurred error outter if it's not caught yet by current `TRY`
+5. A `TRY` statement returns the value of the returned result from a "try" routine
 
 For example:
 
