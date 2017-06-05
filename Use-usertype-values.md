@@ -12,10 +12,12 @@ There are two essential interfaces to get or set a simple usertype: `mb_pop_user
 
 ### Structure
 
-If you'd like to assign a value bigger than `sizeof(void*)`, or a customized structure, you need to follow these steps:
+If you'd like to assign a value bigger than `sizeof(void*)`, such as customized structures, you need to follow these steps:
 
 1. Redefine `typedef unsigned char mb_val_bytes_t[...];` in `my_basic.h` to enlarge the type, at least large enough to store your struct
-2. Copy a value to `mb_value_t.value.bytes` to assign it
+2. Mark `mb_value_t.type` with `MB_DT_USERTYPE`
+3. Initialize all bytes in `mb_value_t.value.bytes` with zero
+4. Copy a value to `mb_value_t.value.bytes` to assign it
 
 The `mb_push_value` and `mb_pop_value` could be used to pass it through MY-BASIC:
 
