@@ -71,8 +71,8 @@ static int _try_catch_finally(struct mb_interpreter_t* s, void** l) {
 			result = mb_raise_error(s, l, err, ecode);
 		}
 
-		/* Close forked */
-		mb_close_forked(&forked);
+		/* Join forked */
+		mb_join(&forked);
 	} while(0);
 
 _exit:

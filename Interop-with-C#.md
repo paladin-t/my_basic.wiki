@@ -169,7 +169,7 @@ namespace lib
             MB_DT_ROUTINE = 1 << 13
         }
 
-        public enum mb_meta_func_u
+        public enum mb_meta_func_e
         {
             MB_MF_IS = 1 << 0,
             MB_MF_ADD = 1 << 1,
@@ -182,11 +182,19 @@ namespace lib
             MB_MF_FUNC = 1 << 7
         }
 
-        public enum mb_meta_status_u
+        public enum mb_meta_status_e
         {
             MB_MS_NONE = 0,
             MB_MS_DONE = 1 << 0,
             MB_MS_RETURNED = 1 << 1
+        }
+
+        public enum mb_routine_type_e
+        {
+            MB_RT_NONE,
+            MB_RT_SCRIPT,
+            MB_RT_LAMBDA,
+            MB_RT_NATIVE
         }
 
         [StructLayout(LayoutKind.Explicit, CharSet = CharSet.Ansi, Pack = 1)]
@@ -281,7 +289,7 @@ namespace lib
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int mb_meta_operator_t(IntPtr s, ref IntPtr l, ref mb_value_t lv, ref mb_value_t rf, ref mb_value_t ret);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        public delegate mb_meta_status_u mb_meta_func_t(IntPtr s, ref IntPtr l, ref mb_value_t z, string f);
+        public delegate mb_meta_status_e mb_meta_func_t(IntPtr s, ref IntPtr l, ref mb_value_t z, string f);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate IntPtr mb_memory_allocate_func_t(uint s);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -306,7 +314,7 @@ namespace lib
         [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_fork(out IntPtr s, IntPtr r);
         [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_close_forked(out IntPtr s);
+        public static extern int mb_join(out IntPtr s);
         [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_get_forked_from(IntPtr s, out IntPtr src);
 
@@ -404,7 +412,7 @@ namespace lib
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_set_alive_checker_of_value(IntPtr s, ref IntPtr l, mb_value_t val, [MarshalAs(UnmanagedType.FunctionPtr)]mb_alive_value_checker f);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_override_value(IntPtr s, ref IntPtr l, mb_value_t val, mb_meta_func_u m, [MarshalAs(UnmanagedType.FunctionPtr)]IntPtr f);
+        public static extern int mb_override_value(IntPtr s, ref IntPtr l, mb_value_t val, mb_meta_func_e m, [MarshalAs(UnmanagedType.FunctionPtr)]IntPtr f);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_dispose_value(IntPtr s, mb_value_t val);
 
@@ -414,6 +422,8 @@ namespace lib
         public static extern int mb_set_routine(IntPtr s, ref IntPtr l, string n, [MarshalAs(UnmanagedType.FunctionPtr)]mb_routine_func_t f, bool_t force);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_eval_routine(IntPtr s, ref IntPtr l, mb_value_t val, ref mb_value_t args, uint argc, ref mb_value_t ret);
+        [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
+        public static extern int mb_get_routine_type(IntPtr s, mb_value_t val, ref mb_routine_type_e y);
 
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_load_string(IntPtr s, string l, bool_t reset = True);
