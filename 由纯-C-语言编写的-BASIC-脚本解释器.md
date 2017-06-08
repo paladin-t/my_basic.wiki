@@ -16,11 +16,11 @@ MY-BASIC 是一门动态类型的 BASIC 方言，兼具 BASIC 简单易学的语
 * [Unicode 支持](https://github.com/paladin-t/my_basic/wiki/Support-for-Unicode)
 * 基于**[原型编程](https://en.wikipedia.org/wiki/Prototype-based_programming)**的(面向对象)编程范式，支持反射
 * 基于 **[Lambda 表达式](https://en.wikipedia.org/wiki/Anonymous_function)**的函数式编程
-* 整型、浮点、字符串、布尔、自定义等**动态**数据类型及数组支持
+* 可自定义引用类型支持
+* 用于集合 **`LIST`** 和 **`DICT`** 的构造及相关操作函数
+* 基于**引用记数**和**垃圾回收**的(原型、lambda、自定义引用、列表、字典 等)引用类型内存自动释放机制
+* 整型、浮点、字符串、布尔、自定义、以及他高级类型等**动态**数据类型及数组支持
 * 常见 BASIC 数学和标准字符串库函数
-* 用户自定义引用类型支持
-* 实现了集合 **`LIST`** 和 **`DICT`** 及相关操作函数
-* 基于**引用记数**和**垃圾回收**的(列表、字典、自定义引用、原型、lambda 等)引用类型内存自动释放机制
 * 使用 `IMPORT` 语句导入多文件
 * 使用 **`DEF/ENDDEF`** 语句进行结构化自定义**子函数/子过程**定义，并支持尾递归优化
 * 结构化 `IF/THEN/ELSEIF/ELSE/ENDIF` 支持
@@ -34,4 +34,4 @@ MY-BASIC 是一门动态类型的 BASIC 方言，兼具 BASIC 简单易学的语
 
 ## 其他
 
-如你所见，本页面并不是 README 的完全翻译，我相信原文页面没那么难理解。除此之外另有一个[开发日志](http://blog.sina.com.cn/s/articlelist_1584387113_12_1.html)，作为中文的补充说明。详细信息可阅读 [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf) 或 [Wiki](https://github.com/paladin-t/my_basic/wiki)。
+如你所见，本页面并不是 README 的完全翻译，我相信原文页面没那么难理解。除此之外另有一个[开发日志](http://blog.sina.com.cn/s/articlelist_1584387113_12_1.html)，作为中文补充说明。详细信息可阅读 [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf) 或 [Wiki](https://github.com/paladin-t/my_basic/wiki)。任何疑问和建议可以通过邮件与我沟通。
