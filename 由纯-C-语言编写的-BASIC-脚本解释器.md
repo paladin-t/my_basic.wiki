@@ -35,3 +35,13 @@ MY-BASIC 是一门动态类型的 BASIC 方言，兼具 BASIC 简单易学的语
 ## 其他
 
 如你所见，本页面并不是 README 的完全翻译，我相信原文页面没那么难理解。除此之外另有一个[开发日志](http://blog.sina.com.cn/s/articlelist_1584387113_12_1.html)，作为中文补充说明。详细信息可阅读 [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf) 或 [Wiki](https://github.com/paladin-t/my_basic/wiki)。任何疑问和建议可以通过邮件与我沟通。
+
+## 捐款
+
+本项目完全由我在空余时间开发，MY-BASIC 仅有的经济支持来自用户自愿捐赠。你可以在 MIT 协议允许的范围内免费使用 MY-BASIC，无论商用与否。你仍可以选择通过自愿捐款支持本项目的开发，对于中国用户不便使用 PayPal 的情况，现在支持通过扫码用微信捐款：
+
+<img src="https://github.com/paladin-t/my_basic/wiki/img/wepay_qrcode.png" width="256">
+
+你的名字将同样被列在 [List of Donors](http://paladin-t.github.io/my_basic/donate.html) 中，请在捐款时留言注明你希望呈现在那个列表中的名字。
+
+衷心感谢你的支持！
