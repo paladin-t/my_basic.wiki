@@ -74,7 +74,7 @@ Describes how to deal with Real numbers after an expression is evaluated. Just l
 
 **MB_ENABLE_FULL_ERROR**
 
-Enabled by default. Prompts detailed error message. Otherwise all error types will prompts an "`Error occurred`" message. However, it’s always able to get specific error type by checking error code in the callback.
+Enabled by default. Prompts detailed error message. Otherwise all error types will prompts a uniformed "`Error occurred`" message. However, it’s always able to get specific error type by checking error code in the callback.
 
 **MB_COMPACT_MODE**
 

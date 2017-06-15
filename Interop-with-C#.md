@@ -42,7 +42,7 @@ namespace lib
         public const int MB_LOOP_BREAK = 101;
         public const int MB_LOOP_CONTINUE = 102;
         public const int MB_SUB_RETURN = 103;
-        public const int MB_EXTENDED_ABORT = 1001;
+        public const int MB_EXTENDED_ABORT = 201;
 
         public static int mb_check(int hr)
         {
