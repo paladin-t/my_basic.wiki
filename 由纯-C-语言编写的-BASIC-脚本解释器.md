@@ -10,19 +10,19 @@ MY-BASIC 是一门动态类型的 BASIC 方言，兼具 BASIC 简单易学的语
 
 * 遵从 MIT 协议不论商用与否使用 MY-BASIC 完全**免费**
 * 使用 **ANSI C** 编写，源代码可广泛移植到大量其他平台
-* **轻量级**(内存占用低于 128KB)、高效、可裁剪
+* **轻量级** (内存占用低于 128KB)、高效、可裁剪
 * 兼顾大多数传统和现代 BASIC 语法
 * 保留传统大小写不敏感等大量 BASIC 范儿
 * [Unicode 支持](https://github.com/paladin-t/my_basic/wiki/Support-for-Unicode)
-* 基于**[原型编程](https://en.wikipedia.org/wiki/Prototype-based_programming)**的(面向对象)编程范式，支持反射
-* 基于 **[Lambda 表达式](https://en.wikipedia.org/wiki/Anonymous_function)**的函数式编程
+* 基于 **[原型编程](https://en.wikipedia.org/wiki/Prototype-based_programming)** 的(面向对象)编程范式，支持反射
+* 基于 **[Lambda 表达式](https://en.wikipedia.org/wiki/Anonymous_function)** 的函数式编程
 * 可自定义引用类型支持
 * 用于集合 **`LIST`** 和 **`DICT`** 的构造及相关操作函数
-* 基于**引用记数**和**垃圾回收**的(原型、lambda、自定义引用、列表、字典 等)引用类型内存自动释放机制
-* 整型、浮点、字符串、布尔、自定义、以及他高级类型等**动态**数据类型及数组支持
+* 基于 **引用记数** 和 **垃圾回收** 的(原型、lambda、自定义引用、列表、字典 等)引用类型内存自动释放机制
+* 整型、浮点、字符串、布尔、自定义、以及他高级类型等 **动态** 数据类型及数组支持
 * 常见 BASIC 数学和标准字符串库函数
 * 使用 `IMPORT` 语句导入多文件
-* 使用 **`DEF/ENDDEF`** 语句进行结构化自定义**子函数/子过程**定义，并支持尾递归优化
+* 使用 **`DEF/ENDDEF`** 语句进行结构化自定义 **子函数/子过程** 定义，并支持尾递归优化
 * 结构化 `IF/THEN/ELSEIF/ELSE/ENDIF` 支持
 * 结构化 `FOR/TO/STEP/NEXT`, `FOR/IN/NEXT`, `WHILE/WEND`, `DO/UNTIL` 支持
 * 保留老式 `GOTO`, `GOSUB/RETURN` 支持
