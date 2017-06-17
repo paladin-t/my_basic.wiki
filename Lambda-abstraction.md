@@ -1,3 +1,5 @@
+**Why and how**
+
 According to Wikipedia's description, a [Lambda abstraction](https://en.wikipedia.org/wiki/Anonymous_function) (a.k.a. anonymous function or function literal) is a function definition that is not bound to an identifier. Lambda functions are often:
 
  1. Arguments being passed to higher order functions, or
@@ -14,7 +16,36 @@ The lambda syntax in MY-BASIC is:
 	      BODY ::= STATEMENTS
 	STATEMENTS ::= statement \n STATEMENTS
 
-It begins with a `LAMBDA` keyword, and follows by a parameter list (with none or multiple parameter identifiers), and the lambda body. It's able to write multiple line statements in a lambda body, use the `RETURN` statement to return a value in the lambda body. Let's have a look at some short samples as follow.
+It begins with a `LAMBDA` keyword, and follows by a parameter list (with none or multiple parameter identifiers), then the lambda body. It's able to write multiple line statements in a lambda body, use the `RETURN` statement to return a value from a lambda body.
+
+**Short identifier**
+
+Is the `LAMBDA` keyword too long to type? Then try define another short alias name for it by adding an `MB_ANOTHER_LAMBDA` macro. For instance define it with a single character `~`, then `~ () ()` will be equivalent to `lambda () ()`.
+
+~~~~~~~~~~c
+#ifndef MB_ANOTHER_LAMBDA
+#	define MB_ANOTHER_LAMBDA "~"
+#endif /* MB_ANOTHER_LAMBDA */
+~~~~~~~~~~
+
+Or even unicode alias.
+
+~~~~~~~~~~c
+#ifndef MB_ANOTHER_LAMBDA
+#	define MB_ANOTHER_LAMBDA "\xce\xbb"
+#endif /* MB_ANOTHER_LAMBDA */
+~~~~~~~~~~
+
+Which represents the real `λ` symbol.
+
+~~~~~~~~~~bas
+l = λ (a, b) (return a + b)
+print l(1, 2);
+~~~~~~~~~~
+
+**Samples**
+
+Let's have a look at some short samples as follow.
 
 Simple invoke:
 
