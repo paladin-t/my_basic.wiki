@@ -17,13 +17,14 @@ REMOVE | Removes the element of a specific index in a list, or the element of a 
 CLEAR | Clears a list or a dictionary, overridable for referenced usertype and class instance
 CLONE | Clones a collection, each element will be duplicated
 TO_ARRAY | Copies all elements from a list to an array
-ITERATOR | Gets an iterator of a list or a dictionary
+ITERATOR | Gets an iterator of a list or a dictionary, overridable for referenced usertype and class instance
 MOVE_NEXT | Moves an iterator to next position for a list or a dictionary, overridable for referenced usertype and class instance
 
 Besides, it's also able to apply some other generic function to collections:
 
 Name | Description
 ----- | -----
+TYPE | Get the type string of a value, overridable for referenced usertype and class instance
 VAL | Returns the number type value of a string, or the value of a dictionary iterator, overridable for referenced usertype and class instance
 LEN | Get element count of a collection, overridable for referenced usertype and class instance
 
