@@ -2,7 +2,7 @@ An iterator is an object that enables a programmer to traverse some data types i
 
 Use the `ITERATOR` statement to get an iterator object; then use `MOVE_NEXT` to check whether an iteration finishes; you may use `GET`, and `VAL` to get details of current step.
 
-It also offers ability to traverse all elements with the `FOR` statement.
+It also offers ability to traverse all elements with a `FOR` statement.
 
 ## Collections
 
@@ -18,7 +18,7 @@ while move_next(i)
 wend
 ~~~~~~~~~~
 
-An increasing by 1 ranged iteration, with the `FOR` statement:
+An increasing by 1 ranged iteration, with a `FOR` loop:
 
 ~~~~~~~~~~bas
 for i in list(1 to 5)
@@ -26,7 +26,7 @@ for i in list(1 to 5)
 next
 ~~~~~~~~~~
 
-A decreasing by 1 ranged iteration, with the `FOR` statement:
+A decreasing by 1 ranged iteration, with a `FOR` loop:
 
 ~~~~~~~~~~bas
 for i in list(5 to 1)
@@ -46,7 +46,7 @@ while move_next(i)
 wend
 ~~~~~~~~~~
 
-Iterate a dictionary with the `FOR`, while the iteration variable represents the key:
+Iterate previous dictionary `d` with a `FOR` loop, while the iteration variable represents the key:
 
 ~~~~~~~~~~bas
 for i in d
@@ -137,7 +137,6 @@ static mb_meta_status_e _fib_coll(struct mb_interpreter_t* s, void** l, mb_value
 
 	mb_assert(s && l);
 
-	mb_ref_value(s, l, *z);
 	mb_get_ref_value(s, l, *z, (void**)&fib);
 
 	if(!strcmp(n, "ITERATOR")) {
@@ -158,8 +157,6 @@ static mb_meta_status_e _fib_func(struct mb_interpreter_t* s, void** l, mb_value
 
 	mb_assert(s && l);
 
-	mb_ref_value(s, l, *z);
-
 	mb_get_ref_value(s, l, *z, (void**)&fib);
 
 	if(!strcmp(n, "GET")) {
@@ -178,7 +175,7 @@ static mb_meta_status_e _fib_func(struct mb_interpreter_t* s, void** l, mb_value
 	return MB_MS_NONE;
 }
 
-static int _make_fib(struct mb_interpreter_t* s, void** l) {
+static int _fibonacci(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 
 	mb_assert(s && l);
@@ -203,7 +200,11 @@ static int _make_fib(struct mb_interpreter_t* s, void** l) {
 }
 ~~~~~~~~~~
 
-Don't forget to register it with `mb_register_func(bas, "FIBONACCI", _make_fib);`.
+Don't forget to register it with:
+
+~~~~~~~~~~c
+mb_register_func(bas, "FIBONACCI", _fibonacci);
+~~~~~~~~~~
 
 Iterate with an explicit pattern:
 
