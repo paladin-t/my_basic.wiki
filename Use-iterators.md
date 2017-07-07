@@ -1,4 +1,4 @@
-An iterator is an object that enables a programmer to traverse some data types in MY-BASIC.
+An iterator is an object that enables a programmer to traverse some data types in MY-BASIC. You may implement generator or just visit all values with it.
 
 Use the `ITERATOR` statement to get an iterator object; then use `MOVE_NEXT` to check whether an iteration finishes; you may use `GET`, and `VAL` to get details of current step.
 
@@ -65,7 +65,7 @@ class clz
 	var n = 0
 
 	def _iterator()
-		return me ' Return self
+		return me ' Return self for example
 	enddef
 	def _move_next()
 		n = n + 1
@@ -101,6 +101,8 @@ next
 ## Referenced usertype
 
 It's possible to make an iterable [referenced usertype](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values) with [override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions). The `ITERATOR`, `MOVE_NEXT` and `GET` are required functions.
+
+Note that an iterator of a referenced usertype is also a referenced usertype, and in this sample, it's the value itself.
 
 The implementation in C:
 
