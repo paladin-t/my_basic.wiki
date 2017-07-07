@@ -8,7 +8,7 @@ It also offers ability to traverse all elements with the `FOR` statement.
 
 ### List
 
-Iterate a list with explicit pattern:
+Iterate a list with an explicit pattern:
 
 ~~~~~~~~~~bas
 l = list(1, 1, 2, 3, 5, 8)
@@ -46,7 +46,7 @@ while move_next(i)
 wend
 ~~~~~~~~~~
 
-Iterate a dictionary with `FOR`:
+Iterate a dictionary with the `FOR`, while the iteration variable represents the key:
 
 ~~~~~~~~~~bas
 for i in d
@@ -56,7 +56,7 @@ next
 
 ## Class
 
-A [class instance](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class) can be iterated with [override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions).
+It's possible to make an iterable [class instance](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class) with [override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions). The `ITERATOR`, `MOVE_NEXT` and `GET` are required functions.
 
 Create class instances:
 
@@ -81,7 +81,7 @@ k = new(clz)
 z = new(clz)
 ~~~~~~~~~~
 
-Iterate with explicit pattern:
+Iterate with an explicit pattern:
 
 ~~~~~~~~~~bas
 i = iterator(k)
@@ -100,7 +100,7 @@ next
 
 ## Referenced usertype
 
-A [referenced usertype](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values) can be iterated with [override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions).
+It's possible to make an iterable [referenced usertype](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values) with [override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions). The `ITERATOR`, `MOVE_NEXT` and `GET` are required functions.
 
 The implementation in C:
 
@@ -203,7 +203,7 @@ static int _make_fib(struct mb_interpreter_t* s, void** l) {
 
 Don't forget to register it with `mb_register_func(bas, "FIBONACCI", _make_fib);`.
 
-Iterate with explicit pattern:
+Iterate with an explicit pattern:
 
 ~~~~~~~~~~bas
 f = fibonacci()
