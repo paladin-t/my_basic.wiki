@@ -50,6 +50,8 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 	* [Override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions)
 
+	* [Use iterators](https://github.com/paladin-t/my_basic/wiki/Use-iterators)
+
 * Standalone shell
 
 	* [Extra functions](https://github.com/paladin-t/my_basic/wiki/Extra-functions)

@@ -55,7 +55,7 @@ static int _try_catch_finally(struct mb_interpreter_t* s, void** l) {
 		err = mb_get_last_error(forked);
 		if(err != SE_NO_ERR) {
 			const char* errmsg = mb_get_error_desc(err);
-			if (catch_routine.type == MB_DT_ROUTINE) {
+			if(catch_routine.type == MB_DT_ROUTINE) {
 				mb_value_t eargs[1];
 				mb_make_string(eargs[0], (char*)errmsg);
 				err = SE_NO_ERR;

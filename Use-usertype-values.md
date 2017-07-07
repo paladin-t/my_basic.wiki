@@ -12,7 +12,7 @@ There are two essential interfaces to get or set a simple usertype: `mb_pop_user
 
 ### Structure
 
-If you'd like to assign a value bigger than `sizeof(void*)`, such as customized structures, you need to follow these steps:
+If you'd like to assign a value, say, very often bigger than `sizeof(void*)`, such as customized structures, you need to follow these steps:
 
 1. Redefine `typedef unsigned char mb_val_bytes_t[...];` in `my_basic.h` to enlarge the type, at least large enough to store your struct
 2. Mark `mb_value_t.type` with `MB_DT_USERTYPE`
@@ -388,13 +388,13 @@ struct RefBase {
 };
 
 struct Ref0 : public RefBase {
-	virtual int getType(void) const {
+	virtual int getType(void) const override {
 		return 0;
 	}
 };
 
 struct Ref1 : public RefBase {
-	virtual int getType(void) const {
+	virtual int getType(void) const override {
 		return 1;
 	}
 };
