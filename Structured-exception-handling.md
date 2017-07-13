@@ -139,6 +139,8 @@ ret = try
 print ret;
 ~~~~~~~~~~
 
+Read the "short identifier" section in [structured exception handling](https://github.com/paladin-t/my_basic/wiki/Structured-exception-handling) to know how to add a short alias of the `LAMBDA` keyword.
+
 The "catch" and "finally" routines are optional, it's a "try" only call below:
 
 ~~~~~~~~~~bas
