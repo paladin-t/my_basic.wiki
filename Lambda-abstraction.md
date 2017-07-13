@@ -20,20 +20,20 @@ It begins with a `LAMBDA` keyword, and follows by a parameter list (with none or
 
 **Short identifier**
 
-Is the `LAMBDA` keyword too long to type? Then try define another short alias name for it by adding an `MB_ANOTHER_LAMBDA` macro. For instance define it with a single character `~`, then `~ () ()` will be equivalent to `lambda () ()`.
+Is the `LAMBDA` keyword too long to type? Then try define another short alias name for it by adding an `MB_LAMBDA_ALIAS` macro. For instance define it with a single character `~`, then `~ () ()` will be equivalent to `lambda () ()`.
 
 ~~~~~~~~~~c
-#ifndef MB_ANOTHER_LAMBDA
-#	define MB_ANOTHER_LAMBDA "~"
-#endif /* MB_ANOTHER_LAMBDA */
+#ifndef MB_LAMBDA_ALIAS
+#	define MB_LAMBDA_ALIAS "~"
+#endif /* MB_LAMBDA_ALIAS */
 ~~~~~~~~~~
 
 Or even unicode alias.
 
 ~~~~~~~~~~c
-#ifndef MB_ANOTHER_LAMBDA
-#	define MB_ANOTHER_LAMBDA "\xce\xbb"
-#endif /* MB_ANOTHER_LAMBDA */
+#ifndef MB_LAMBDA_ALIAS
+#	define MB_LAMBDA_ALIAS "\xce\xbb"
+#endif /* MB_LAMBDA_ALIAS */
 ~~~~~~~~~~
 
 Which represents the real `λ` symbol.
