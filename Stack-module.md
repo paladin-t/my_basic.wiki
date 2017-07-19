@@ -99,7 +99,7 @@ class stack
 endclass
 ~~~~~~~~~~
 
-With the second version, it's possible to apply some builtin functions to these [overridden methods](https://github.com/paladin-t/my_basic/wiki/Override-functions) as:
+With the second version, it's possible to apply some built-in functions to these [overridden methods](https://github.com/paladin-t/my_basic/wiki/Override-functions) as:
 
 ~~~~~~~~~~bas
 import "stack.bas"

@@ -6,7 +6,7 @@ It's allowed to override functions of: `TYPE`, `VAL`, `LEN`, `GET`, `SET`; `PUSH
 
 **Referenced usertype**
 
-Use `mb_override_value` to override builtin functions for referenced usertype.
+Use `mb_override_value` to override built-in functions for referenced usertype.
 
 Use `MB_MF_FUNC` to override generic functions including: `TYPE`, `VAL`, `LEN`, `GET`, `SET`.
 

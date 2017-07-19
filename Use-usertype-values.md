@@ -1,4 +1,4 @@
-There are quite few builtin types in MY-BASIC. It’s easy to use usertype in MY-BASIC. It can accept data whatever the type is you give it.
+There are quite few built-in types in MY-BASIC. It’s easy to use usertype in MY-BASIC. It can accept data whatever the type is you give it.
 
 MY-BASIC doesn’t care what the usertype is; it just holds a usertype value at a variable or an array element. Note `MB_SIMPLE_ARRAY` macro must be disabled when you wish to store usertype in arrayes.
 
