@@ -43,6 +43,8 @@ l = λ (a, b) (return a + b)
 print l(1, 2);
 ~~~~~~~~~~
 
+"Hold on. Where's a λ key?" Well, I hope there is one :)
+
 **Samples**
 
 Let's have a look at some short samples as follow.
