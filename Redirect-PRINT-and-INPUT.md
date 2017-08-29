@@ -36,7 +36,7 @@ int my_print(const char* fmt, ...) {
 Customizable input handler:
 
 ~~~~~~~~~~c
-int my_input(char* buf, int s) {
+int my_input(const char* pmt, char* buf, int s) {
 	int result = 0;
 
 	if(fgets(buf, s, stdin) == 0) { /* Change me */

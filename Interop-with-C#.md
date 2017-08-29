@@ -268,7 +268,7 @@ namespace lib
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int mb_print_func_t(string fmt, ArgIterator args);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        public delegate int mb_input_func_t(string buf, int size);
+        public delegate int mb_input_func_t(string pmt, string buf, int size);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int mb_import_handler_t(IntPtr s, string f);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -478,7 +478,7 @@ namespace lib
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_set_import_handler(IntPtr s, [MarshalAs(UnmanagedType.FunctionPtr)]mb_import_handler_t h);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_gets(IntPtr buf, int s);
+        public static extern int mb_gets(IntPtr pmt, IntPtr buf, int s);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern IntPtr mb_memdup(IntPtr val, uint size);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
