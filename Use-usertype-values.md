@@ -129,6 +129,8 @@ static int _make_ref_int(struct mb_interpreter_t* s, void** l) {
 
 It uses the `_unref` to release the actual usertype, `_clone` to duplicate it when cloning to another collections, etc. `_hash`, `_cmp`, `_fmt` are optional to do hash and comparison for collections, to serialize in the `PRINT` statement, respectively.
 
+It will return a `nil` instead if there's no cloning function assigned, in other words it's a non-copyable referenced usertype.
+
 Then here's a function that uses the integer pointer:
 
 ~~~~~~~~~~bas
