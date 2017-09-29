@@ -24,9 +24,9 @@ Besides, it's also able to apply some other generic function to collections:
 
 Name | Description
 ----- | -----
-TYPE | Get the type string of a value, overridable for referenced usertype and class instance
+TYPE | Gets the type string of a value, overridable for referenced usertype and class instance
 VAL | Returns the number type value of a string, or the value of a dictionary iterator, overridable for referenced usertype and class instance
-LEN | Get element count of a collection, overridable for referenced usertype and class instance
+LEN | Gets element count of a collection, overridable for referenced usertype and class instance
 
 For example:
 
