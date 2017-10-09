@@ -1,4 +1,6 @@
-Some mechanisms of MY-BASIC could be reconfigured by macros; some features could be disabled by macros as well, if you'd like to use a subset of MY-BASIC due to a program size or footprint reason.
+Some mechanisms of MY-BASIC can be configured by macros; some features can be disabled by macros as well.
+
+## Public
 
 **MB_SIMPLE_ARRAY**
 
@@ -68,19 +70,25 @@ Disable this to reduce some memory occupation. Only do this on memory sensitive 
 
 Enabled by default. MY-BASIC will record stack frames including sub routines and native functions if this macro defined.
 
+**MB_ENABLE_FULL_ERROR**
+
+Enabled by default. Prompts detailed error message. Otherwise all error types will prompts a uniformed "`Error occurred`" message. However, it’s always able to get specific error type by checking error code in the callback.
+
 **MB_CONVERT_TO_INT_LEVEL**
 
 Describes how to deal with Real numbers after an expression is evaluated. Just leave it a Real if it’s defined as `MB_CONVERT_TO_INT_LEVEL_NONE`; otherwise try to convert it to an Integer if it doesn’t contains decimal part if it’s defined as `MB_CONVERT_TO_INT_LEVEL_ALL`. Also you could use the `mb_convert_to_int_if_posible` macro to deal with an `mb_value_t` in your own scripting interface functions.
 
-**MB_ENABLE_FULL_ERROR**
+**MB_PREFER_SPEED**
 
-Enabled by default. Prompts detailed error message. Otherwise all error types will prompts a uniformed "`Error occurred`" message. However, it’s always able to get specific error type by checking error code in the callback.
+Enabled by default. Prefers running speed over space occupation as possible. Disable this to reduce memory footprint.
 
 **MB_COMPACT_MODE**
 
 Enabled by default. C `struct` may use a compact memory layout.
 
 This might cause some strange pointer accessing bugs with some compilers (eg. Some MCU compilers). Try disable this if you met any strange behaviours.
+
+## Protected
 
 **_WARNING_AS_ERROR**
 
@@ -97,3 +105,21 @@ Defined as 193 by default. Change this in `my_basic.c` to resize the hash tables
 **_SINGLE_SYMBOL_MAX_LENGTH**
 
 Defined as 128 by default. Max length of a lexical symbol.
+
+## Not pre-defined
+
+**MB_DOUBLE_FLOAT**
+
+Add this macro to redefine `real_t` with `double` instead of `float`.
+
+**MB_MANUAL_REAL_FORMATTING**
+
+Add this macro to use an alternative implementation for formatting real number.
+
+**MB_DISABLE_LOAD_FILE**
+
+Add this macro to disable file function calls. Some compilers may have not implemented with standard file library.
+
+**MB_LAMBDA_ALIAS**
+
+Add this macro to add an alias for the keyword `LAMBDA`.
