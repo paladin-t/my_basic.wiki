@@ -3,7 +3,7 @@
 According to Wikipedia's description, a [Lambda abstraction](https://en.wikipedia.org/wiki/Anonymous_function) (a.k.a. anonymous function or function literal) is a function definition that is not bound to an identifier. Lambda functions are often:
 
  1. Arguments being passed to higher order functions, or
- 2. Used for constructing the result of a higher-order function that needs to return a function
+ 2. Used for constructing the result of a higher order function that needs to return a function
 
 A Lambda becomes a [closure](https://en.wikipedia.org/wiki/Closure_(computer_programming)) after it captured some values in outer scope.
 
