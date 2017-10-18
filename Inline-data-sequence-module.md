@@ -50,7 +50,7 @@ static int _data(struct mb_interpreter_t* s, void** l) {
 		if(_data_seq->count + 1 == _data_seq->size) {
 			unsigned i = 0;
 			_data_seq->size += _DATA_SEQ_INC_STEP;
-			_data_seq->value = (mb_value_t*)realloc(_data_seq, sizeof(mb_value_t) * _data_seq->size);
+			_data_seq->value = (mb_value_t*)realloc(_data_seq->value, sizeof(mb_value_t) * _data_seq->size);
 			for(i = _data_seq->count; i < _data_seq->size; ++i) {
 				mb_make_nil(_data_seq->value[i]);
 			}
