@@ -18,6 +18,8 @@ static _data_seq_t* _data_seq = 0;
 
 #define _DATA_SEQ_INC_STEP 32
 
+static bool_t _is_ref(mb_value_t val); /* Check whether a value is referenced */
+
 static void _alloc_data_seq(void) {
 	unsigned i = 0;
 	_data_seq = (_data_seq_t*)malloc(sizeof(_data_seq_t));
@@ -31,6 +33,12 @@ static void _alloc_data_seq(void) {
 }
 
 static void _free_data_seq(void) {
+	unsigned i = 0;
+	for(i = 0; i < sequ->count; ++i) {
+		mb_value_t &val = sequ->value[i];
+		if(_is_ref(val))
+			mb_unref_value(s, nullptr, val);
+	}
 	free(_data_seq->value);
 	free(_data_seq);
 	_data_seq = 0;
@@ -46,7 +54,8 @@ static int _data(struct mb_interpreter_t* s, void** l) {
 
 	while(mb_has_arg(s, l)) {
 		mb_check(mb_pop_value(s, l, &tmp));
-		mb_ref_value(s, l, tmp);
+		if(_is_ref(tmp))
+			mb_ref_value(s, l, tmp);
 		if(_data_seq->count + 1 == _data_seq->size) {
 			unsigned i = 0;
 			_data_seq->size += _DATA_SEQ_INC_STEP;
@@ -55,7 +64,8 @@ static int _data(struct mb_interpreter_t* s, void** l) {
 				mb_make_nil(_data_seq->value[i]);
 			}
 		}
-		mb_unref_value(s, l, _data_seq->value[_data_seq->count]);
+		if(_is_ref(_data_seq->value[_data_seq->count]))
+			mb_unref_value(s, l, _data_seq->value[_data_seq->count]);
 		_data_seq->value[_data_seq->count++] = tmp;
 	}
 
@@ -86,7 +96,8 @@ static int _read(struct mb_interpreter_t* s, void** l) {
 
 			break;
 		}
-		mb_ref_value(s, l, _data_seq->value[_data_seq->cursor]);
+		if(_is_ref(_data_seq->value[_data_seq->cursor]))
+			mb_ref_value(s, l, _data_seq->value[_data_seq->cursor]);
 		mb_set_var_value(s, v, _data_seq->value[_data_seq->cursor++]);
 	}
 
@@ -130,7 +141,9 @@ mb_register_func(bas, "READ", _read);
 mb_register_func(bas, "RESTORE", _restore);
 ~~~~~~~~~~
 
-You have to call `_alloc_data_seq` before `mb_run` and `_free_data_seq` after it, to allocate and free necessary structure:
+Referenced values may become unreachable by GC after they are obtained by the `DATA` statement, nevertheless they should be marked as alive. Consider using `mb_set_alive_checker` to tell the collector the aliveness of values.
+
+The `_alloc_data_seq` function should be called before `mb_run` and `_free_data_seq` after it, to allocate and free necessary structure:
 
 ~~~~~~~~~~c
 _alloc_data_seq();
