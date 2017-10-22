@@ -1,6 +1,6 @@
 The retro `ON ERROR GOTO` error handling works fine with line number based BASIC, but it's bad for a language with structured syntax. The `ON ERROR RESUME NEXT` is even worse, that covers up any error instead of exposing it, which is often supposed to be fixed, until the whole program cannot continue any more. Error handling in MY-BASIC is simple, it just prompts an error message, then terminates the execution flow. However it's possible to fork an isolated execution environment, with which code runs as if in a sub context. A forked environment shares the same parsed AST, scope chain, GC context, etc. but separates some states such as error state. So we can check execution state without breaking the main execution flow when an error occurs.
 
-The `mb_fork` function is used to fork an environment from an exist one.
+The `mb_fork` function is used to fork an environment from an existing one.
 
 To implement a `TRY` statement for structured exception handling, add a function first:
 

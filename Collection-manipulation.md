@@ -9,7 +9,7 @@ POP | Pops a value from the tail of a list, overridable for referenced usertype 
 BACK | Peeks the value of a tail of a list, overridable for referenced usertype and class instance
 INSERT | Inserts a value at a specific position of a list, overridable for referenced usertype and class instance
 SORT | Sorts a list increasingly, overridable for referenced usertype and class instance
-EXIST | Tells whether a list contains a specific **value** (**not index**), or whether a dictionary contains a specific key, overridable for referenced usertype and class instance
+EXISTS | Tells whether a list contains a specific **value** (**not index**), or whether a dictionary contains a specific key, overridable for referenced usertype and class instance
 INDEX_OF | Gets the index of a value in a list, overridable for referenced usertype and class instance
 GET | Returns the value of a specific index in a list, or the value of a specific key in a dictionary, or a member of a class instance, overridable for referenced usertype and class instance
 SET | Sets the value of a specific index in a list, or the value of a specific key in a dictionary, or a member variable of a class instance, overridable for referenced usertype and class instance
@@ -33,7 +33,7 @@ For example:
 ~~~~~~~~~~bas
 l = list(1, 2, 3, 4)
 set(l, 1, “b”)
-print exist(l, 2); pop(l); back(l); len(l);
+print exists(l, 2); pop(l); back(l); len(l);
 
 d = dict(1, “one”, 2, “two”)
 set(d, 3, “three”)
