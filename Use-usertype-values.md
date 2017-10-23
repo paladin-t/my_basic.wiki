@@ -1,6 +1,6 @@
 There are quite few built-in types in MY-BASIC. It’s easy to use usertype in MY-BASIC. It can accept data whatever the type is you give it.
 
-MY-BASIC doesn’t care what the usertype is; it just holds a usertype value at a variable or an array element. Note `MB_SIMPLE_ARRAY` macro must be disabled when you wish to store usertype in arrayes.
+MY-BASIC doesn’t care what the usertype is; it just retains a usertype value at a variable or an array element. Note `MB_SIMPLE_ARRAY` macro must be disabled when you wish to store usertype in arrayes.
 
 ## Simple usertype
 
@@ -127,7 +127,7 @@ static int _make_ref_int(struct mb_interpreter_t* s, void** l) {
 }
 ~~~~~~~~~~
 
-It uses the `_unref` to release the actual usertype, `_clone` to duplicate it when cloning to another collections, etc. `_hash`, `_cmp`, `_fmt` are optional to do hash and comparison for collections, to serialize in the `PRINT` statement, respectively.
+It uses the `_unref` to release the actual usertype. `_clone` to duplicate it when cloning with the `CLONE` statement directly, or from a collection to another, etc. set with `NULL` or a handler which returns `NULL` to make it non-clonable. `_hash`, `_cmp`, `_fmt` are optional to do hash and comparison for collections, to serialize in the `PRINT` statement, respectively.
 
 It will return a `nil` instead if there's no cloning function assigned, in other words it's a non-copyable referenced usertype.
 
@@ -170,7 +170,7 @@ use_ref_int(i)
 
 ### Structure data
 
-MY-BASIC doesn't know what a usertype really is, and it doesn't need to. It just holds whatever you give it. You may wonder in a practice of using a complex structure referenced usertype like:
+As it's mentioned before, MY-BASIC just retains whatever you give it. You may wonder in a practice of using a complex structure referenced usertype like:
 
 ~~~~~~~~~~c
 typedef struct struct_t {

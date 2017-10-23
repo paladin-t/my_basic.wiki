@@ -14,6 +14,8 @@ Use `MB_MF_COLL` to override collection functions including: `PUSH`, `POP`, `BAC
 
 The function to override with must be a pointer of `mb_meta_status_e (* mb_meta_func_t)(struct mb_interpreter_t*, void**, const char*)`. Which returns `MB_MS_NONE` if the overridden function hadn't processed it, `MB_MS_DONE` of processing done; the return value can be bitwise OR `MB_MS_RETURNED` if the overridden function already pushed the return value to the interpreter.
 
+Besides, it's able to apply the `CLONE` statement to a referenced usertype to clone it, it may return `nil` if it's non-clonable. You don't need to write extra code to use this.
+
 **Others**
 
 Read the [Override operators](https://github.com/paladin-t/my_basic/wiki/Override-operators) page to get information about overriding meta operators.
