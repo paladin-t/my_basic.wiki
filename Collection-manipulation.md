@@ -15,7 +15,7 @@ GET | Returns the value of a specific index in a list, or the value of a specifi
 SET | Sets the value of a specific index in a list, or the value of a specific key in a dictionary, or a member variable of a class instance, overridable for referenced usertype and class instance
 REMOVE | Removes the element of a specific index in a list, or the element of a specific key in a dictionary, overridable for referenced usertype and class instance
 CLEAR | Clears a list or a dictionary, overridable for referenced usertype and class instance
-CLONE | Clones a collection, each element will be duplicated
+CLONE | Clones a collection, or a referenced usertype
 TO_ARRAY | Copies all elements from a list to an array
 ITERATOR | Gets an iterator of a list or a dictionary, overridable for referenced usertype and class instance
 MOVE_NEXT | Moves an iterator to next position for a list or a dictionary, overridable for referenced usertype and class instance
