@@ -455,7 +455,7 @@ namespace lib
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_raise_error(IntPtr s, ref IntPtr l, mb_error_e err, int ret);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern mb_error_e mb_get_last_error(IntPtr s);
+        public static extern mb_error_e mb_get_last_error(IntPtr s, out IntPtr file, out int pos, out ushort row, out ushort col);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern IntPtr mb_get_error_desc(mb_error_e err);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]

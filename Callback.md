@@ -60,7 +60,7 @@ static int _native(struct mb_interpreter_t* s, void** l) {
 }
 ~~~~~~~~~~
 
-Note it needs uppercase identifier to lookup a routine (and other symbols in MY-BASIC). You still have to pass an `mb_value_t args[1]` array to `mb_eval_routine(s, l, routine, args, 0, NULL);` even if it's a parameterless routine. The last parameter `mb_value_t* ret` is optional.
+Note it needs uppercase identifier to lookup a routine (and other symbols in MY-BASIC). You still have to pass an `mb_value_t args[1]` array to `mb_eval_routine(s, l, routine, args, 0, 0);` even if it's a parameterless routine. The last parameter `mb_value_t* ret` is optional.
 
 **Call from script to C**
 

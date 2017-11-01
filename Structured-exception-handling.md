@@ -52,7 +52,7 @@ static int _try_catch_finally(struct mb_interpreter_t* s, void** l) {
 		/* Evaluate try routine with forked */
 		ecode = mb_eval_routine(forked, &ast, try_routine, args, 0, &ret);
 		/* Evaluate catch routine if error occurred */
-		err = mb_get_last_error(forked);
+		err = mb_get_last_error(forked, 0, 0, 0, 0);
 		if(err != SE_NO_ERR) {
 			const char* errmsg = mb_get_error_desc(err);
 			if(catch_routine.type == MB_DT_ROUTINE) {
