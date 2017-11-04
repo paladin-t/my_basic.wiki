@@ -75,9 +75,8 @@ wend
 Or:
 
 ~~~~~~~~~~bas
-t = ...
-while type(t) <> type("unknown")
-	s = s + t
+do
 	t = ...
-wend
+	s = s + t
+until type(t) = type("unknown")
 ~~~~~~~~~~
