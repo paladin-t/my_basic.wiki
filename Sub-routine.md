@@ -75,8 +75,9 @@ wend
 Or:
 
 ~~~~~~~~~~bas
+t = 0
 do
-	t = ...
 	s = s + t
+	t = ...
 until type(t) = type("unknown")
 ~~~~~~~~~~
