@@ -14,7 +14,7 @@ It just prints the type name "CLASS" at a). The address of an object is not oper
 class clz
 	var v = 123
 
-	def tostring()
+	def to_string()
 		return "test"
 	enddef
 
@@ -33,7 +33,7 @@ l = list(clz, clz)
 sort(l)                  ' c)
 ~~~~~~~~~~
 
-The `PRINT` statement will try to use a method named `tostring` to prompt the text at a). And collections will use methods named `hash` and `compare` to get a hash value or to compare two elements to make a dictionary insertion at b) or a list sorting at c).
+The `PRINT` statement will try to use a method named `to_string` to prompt the text at a). And collections will use methods named `hash` and `compare` to get a hash value or to compare two elements to make a dictionary insertion at b) or a list sorting at c).
 
 The `hash` and `compare` meta functions must be overridden both together, or incompletely overriding only one of them will cause problems.
 
