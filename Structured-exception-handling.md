@@ -47,7 +47,7 @@ static int _try_catch_finally(struct mb_interpreter_t* s, void** l) {
 		int ecode = MB_FUNC_OK;
 
 		/* Fork an isolated environment */
-		mb_fork(&forked, s);
+		mb_fork(&forked, s, false);
 
 		/* Evaluate try routine with forked */
 		ecode = mb_eval_routine(forked, &ast, try_routine, args, 0, &ret);
