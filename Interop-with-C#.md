@@ -314,7 +314,7 @@ namespace lib
         public static extern int mb_reset(ref IntPtr s, bool_t clrf = False);
 
         [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_fork(out IntPtr s, IntPtr r, bool_t cklv = True);
+        public static extern int mb_fork(out IntPtr s, IntPtr r, bool_t clfk = True);
         [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_join(out IntPtr s);
         [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
