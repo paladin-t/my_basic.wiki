@@ -2,7 +2,7 @@ I would like to introduce more facilities to MY-BASIC, such as file manipulation
 
 There're already a few modules, some in C and some in MY-BASIC itself. They'd be also good demonstrations which you could start with writing your own modules. More small modules will be added.
 
-Feel free to make extensions to MY-BASIC. For more information about write your own script interface, see the "Customizing MY-BASIC/Write scripting APIs" section in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf).
+Feel free to make extensions to MY-BASIC. For more information about write your own script interface, see the "Customizing MY-BASIC/Write scripting API" section in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf).
 
 **Frequently met issues when writing an extension function**
 

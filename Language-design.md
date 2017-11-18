@@ -61,7 +61,7 @@ I plan to develop MY-BASIC following several aspects: grammar and syntax, monoli
 
 Since Jan. 2017:
 
-1. Make a stable release distribution of version 1.2
+1. Make a stable release distribution of version 1.2 **WIP**
 2. Rewrite a new kernel as version 2.0, will keep the API compatibility as much as possible at the same time. Will change the interpretation mode to a bytecode compiler plus VM runtime way
 
 Since Aug. 2016:

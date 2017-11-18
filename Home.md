@@ -80,7 +80,7 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 	* [Customize an importer](https://github.com/paladin-t/my_basic/wiki/Customize-an-importer)
 
-* [More scripting APIs](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs)
+* [More scripting API](https://github.com/paladin-t/my_basic/wiki/More-scripting-API)
 
 	* [String matching module](https://github.com/paladin-t/my_basic/wiki/String-matching-module)
 

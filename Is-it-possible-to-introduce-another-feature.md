@@ -12,11 +12,11 @@
 
 *A:* Yes. It's supported by a customized [`TRY` statement](https://github.com/paladin-t/my_basic/wiki/Structured-exception-handling).
 
-**Scripting APIs**
+**Scripting API**
 
-*Q: Is it possible to add more scripting APIs?*
+*Q: Is it possible to add more scripting API?*
 
-*A:* Please read the [More scripting APIs](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs) page for details.
+*A:* Please read the [More scripting API](https://github.com/paladin-t/my_basic/wiki/More-scripting-API) page for details.
 
 **Others**
 

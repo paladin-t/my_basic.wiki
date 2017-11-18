@@ -36,7 +36,7 @@
 	* [Redefine int_t and real_t](https://github.com/paladin-t/my_basic/wiki/Redefine-int_t-and-real_t)
 	* [Convert between string and real](https://github.com/paladin-t/my_basic/wiki/Convert-between-string-and-real)
 	* [Customize an importer](https://github.com/paladin-t/my_basic/wiki/Customize-an-importer)
-* [More scripting APIs](https://github.com/paladin-t/my_basic/wiki/More-scripting-APIs)
+* [More scripting API](https://github.com/paladin-t/my_basic/wiki/More-scripting-API)
 	* [String matching module](https://github.com/paladin-t/my_basic/wiki/String-matching-module)
 	* [String manipulation module](https://github.com/paladin-t/my_basic/wiki/String-manipulation-module)
 	* [File module](https://github.com/paladin-t/my_basic/wiki/File-module)

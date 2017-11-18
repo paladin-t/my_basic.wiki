@@ -1,4 +1,4 @@
-MY-BASIC supplies four simple debug APIs:
+MY-BASIC supplies four simple debug API:
 
  * `MBAPI int mb_debug_get(struct mb_interpreter_t* s, const char* n, mb_value_t* val);`
 Retrieves the value of a variable with a variable identifier.
@@ -26,7 +26,7 @@ mb_debug_set(bas, "A", val);
 mb_debug_get(bas, "A", &val);
 ~~~~~~~~~~
 
-You can simply write a script interface to implement the break point functionality, for more information about write your own script interface, see the "Customizing MY-BASIC/Write scripting APIs" section in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf).
+You can simply write a script interface to implement the break point functionality, for more information about write your own script interface, see the "Customizing MY-BASIC/Write scripting API" section in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf).
 
 It's able to use `mb_debug_get_stack_trace` to get stack frame trace. Typically pass a string array to `char** fs`, and the size of that array to `unsigned fc` for example:
 
