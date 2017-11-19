@@ -14,6 +14,6 @@ typedef int (* mb_import_handler_t)(struct mb_interpreter_t*, const char*);
 
 Assuming when coded as `import "somewhere"`, then the string argument will be passed to the second `const char*` parameter. A handler will be invoked during parsing pass; you may do some class, routine, interface, etc. registration in a handler body, or just load script text using a customized algorithm from IO.
 
-Read the [Import another file](https://github.com/paladin-t/my_basic/wiki/Import-another-file) page to get information about how to import another plain source code file.
+Read the [Importing another file](https://github.com/paladin-t/my_basic/wiki/Importing-another-file) page to get information about how to import another plain source code file.
 
 Read the [Module (namespace)](https://github.com/paladin-t/my_basic/wiki/Module-(namespace)) page to get information about import a module (using a namespace).

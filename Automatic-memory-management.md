@@ -19,4 +19,4 @@ l = nil    ' Unreference the list value of l
 
 It won't generate leakage in MY-BASIC.
 
-It's able to configure GC in MY-BASIC, for more information read the [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros) page.
+It's able to configure GC in MY-BASIC, for more information read the [Customizing macros](https://github.com/paladin-t/my_basic/wiki/Customizing-macros) page.

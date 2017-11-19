@@ -173,4 +173,4 @@ It's supported in MY-BASIC to override with `MB_MF_IS` for the `IS` operator, `M
 
 Note that it requires `MB_ENABLE_USERTYPE_REF` defined to use referenced usertype.
 
-Read the [Override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions) page to get information about overriding meta functions.
+Read the [Overriding functions](https://github.com/paladin-t/my_basic/wiki/Overriding-functions) page to get information about overriding meta functions.

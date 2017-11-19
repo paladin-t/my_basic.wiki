@@ -17,6 +17,6 @@ Use IMPORT `@xxx` to import a module, and all symbols in that module could be us
 
 Note this feature is only available with plain registered functions for the moment.
 
-Read the [Import another file](https://github.com/paladin-t/my_basic/wiki/Import-another-file) page to get information about how import another plain source code file.
+Read the [Importing another file](https://github.com/paladin-t/my_basic/wiki/Importing-another-file) page to get information about how import another plain source code file.
 
-Read the [Customize an importer](https://github.com/paladin-t/my_basic/wiki/Customize-an-importer) page to get information about how to customize an importer.
+Read the [Customizing an importer](https://github.com/paladin-t/my_basic/wiki/Customizing-an-importer) page to get information about how to customize an importer.

@@ -56,7 +56,7 @@ next
 
 ## Class
 
-It's possible to make an iterable [class instance](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class) with [override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions). The `ITERATOR`, `MOVE_NEXT` and `GET` are required functions.
+It's possible to make an iterable [class instance](https://github.com/paladin-t/my_basic/wiki/Using-prototype-based-class) with [overridden functions](https://github.com/paladin-t/my_basic/wiki/Overriding-functions). The `ITERATOR`, `MOVE_NEXT` and `GET` are required functions.
 
 Create class instances:
 
@@ -100,7 +100,7 @@ next
 
 ## Referenced usertype
 
-It's possible to make an iterable [referenced usertype](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values) with [override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions). The `ITERATOR`, `MOVE_NEXT` and `GET` are required functions.
+It's possible to make an iterable [referenced usertype](https://github.com/paladin-t/my_basic/wiki/Using-usertype-values) with [overridden functions](https://github.com/paladin-t/my_basic/wiki/Overriding-functions). The `ITERATOR`, `MOVE_NEXT` and `GET` are required functions.
 
 Note that an iterator of a referenced usertype is also a referenced usertype, and in this sample, it's the value itself.
 

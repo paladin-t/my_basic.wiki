@@ -18,4 +18,4 @@ Besides, it's able to apply the `CLONE` statement to a referenced usertype to cl
 
 **Others**
 
-Read the [Override operators](https://github.com/paladin-t/my_basic/wiki/Override-operators) page to get information about overriding meta operators.
+Read the [Overriding operators](https://github.com/paladin-t/my_basic/wiki/Overriding-operators) page to get information about overriding meta operators.

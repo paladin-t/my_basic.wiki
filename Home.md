@@ -16,9 +16,9 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 * Code with MY-BASIC
 
-	* [Support for Unicode](https://github.com/paladin-t/my_basic/wiki/Support-for-Unicode)
+	* [Using Unicode](https://github.com/paladin-t/my_basic/wiki/Using-Unicode)
 
-	* [Import another file](https://github.com/paladin-t/my_basic/wiki/Import-another-file)
+	* [Importing another file](https://github.com/paladin-t/my_basic/wiki/Importing-another-file)
 
 	* [Module (namespace)](https://github.com/paladin-t/my_basic/wiki/Module-(namespace))
 
@@ -34,23 +34,23 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 	* [Collection manipulation](https://github.com/paladin-t/my_basic/wiki/Collection-manipulation)
 
-	* [Manipulate an array](https://github.com/paladin-t/my_basic/wiki/Manipulate-an-array)
+	* [Manipulating an array](https://github.com/paladin-t/my_basic/wiki/Manipulating-an-array)
 
 	* [Automatic memory management](https://github.com/paladin-t/my_basic/wiki/Automatic-memory-management)
 
-	* [Use usertype values](https://github.com/paladin-t/my_basic/wiki/Use-usertype-values)
+	* [Using usertype values](https://github.com/paladin-t/my_basic/wiki/Using-usertype-values)
 
-	* [Use prototype-based class](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class)
+	* [Using prototype-based class](https://github.com/paladin-t/my_basic/wiki/Using-prototype-based-class)
 
-	* [Define a class in C](https://github.com/paladin-t/my_basic/wiki/Define-a-class-in-C)
+	* [Defining a class in C](https://github.com/paladin-t/my_basic/wiki/Defining-a-class-in-C)
 
 	* [Meta methods](https://github.com/paladin-t/my_basic/wiki/Meta-methods)
 
-	* [Override operators](https://github.com/paladin-t/my_basic/wiki/Override-operators)
+	* [Overriding operators](https://github.com/paladin-t/my_basic/wiki/Overriding-operators)
 
-	* [Override functions](https://github.com/paladin-t/my_basic/wiki/Override-functions)
+	* [Overriding functions](https://github.com/paladin-t/my_basic/wiki/Overriding-functions)
 
-	* [Use iterators](https://github.com/paladin-t/my_basic/wiki/Use-iterators)
+	* [Using iterators](https://github.com/paladin-t/my_basic/wiki/Using-iterators)
 
 * Standalone shell
 
@@ -58,9 +58,9 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 * Integration
 
-	* [Link with MY-BASIC](https://github.com/paladin-t/my_basic/wiki/Link-with-MY_BASIC)
+	* [Linking with MY-BASIC](https://github.com/paladin-t/my_basic/wiki/Linking-with-MY_BASIC)
 
-	* [Write a debugger](https://github.com/paladin-t/my_basic/wiki/Write-a-debugger)
+	* [Writing a debugger](https://github.com/paladin-t/my_basic/wiki/Writing-a-debugger)
 
 	* [Callback](https://github.com/paladin-t/my_basic/wiki/Callback)
 
@@ -68,17 +68,17 @@ Most of the fundamental topics are mentioned in the [MY-BASIC Quick Reference](h
 
 * Customization
 
-	* [Customize macros](https://github.com/paladin-t/my_basic/wiki/Customize-macros)
+	* [Customizing macros](https://github.com/paladin-t/my_basic/wiki/Customizing-macros)
 
-	* [Customize a memory allocator](https://github.com/paladin-t/my_basic/wiki/Customize-a-memory-allocator)
+	* [Customizing a memory allocator](https://github.com/paladin-t/my_basic/wiki/Customizing-a-memory-allocator)
 
-	* [Redirect PRINT and INPUT](https://github.com/paladin-t/my_basic/wiki/Redirect-PRINT-and-INPUT)
+	* [Redirecting PRINT and INPUT](https://github.com/paladin-t/my_basic/wiki/Redirecting-PRINT-and-INPUT)
 
-	* [Redefine int_t and real_t](https://github.com/paladin-t/my_basic/wiki/Redefine-int_t-and-real_t)
+	* [Redefining int_t and real_t](https://github.com/paladin-t/my_basic/wiki/Redefining-int_t-and-real_t)
 
-	* [Convert between string and real](https://github.com/paladin-t/my_basic/wiki/Convert-between-string-and-real)
+	* [Converting between string and real](https://github.com/paladin-t/my_basic/wiki/Converting-between-string-and-real)
 
-	* [Customize an importer](https://github.com/paladin-t/my_basic/wiki/Customize-an-importer)
+	* [Customizing an importer](https://github.com/paladin-t/my_basic/wiki/Customizing-an-importer)
 
 * [More scripting API](https://github.com/paladin-t/my_basic/wiki/More-scripting-API)
 

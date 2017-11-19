@@ -99,7 +99,7 @@ class stack
 endclass
 ~~~~~~~~~~
 
-With the second version, it's possible to apply some built-in functions to these [overridden methods](https://github.com/paladin-t/my_basic/wiki/Override-functions) as:
+With the second version, it's possible to apply some built-in functions to these [overridden methods](https://github.com/paladin-t/my_basic/wiki/Overriding-functions) as:
 
 ~~~~~~~~~~bas
 import "stack.bas"
@@ -115,4 +115,4 @@ wend
 
 Now it's able to reuse the `STACK` utility expediently.
 
-Read the [Use prototype based class](https://github.com/paladin-t/my_basic/wiki/Use-prototype-based-class) page to get information about how to write a class in MY-BASIC.
+Read the [Using prototype based class](https://github.com/paladin-t/my_basic/wiki/Using-prototype-based-class) page to get information about how to write a class in MY-BASIC.
