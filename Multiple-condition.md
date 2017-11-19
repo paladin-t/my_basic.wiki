@@ -1,4 +1,4 @@
-The language itself only provides conditional execution by `IF` statement. Furthermore, it's possible to implement a `SELECT` routine for multiple condition.
+The language itself only offers conditional execution with the `IF` statements. Furthermore, it's possible to implement a `SELECT` statement as routine for multiple conditions.
 
 ~~~~~~~~~~bas
 def select(...)
@@ -15,7 +15,7 @@ def select(...)
 enddef
 ~~~~~~~~~~
 
-This routine accepts variadic arguments, which come with a sequence of `condtion0`, `invokable0`, `condtion1`, `invokable1`...
+This routine accepts variadic, which come with a sequence of `condtion0`, `invokable0`, `condtion1`, `invokable1`... For example:
 
 ~~~~~~~~~~bas
 input i

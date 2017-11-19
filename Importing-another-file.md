@@ -1,10 +1,10 @@
-It's able to import another script source file in MY-BASIC. Use an `IMPORT` statement as follow to do so:
+It's possible to import another BASIC source file, using an `IMPORT` statement as follow:
 
 ~~~~~~~~~~bas
 import "some_file.bas"
 ~~~~~~~~~~
 
-Assuming there's a "some_file.bas" file at the working directory on the disk, this statement will load it at the loading pass, just the same as copied the content of "some_file.bas" right there.
+Assuming there's a "some_file.bas" file at the working directory on disk, this statement will load it at the loading pass, just as if the content of "some_file.bas" was written at where the importing statement is.
 
 Read the [Customizing an importer](https://github.com/paladin-t/my_basic/wiki/Customizing-an-importer) page to get information about how to customize an importer.
 

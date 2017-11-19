@@ -1,10 +1,10 @@
-I would like to introduce more facilities to MY-BASIC, such as file manipulations, bit operations, network, http, encryption, zip, database, graphics, gui, regex, thread, etc. My principle is to keep the interpreter kernel as thin as possible, thus I won't add extended functions which are domain specific or platform dependent to this source code repository, but I've wrote some small ones on the Wiki pages instead; and I'll make another extension library with some frequently required scripting interfaces in another repository.
+I would like to introduce more functions to MY-BASIC, such as file manipulations, bit operations, network, http, encryption, zip, database, graphics, gui, regex, thread, etc. My idea is to keep the interpreter kernel as small as possible, thus I won't add extended functions which are domain specific or platform dependent to this source code repository, I've wrote some functions on the Wiki pages instead; and I'll make another extension library with some frequently required BASIC functions in another repository.
 
-There're already a few modules, some in C and some in MY-BASIC itself. They'd be also good demonstrations which you could start with writing your own modules. More small modules will be added.
+There're already a few modules, some in C and some in MY-BASIC itself. They'd be also good demonstrations which you could start with writing your own modules. More modules may be added.
 
-Feel free to make extensions to MY-BASIC. For more information about write your own script interface, see the "Customizing MY-BASIC/Write scripting API" section in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf).
+Feel free to make extensions to MY-BASIC. For more information about write your own BASIC functions, see the "Customizing MY-BASIC/Writing scripting API" section in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf).
 
-**Frequently met issues when writing an extension function**
+**Frequently met issues when writing an extended function**
 
 *Q: Why I got "Invalid identifier usage" error message?*
 

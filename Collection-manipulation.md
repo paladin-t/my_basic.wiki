@@ -1,4 +1,4 @@
-MY-BASIC supplies a set of `LIST`, `DICT` manipulation function libraries which provide creation, accessing, iteration, etc. as below:
+MY-BASIC supplies a set of `LIST`, `DICT` manipulation function libraries which offer creation, accessing, iteration, etc. as follow:
 
 Name | Description
 ----- | -----
@@ -44,7 +44,7 @@ while move_next(it)
 wend
 ~~~~~~~~~~
 
-It's able to implement other collection functions with these facilities.
+It's possible to implement other collection functions with built-in ones.
 
 A `REVERSED` function as:
 
@@ -94,10 +94,10 @@ def cdr(l)
 enddef
 ~~~~~~~~~~
 
-A `JOIN` function:
+A `JOIN_STR` function:
 
 ~~~~~~~~~~bas
-def join(lst, sep)
+def join_str(lst, sep)
 	ret = ""
 	l = len(lst)
 	for i = 0 to l - 1
@@ -156,7 +156,7 @@ while p
 wend
 ~~~~~~~~~~
 
-It's also able to visit each value in a list or each key in a dictionary using FOR IN statement, besides using iterators. For example:
+It's also possible to visit each value in a list or each key in a dictionary using the `FOR IN` statement, besides using iterators. For example:
 
 ~~~~~~~~~~bas
 l = list(1, 2, 3, 4, 5)
@@ -170,7 +170,7 @@ for i in d
 next
 ~~~~~~~~~~
 
-Use `TO` statement to create a ranged integer list as:
+Use the `TO` statement to create a ranged list with integers as:
 
 ~~~~~~~~~~bas
 list(100 to 0)

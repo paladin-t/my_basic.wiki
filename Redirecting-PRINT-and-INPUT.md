@@ -1,4 +1,4 @@
-Include a header file to use variable argument list:
+Include a header file to use variadic:
 
 ~~~~~~~~~~c
 #include <stdarg.h>
@@ -58,4 +58,4 @@ mb_set_printer(bas, my_print);
 mb_set_inputer(bas, my_input);
 ~~~~~~~~~~
 
-Now your customized printer and inputer handlers would be invoked instead of the standard ones. Note you still need to use `PRINT` and `INPUT` in script after redirecting them.
+Now `PRINT` and `INPUT` in BASIC uses your customized printer and inputer instead of the standard implementations.

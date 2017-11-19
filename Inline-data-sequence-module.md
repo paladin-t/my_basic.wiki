@@ -1,8 +1,8 @@
-This is a demonstration about how to implement an inline data sequence module with MY-BASIC.
+This module implements an inline data sequence library with MY-BASIC.
 
-Using of the classical `DATA`, `READ`, `RESTORE` statements is an oversimplified and crude way for data enumeration, it fits more appropriately to it by using dedicated data file. But they works very well since BASIC was introduced, and even now it does make sense for short and quick code.
+It was widly used to transfer inline data with the `DATA`, `READ`, `RESTORE` statements, but it's not common to see nowadays. Consider using better data management over this, however, it's still possible to implement it in some way.
 
-I write this inline data sequence module for a habit compatibility purpose. But there're some differences. Retro BASIC collects data before the program runs, and only accepts simple data; but with this module, MY-BASIC really executes a `DATA` statement at runtime and it must appear before `READ`, it can also collect advanced data types in MY-BASIC. The `DATA`, `READ`, `RESTORE` statements act some different behaviour for cursor restoration: `DATA` returns total collected count until the last data argument; `READ` returns latest reading cursor; `RESTORE` accepts an indicated target position, or zero as default. See the code for details.
+I write this inline data sequence module for a purpose of habit compatibility. But there're some differences. Retro BASIC collects data before the program runs, and only accepts simple data; but with this module, MY-BASIC really executes a `DATA` statement at runtime and it must appear before `READ`, it can also collect advanced data types in MY-BASIC. The `DATA`, `READ`, `RESTORE` statements act some different behaviour for location restoration: `DATA` returns total collected count until the last data argument; `READ` returns latest reading location; `RESTORE` accepts an indicated target location, or zero as default. See the code for details.
 
 Add implementation:
 
@@ -153,7 +153,7 @@ mb_run(bas, true);
 _free_data_seq();
 ~~~~~~~~~~
 
-Script usage:
+BASIC usage:
 
 ~~~~~~~~~~bas
 data 22, 7, 355, 113, "hello", list(1 to 42)

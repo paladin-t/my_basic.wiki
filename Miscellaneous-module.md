@@ -1,6 +1,6 @@
-This is a demonstration about how to implement miscellaneous module with MY-BASIC.
+This page shows some miscellaneous function implementatins with MY-BASIC.
 
-Add implementation functions. An `ASSERT` statement which evaluates an expression, and triggers an assertion if it results false, then terminates the execution; otherwise it continue execution:
+Add implementation functions. An `ASSERT` statement which evaluates an expression, and triggers an assertion if it results false, then terminates the execution; otherwise it continue executing:
 
 ~~~~~~~~~~c
 static int _assert(struct mb_interpreter_t* s, void** l) {
@@ -32,7 +32,7 @@ static int _assert(struct mb_interpreter_t* s, void** l) {
 }
 ~~~~~~~~~~
 
-An `IIF` statement which evaluates the first argument and returns the second argument if it results true, otherwise returns the third one. This is similar to `?:` ternary operator in some other languages, see below:
+An `IIF` statement which evaluates the first argument and returns the second argument if it results true, otherwise returns the third one. This is similar to `?:` ternary operator in some other languages, as follow:
 
 ~~~~~~~~~~c
 static int _iif(struct mb_interpreter_t* s, void** l) {
@@ -75,7 +75,7 @@ static int _iif(struct mb_interpreter_t* s, void** l) {
 }
 ~~~~~~~~~~
 
-A `SWAP` statement which swaps the value of two variables:
+A `SWAP` statement which swaps the value of two variables as follow:
 
 ~~~~~~~~~~c
 static int _swap(struct mb_interpreter_t* s, void** l) {
@@ -103,7 +103,7 @@ static int _swap(struct mb_interpreter_t* s, void** l) {
 }
 ~~~~~~~~~~
 
-A pair of `MIN` and `MAX` functions which evaluate arguments and return a minimum or maximum value:
+A pair of `MIN` and `MAX` functions which evaluate arguments and return the minimum or maximum value:
 
 ~~~~~~~~~~c
 static int _min(struct mb_interpreter_t* s, void** l) {
@@ -163,7 +163,7 @@ mb_register_func(bas, "MIN", _min);
 mb_register_func(bas, "MAX", _max);
 ~~~~~~~~~~
 
-See the script usage below.
+See the BASIC usage as follow.
 
 `ASSERT` statement:
 

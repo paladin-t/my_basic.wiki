@@ -1,4 +1,4 @@
-There are some essential meta methods which are called in MY-BASIC for particular contexts. Assuming we get a class as below:
+There are some essential meta methods which are called in MY-BASIC for particular contexts. Assuming got a class as follow:
 
 ~~~~~~~~~~bas
 class cls
@@ -8,7 +8,7 @@ print clz;               ' a)
 d = dict(clz, 1, clz, 2) ' b)
 ~~~~~~~~~~
 
-It just prints the type name "CLASS" at a). The address of an object is not operable in MY-BASIC code, however the collections use the address of advanced types to get hash values or to compare two class instances. Sometimes it's necessary to be able to customize behavior of these operations. See the code below:
+It just prints the type name "CLASS" at a). The address of an object is not operable in MY-BASIC code, however the collections use the address of advanced types to get hash values or to compare two class instances. Sometimes it's necessary to be able to customize behavior of these operations. See the code as follow:
 
 ~~~~~~~~~~bas
 class clz

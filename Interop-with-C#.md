@@ -1,4 +1,4 @@
-This is a sample to represent how to interop MY-BASIC with C#. I assume you already know how to compile MY-BASIC to a shared library, we will need to specify the library name in C# for P/Invoke. First of all we need to make a C# declaration as:
+This page shows how to interop MY-BASIC with C#. I assume you already know how to compile MY-BASIC to a shared library, we need to specify the library name in C# for P/Invoke. First of all we need to make a C# declaration as:
 
 ~~~~~~~~~~cs
 using System;
@@ -467,7 +467,7 @@ namespace lib
 }
 ~~~~~~~~~~
 
-It's able to use MY-BASIC in C# with the declaration, considering we have a scripting interface for later invoking:
+Now it's possible to use MY-BASIC in C# with the declaration, considering we have a BASIC function for later invoking:
 
 ~~~~~~~~~~cs
 private int _foo(IntPtr s, ref IntPtr l)
@@ -488,7 +488,7 @@ private int _foo(IntPtr s, ref IntPtr l)
 }
 ~~~~~~~~~~
 
-Try test it now:
+Try test it as follow:
 
 ~~~~~~~~~~cs
 IntPtr bas;

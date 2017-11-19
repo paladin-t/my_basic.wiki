@@ -1,6 +1,6 @@
-It's able to define a class, add member variable and routine at C side. There's no difference between a class prototype defined in script and in C, a C class can link a script class as meta class, and vice versa. Further more, it's able to add member variables and methods to a class in C.
+It's possible to define class, add member variable and routine from C side. There's no difference between a class prototype defined in BASIC and in C, a C class can link a BASIC class as meta class, and vice versa.
 
-Assuming we have a `NATIVE_METHOD` sub routine defined in C for later use:
+Assuming we have a `NATIVE_METHOD` function defined in C for later use:
 
 ~~~~~~~~~~c
 static int _native_method(struct mb_interpreter_t* s, void** l, mb_value_t* va, unsigned ca, void* r, mb_has_routine_arg_func_t has, mb_pop_routine_arg_func_t pop) {
@@ -25,9 +25,9 @@ static int _native_method(struct mb_interpreter_t* s, void** l, mb_value_t* va, 
 }
 ~~~~~~~~~~
 
-A routine of a class instance may be invoked not only from the scipt side, but also from the native side. But the `mb_has_arg` and `mb_pop_*` functions are dedicated to manipulate script side arguments. So for this case, the proper way is using the `mb_has_routine_arg_func_t has` and `mb_pop_routine_arg_func_t pop` instead as equivalents respectively to `mb_has_arg` and `mb_pop_value`. You don't need to care about the parameters `_value_t* va`, `unsigned ca`, `unsigned ia` and `void* r`, the only places you have to write them is passing to them `has` and `pop`. All the rest parts of a native method routine are similar to regular `int (* mb_func_t)(struct mb_interpreter_t*, void**)` signatured functions, including the usage of `mb_attempt_func_begin`, `mb_attempt_func_end`, `mb_attempt_open_bracket`, `mb_attempt_close_bracket` and `mb_push_*`.
+A routine of a class instance may be invoked not only from the BASIC side, but also from the native side. But the `mb_has_arg` and `mb_pop_*` functions are dedicated to manipulate arguments at BASIC side. So for this case, the proper way is using the `mb_has_routine_arg_func_t has` and `mb_pop_routine_arg_func_t pop` instead as equivalents respectively to `mb_has_arg` and `mb_pop_value`. You don't need to care about the parameters `_value_t* va`, `unsigned ca`, `unsigned ia` and `void* r`, the only places you have to write them is passing to them `has` and `pop`. All the rest parts of a native method routine are similar to regular `int (* mb_func_t)(struct mb_interpreter_t*, void**)` signatured functions, including the usage of `mb_attempt_func_begin`, `mb_attempt_func_end`, `mb_attempt_open_bracket`, `mb_attempt_close_bracket` and `mb_push_*`.
 
-There are two functions `mb_begin_class`, `mb_end_class` correspond to the `CLASS`/`ENDCLASS` statements which can be used to declare a class in C; and we can use `mb_add_var` and `mb_set_routine` to set member of a class. For instance, we can do something in C:
+There are two functions `mb_begin_class`, `mb_end_class` correspond to the `CLASS`/`ENDCLASS` statements which can be used to declare a class in C; and use `mb_add_var` and `mb_set_routine` to set member of a class. For example:
 
 ~~~~~~~~~~c
 static int _do_something_in_c(struct mb_interpreter_t* s, void** l) {
@@ -43,7 +43,7 @@ static int _do_something_in_c(struct mb_interpreter_t* s, void** l) {
 	mb_check(mb_attempt_close_bracket(s, l));
 
 	mb_make_nil(script_base);
-	mb_check(mb_get_value_by_name(s, l, "SCRIPT_BASE", &script_base));     /* Get the "SCRIPT_BASE" class from script */
+	mb_check(mb_get_value_by_name(s, l, "SCRIPT_BASE", &script_base));     /* Get the "SCRIPT_BASE" class from BASIC */
 	metas[0] = &script_base;
 
 	mb_make_nil(clz);
@@ -57,10 +57,10 @@ static int _do_something_in_c(struct mb_interpreter_t* s, void** l) {
 }
 ~~~~~~~~~~
 
-Now let's roll with some magic in script:
+Usage at BASIC side:
 
 ~~~~~~~~~~bas
-class script_base       ' A script class
+class script_base       ' A BASIC class
 	def add(a, b)
 		return a + b
 	enddef
@@ -68,7 +68,7 @@ endclass
 
 do_something_in_c()     ' Do something in c
 
-class foo(native_base)  ' Another script class links "native_base" as a meta class
+class foo(native_base)  ' Another BASIC class links "native_base" as a meta class
 endclass
 
 print foo.add(1, 2);    ' A method in meta class

@@ -1,8 +1,8 @@
 Array index in MY-BASIC starts from 0, which is a little different from some other BASIC dialects.
 
-MY-BASIC offers several array manipulation functions to create array dynamically, besides defining with a `DIM` statement. A script defined array variable is not re-assignable, but a dynamically created one is not limited by it. Simply speaking, array is either `DIM`ed or dynamically created.
+MY-BASIC offers several array manipulation functions to create array dynamically, besides defining with a `DIM` statement. A BASIC defined array variable is not re-assignable, but a dynamically created one is not limited by it. Simply speaking, array is either "`DIM`ed" or dynamically "created".
 
-Use `mb_init_array` to initialize an array; `mb_get_array_len` to get the rank value of a dimension; `mb_get_array_elem` to get the value of an element; `mb_set_array_elem` to set the value of an element. For example assume a string `SPLIT` interface as below using all these functions:
+Use `mb_init_array` to initialize an array; `mb_get_array_len` to get the rank value of a dimension; `mb_get_array_elem` to get the value of an element; `mb_set_array_elem` to set the value of an element. For example assume a string `SPLIT` interface as follow using all these functions:
 
 ~~~~~~~~~~c
 static int _split(struct mb_interpreter_t* s, void** l) {

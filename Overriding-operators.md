@@ -1,4 +1,4 @@
-It's allowed to override meta operators in MY-BASIC for a referenced usertype. Assuming we get a referenced usertype defined as follow:
+It's possible to override meta operators in MY-BASIC for a referenced usertype. Assuming got a referenced usertype defined as follow:
 
 ~~~~~~~~~~c
 typedef struct _foo_t {
@@ -51,7 +51,7 @@ static void* _clone_func(struct mb_interpreter_t* s, void* f) {
 }
 ~~~~~~~~~~
 
-Now let's define an add operator (`+`) function which accepts a `_foo_t` with an integer or another `_foo_t`, then calculates a sum:
+Then define an add operator (`+`) function which accepts a `_foo_t` with an integer or another `_foo_t`, then calculates a sum:
 
 ~~~~~~~~~~c
 static int _add(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value_t* right, mb_value_t* ret) {
@@ -112,7 +112,7 @@ static int _neg(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value
 }
 ~~~~~~~~~~
 
-We also need a script interface to make it possible to create a `_foo_t` from script:
+We also need a BASIC function to make it possible to create a `_foo_t` from BASIC:
 
 ~~~~~~~~~~c
 static int foo(struct mb_interpreter_t* s, void** l) {
@@ -161,7 +161,7 @@ Don't forget to register it:
 mb_reg_fun(bas, foo);
 ~~~~~~~~~~
 
-After all these work done, it's able to apply the `+` operator to a `_foo_t` and an integer in MY-BASIC:
+After that, it's possible to apply the `+` operator to a `_foo_t` and an integer in MY-BASIC:
 
 ~~~~~~~~~~bas
 f = foo(100)
@@ -170,7 +170,5 @@ print t;
 ~~~~~~~~~~
 
 It's supported in MY-BASIC to override with `MB_MF_IS` for the `IS` operator, `MB_MF_ADD` for `+`, `MB_MF_SUB` for `-`, `MB_MF_MUL` for `*`, `MB_MF_DIV` for `/`, `MB_MF_NEG` for unary `-`.
-
-Note that it requires `MB_ENABLE_USERTYPE_REF` defined to use referenced usertype.
 
 Read the [Overriding functions](https://github.com/paladin-t/my_basic/wiki/Overriding-functions) page to get information about overriding meta functions.

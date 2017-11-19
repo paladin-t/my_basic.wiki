@@ -1,27 +1,25 @@
-There are quite few built-in types in MY-BASIC. It’s easy to use usertype in MY-BASIC. It can accept data whatever the type is you give it.
-
-MY-BASIC doesn’t care what the usertype is; it just retains a usertype value at a variable or an array element. Note `MB_SIMPLE_ARRAY` macro must be disabled when you wish to store usertype in arrayes.
+You can extend MY-BASIC by adding new usertypes. MY-BASIC doesn’t know what a usertype is; it just retains a usertype value at a variable or an array element.
 
 ## Simple usertype
 
-Simple usertype is a value type which MY-BASIC simply copies a value to another, no matter whatever the value is; but it doesn't dispose a simple usertype value, you have to manage its lifecycle. A simple usertype is tagged with `MB_DT_USERTYPE`.
+Simple usertype is a value type which MY-BASIC simply copies a value to another, no matter whatever the value is; it never disposes a simple usertype value, you have to manage the lifecycle of it. A simple usertype is tagged with `MB_DT_USERTYPE`.
 
 ### Simple pointer
 
-There are two essential interfaces to get or set a simple usertype: `mb_pop_usertype` and `mb_push_usertype`; and these interfaces CANNOT be used for referenced usertype. You can push a `void*` to an interpreter and pop a value as `void*` as well. For the usage, you might need to encapsulate and decapsulate data yourself.
+There are two essential interfaces to get or set a simple usertype: `mb_pop_usertype` and `mb_push_usertype`; and these interfaces **cannot** be used for referenced usertype. You can push a `void*` to an interpreter and pop a value as `void*` as well. For the usage, you might need to interpret the data yourself.
 
 ### Structure
 
-If you'd like to assign a value, say, very often bigger than `sizeof(void*)`, such as customized structures, you need to follow these steps:
+If you need to assign a value, say, very often larger than `sizeof(void*)`, such as customized structures, then follow these steps:
 
-1. Redefine `typedef unsigned char mb_val_bytes_t[...];` in `my_basic.h` to enlarge the type, at least large enough to store your struct
+1. Redefine `typedef unsigned char mb_val_bytes_t[...];` in `my_basic.h` to enlarge the field, at least large enough to store your struct
 2. Mark `mb_value_t.type` with `MB_DT_USERTYPE`
 3. Initialize all bytes in `mb_value_t.value.bytes` with zero
 4. Copy a value to `mb_value_t.value.bytes` to assign it
 
-The `mb_push_value` and `mb_pop_value` could be used to pass it through MY-BASIC:
+Use the `mb_push_value` and `mb_pop_value` functions to communicate with MY-BASIC:
 
-For instance:
+For example:
 
 ~~~~~~~~~~c
 typedef struct Tag {
@@ -50,9 +48,9 @@ memcpy(&tag, &val.value.bytes, mb_min(sizeof(mb_val_bytes_t), sizeof(Tag)));
 
 ### Basic data
 
-A referenced usertype is tagged with `MB_DT_USERTYPE_REF`. MY-BASIC uses Reference Counting and GC to manage a referenced usertype value. You can use `mb_make_ref_value` to pass any `void*` pointer to initialize a referenced usertype.
+A referenced usertype is tagged with `MB_DT_USERTYPE_REF`. MY-BASIC uses Reference Counting and GC to manage the lifecycle of it. You can use `mb_make_ref_value` to pass any `void*` pointer to initialize a referenced usertype.
 
-For instance I'll show how to use an integer pointer referenced usertype. It requires a few functions to get a referenced usertype work:
+For example I'll show how to use an integer pointer referenced usertype. It requires a few functions to get a referenced usertype working:
 
 ~~~~~~~~~~c
 static void _unref(struct mb_interpreter_t* s, void* d) {
@@ -127,11 +125,11 @@ static int _make_ref_int(struct mb_interpreter_t* s, void** l) {
 }
 ~~~~~~~~~~
 
-It uses the `_unref` to release the actual usertype. `_clone` to duplicate it when cloning with the `CLONE` statement directly, or from a collection to another, etc. set with `NULL` or a handler which returns `NULL` to make it non-clonable. `_hash`, `_cmp`, `_fmt` are optional to do hash and comparison for collections, to serialize in the `PRINT` statement, respectively.
+It uses the `_unref` to release the actual usertype. `_clone` to duplicate it when cloning with the `CLONE` statement directly, or from a collection to another, etc. `_hash`, `_cmp`, `_fmt` are optional to do hash and comparison for collections, to serialize in the `PRINT` statement, respectively.
 
-It will return a `nil` instead if there's no cloning function assigned, in other words it's a non-copyable referenced usertype.
+Set with `NULL`, or set with a handler which returns `NULL` to `_clone` to make it non-clonable. Then it will return a `nil` when attempting to clone it.
 
-Then here's a function that uses the integer pointer:
+The usage of the integer pointer as follow:
 
 ~~~~~~~~~~bas
 static int _use_ref_int(struct mb_interpreter_t* s, void** l) {
@@ -159,9 +157,9 @@ static int _use_ref_int(struct mb_interpreter_t* s, void** l) {
 }
 ~~~~~~~~~~
 
-Don't forget to call `mb_unref_value` to decrease the reference count after using a referenced usertype every time, because `mb_pop_value` increases the reference count.
+Don't forget to call `mb_unref_value` to decrease the reference count after using a referenced usertype every time, because `mb_pop_value` has increased the reference count.
 
-You can test it in script:
+For testing it in BASIC:
 
 ~~~~~~~~~~bas
 i = make_ref_int()
@@ -363,7 +361,7 @@ static int _set_member1(struct mb_interpreter_t* s, void** l) {
 }
 ~~~~~~~~~~
 
-It's able to use them as:
+It's possible to use them as:
 
 ~~~~~~~~~~bas
 s = make_ref_struct()
@@ -373,7 +371,7 @@ r = s.get_member0() / s.get_member1()
 print r;
 ~~~~~~~~~~
 
-But the fact is developers often would use more than one type. You may wrap the actual pointer of data in a typed struct as following pseudo code:
+But the fact is developers often want to use more than one type. Consider wrapping the actual pointer of data in a typed struct as following pseudo code:
 
 ~~~~~~~~~~c
 struct TypedRef {
@@ -402,4 +400,4 @@ struct Ref1 : public RefBase {
 };
 ~~~~~~~~~~
 
-As whatever how you can check the type. It's up to you.
+As whatever how you can check the type.

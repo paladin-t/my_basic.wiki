@@ -1,6 +1,6 @@
-Integer is defined as `int`, and real is defined as `float` by default in MY-BASIC, which suits most situations. Furthermore it's able to redefine them with other precision as you need.
+Integer is defined as `int`, and real is defined as `float` by default in MY-BASIC, which fits most situations. Besides it's possible to redefine them with other precision as you need.
 
-There are some data precision related macros in `my_basic.h` you need to modify, see below:
+There are some data precision related macros in `my_basic.h` need to be modified, as follow:
 
 ~~~~~~~~~~c
 #ifndef int_t
@@ -44,6 +44,6 @@ There are some data precision related macros in `my_basic.h` you need to modify,
 #endif /* MB_FINF */
 ~~~~~~~~~~
 
-MY-BASIC uses `int_t` and `real_t` for all internal numeric declarations, therefore changing the definition of them will affect all numeric storage and evaluation. `mb_strtol` and `mb_strtod` are used to parse numbers. `MB_INT_FMT` and `MB_REAL_FMT` are used to properly output `int_t` and `real_t`, you need to redefine them according to specific precision if you were using other ones, don't forget to redefine `MB_FNAN` and `MB_FINF` for `NaN` and `INF` real values in hex as well.
+MY-BASIC uses `int_t` and `real_t` for all internal numeric declarations, therefore changing the definition of them will affect all numeric storage and evaluation. `mb_strtol` and `mb_strtod` are used to parse numbers. `MB_INT_FMT` and `MB_REAL_FMT` are used to output `int_t` and `real_t` in properly ways, you need to redefine them according to specific precision, don't forget to redefine `MB_FNAN` and `MB_FINF` for `NaN` and `INF` real values as well.
 
-Added an `MB_DOUBLE_FLOAT` macro to simply redefine `real_t` as double precision.
+Added an `MB_DOUBLE_FLOAT` macro to simply redefine `real_t` as `double` precision.

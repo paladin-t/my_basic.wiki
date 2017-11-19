@@ -1,4 +1,4 @@
-This is a demonstration about how to implement a file accessing module with MY-BASIC.
+This module implements a file accessing library with MY-BASIC.
 
 Add implementation functions:
 
@@ -222,7 +222,7 @@ static int _file_write(struct mb_interpreter_t* s, void** l) {
 
 	fp = (FILE*)up;
 
-	while(mb_has_arg(s, l)) { /* Support variadic arguments */
+	while(mb_has_arg(s, l)) { /* Support variadic */
 		mb_check(mb_pop_value(s, l, &val));
 		switch(val.type) {
 		case MB_DT_INT:
@@ -270,7 +270,7 @@ static int _file_write_line(struct mb_interpreter_t* s, void** l) {
 
 	fp = (FILE*)up;
 
-	while(mb_has_arg(s, l)) { /* Support variadic arguments */
+	while(mb_has_arg(s, l)) { /* Support variadic */
 		mb_check(mb_pop_value(s, l, &val));
 		switch(val.type) {
 		case MB_DT_INT:
@@ -315,7 +315,7 @@ mb_register_func(bas, "FWRITE", _file_write);
 mb_register_func(bas, "FWRITE_LINE", _file_write_line);
 ~~~~~~~~~~
 
-Script usage:
+BASIC usage:
 
 ~~~~~~~~~~bas
 f = fopen("file.txt", "w+")

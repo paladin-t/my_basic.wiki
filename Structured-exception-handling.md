@@ -1,8 +1,8 @@
-The retro `ON ERROR GOTO` error handling works fine with line number based BASIC, but it's bad for a language with structured syntax. The `ON ERROR RESUME NEXT` is even worse, that covers up any error instead of exposing it, which is often supposed to be fixed, until the whole program cannot continue any more. Error handling in MY-BASIC is simple, it just prompts an error message, then terminates the execution flow. However it's possible to fork an isolated execution environment, with which code runs as if in a sub context. A forked environment shares the same parsed AST, scope chain, GC context, etc. but separates some states such as error state. So we can check execution state without breaking the main execution flow when an error occurs.
+The retro `ON ERROR GOTO` error handling works fine with line number based BASIC, but it's bad for a language with structured syntax. The `ON ERROR RESUME NEXT` is even worse, that covers up any error instead of exposing it, which is often supposed to be fixed, until the whole program cannot continue any more. Error handling in MY-BASIC is simple, it just prompts an error message, then terminates the execution flow. However it's possible to fork an isolated execution environment, with which code runs as if in an isolated context. A forked instance shares the same parsed AST, scope chain, GC context, etc. but separates some states such as error state. So we can check execution state without breaking the main execution flow when error occurs.
 
-The `mb_fork` function is used to fork an environment from an existing one.
+Use the `mb_fork` function to fork an instance from an existing one.
 
-To implement a `TRY` statement for structured exception handling, add a function first:
+To implement a `TRY` statement for structured exception handling, add a C function first:
 
 ~~~~~~~~~~c
 #define _mb_check_mark(__expr, __result, __exit) do { __result = (__expr); if(__result != MB_FUNC_OK) goto __exit; } while(0)
@@ -141,7 +141,7 @@ print ret;
 
 Read the "short identifier" section in [Lambda abstraction](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction) to know how to add a short alias of the `LAMBDA` keyword.
 
-The "catch" and "finally" routines are optional, it's a "try" only call below:
+The "catch" and "finally" routines are optional, it's a "try" only call as follow:
 
 ~~~~~~~~~~bas
 try

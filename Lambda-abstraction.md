@@ -1,15 +1,15 @@
 **Why and how**
 
-According to Wikipedia's description, a [Lambda abstraction](https://en.wikipedia.org/wiki/Anonymous_function) (a.k.a. anonymous function or function literal) is a function definition that is not bound to an identifier. Lambda functions are often:
+A [lambda abstraction](https://en.wikipedia.org/wiki/Anonymous_function) (aka. anonymous function or function literal) is a function definition that is not bound to an identifier. Lambda functions are often:
 
  1. Arguments being passed to higher order functions, or
  2. Used for constructing the result of a higher order function that needs to return a function
 
-A Lambda becomes a [closure](https://en.wikipedia.org/wiki/Closure_(computer_programming)) after it captured some values in outer scope.
+A lambda becomes a [closure](https://en.wikipedia.org/wiki/Closure_(computer_programming)) after it captured some values in outer scope.
 
-MY-BASIC has a full support for Lambda, including invokable as a value, higher order function, closure and currying, etc.
+MY-BASIC offers full support for lambda, including invokable as a value, higher order function, closure and currying, etc.
 
-The lambda syntax in MY-BASIC is:
+The syntax of lambda in MY-BASIC is:
 
 	    LAMBDA ::= lambda "(" PARAMETERS ")" "(" BODY ")"
 	PARAMETERS ::= variable { "," PARAMETERS }
@@ -20,7 +20,7 @@ It begins with a `LAMBDA` keyword, and follows by a parameter list (with none or
 
 **Short identifier**
 
-Is the `LAMBDA` keyword too long to type? Then try define another short alias name for it by adding an `MB_LAMBDA_ALIAS` macro. For instance define it with a single character `~`, then `~ () ()` will be equivalent to `lambda () ()`.
+The `LAMBDA` keyword is too long to type? Then try defining another short alias name for it by adding an `MB_LAMBDA_ALIAS` macro. For instance defining it with a single character `~`, then `~ () ()` will be equivalent to `lambda () ()`.
 
 ~~~~~~~~~~c
 #ifndef MB_LAMBDA_ALIAS
@@ -36,14 +36,14 @@ Or even unicode alias.
 #endif /* MB_LAMBDA_ALIAS */
 ~~~~~~~~~~
 
-Which represents the real `λ` symbol.
+The hex symbol represents for the `λ` symbol.
 
 ~~~~~~~~~~bas
 l = λ (a, b) (return a + b)
 print l(1, 2);
 ~~~~~~~~~~
 
-"Hold on. Where's a λ key?" Well, I hope there is one :)
+"Hold on. Where's a λ key?" Well, I hope there was one :)
 
 **Samples**
 
@@ -56,7 +56,7 @@ f = lambda (x, y) (return x * x + y * y)
 print f(3, 4);
 ~~~~~~~~~~
 
-Return as a value:
+Returning as a value:
 
 ~~~~~~~~~~bas
 def counter()
@@ -130,7 +130,7 @@ third = divisor(3)
 print half(32); third(32);
 ~~~~~~~~~~
 
-Fold:
+Folding:
 
 ~~~~~~~~~~bas
 def fold(lst, func, seed)
@@ -185,7 +185,7 @@ do
 until not n
 ~~~~~~~~~~
 
-It's extraordinary neat to implement a `foreach` loop with lambda:
+It's neat to implement a `foreach` loop with lambda:
 
 ~~~~~~~~~~bas
 def foreach(c, f)
@@ -203,7 +203,7 @@ l = list(1, 2, 3, 4)
 foreach(l, f)
 ~~~~~~~~~~
 
-It's also able to implement a list iterator in another way by using a lambda to memorize:
+It's also possible to implement a list iterator in another way by using a lambda to memorize states:
 
 ~~~~~~~~~~bas
 class my_list

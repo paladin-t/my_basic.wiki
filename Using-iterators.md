@@ -1,6 +1,6 @@
-An iterator is an object that enables a programmer to traverse some data types in MY-BASIC. You may implement generator or just visit all values with it.
+An iterator is an object that enables a programmer to traverse some data types in MY-BASIC. You may implement generator or just traverse all values with it.
 
-Use the `ITERATOR` statement to get an iterator object; then use `MOVE_NEXT` to check whether an iteration finishes; you may use `GET`, and `VAL` to get details of current step.
+Use the `ITERATOR` statement to get an iterator value; then use `MOVE_NEXT` to check whether an iteration finishes; you may use `GET`, and `VAL` to get details of current step.
 
 It also offers ability to traverse all elements with a `FOR` statement.
 
@@ -36,7 +36,7 @@ next
 
 ### Dictionary
 
-Use the `GET` to get the key of a dictionary iterator, and `VAL` to get the value:
+Use the `GET` statement to get the key of a dictionary iterator, and `VAL` to get the value:
 
 ~~~~~~~~~~bas
 d = dict("one", 1, "two", 2, "three", 3)
@@ -56,7 +56,7 @@ next
 
 ## Class
 
-It's possible to make an iterable [class instance](https://github.com/paladin-t/my_basic/wiki/Using-prototype-based-class) with [overridden functions](https://github.com/paladin-t/my_basic/wiki/Overriding-functions). The `ITERATOR`, `MOVE_NEXT` and `GET` are required functions.
+It's possible to make an iterable [class instance](https://github.com/paladin-t/my_basic/wiki/Using-prototype-based-class) with [overridden functions](https://github.com/paladin-t/my_basic/wiki/Overriding-functions). It requires overriding for `ITERATOR`, `MOVE_NEXT` and `GET`.
 
 Create class instances:
 
@@ -100,7 +100,7 @@ next
 
 ## Referenced usertype
 
-It's possible to make an iterable [referenced usertype](https://github.com/paladin-t/my_basic/wiki/Using-usertype-values) with [overridden functions](https://github.com/paladin-t/my_basic/wiki/Overriding-functions). The `ITERATOR`, `MOVE_NEXT` and `GET` are required functions.
+It's possible to make an iterable [referenced usertype](https://github.com/paladin-t/my_basic/wiki/Using-usertype-values) with [overridden functions](https://github.com/paladin-t/my_basic/wiki/Overriding-functions). It requires `ITERATOR`, `MOVE_NEXT` and `GET`.
 
 Note that an iterator of a referenced usertype is also a referenced usertype, and in this sample, it's the value itself.
 

@@ -1,4 +1,4 @@
-Some compilers may be not implemented with the standard C library strictly. Some may missed real number processing functions, especially for embedded compiler which the target platform is often lack of real number processing unit. This page contains two compatible implementation for replacement.
+Some compilers may not implement with the standard C library strictly. Some may miss real number processing functions, especially for embedded compiler which target platforms are often lack of real number processing unit. This page contains two compatible implementation for replacement.
 
 The first one is a `strtod` implementation, to which you can redefine the `mb_strtod` macro.
 
@@ -146,7 +146,7 @@ double _str_to_real/*strtod*/(const char* str, char** endptr) {
 }
 ~~~~~~~~~~
 
-The other is a real to string conversion. It is used for real number formatting with the `STR` and `PRINT` statements. I've already added this function to the kernel code, and enabled for Arduino compiling, you may define an `MB_MANUAL_REAL_FORMATTING` macro to use this function instead of `printf("%g", ...)`, `sprintf("%g", ...)` for other cases.
+The other is a real to string conversion implementation. It is used for real number formatting with the `STR` and `PRINT` statements. I've already added this function to the kernel code, and enabled for Arduino compiling, you may define an `MB_MANUAL_REAL_FORMATTING` macro to use this function instead of `printf("%g", ...)`, `sprintf("%g", ...)`.
 
 ~~~~~~~~~~c
 // Convert a real number to string

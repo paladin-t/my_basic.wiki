@@ -1,6 +1,6 @@
-MY-BASIC supports [prototype-based](https://en.wikipedia.org/wiki/Prototype-based_programming) programming paradigm which is a kind of OOP (Object-Oriented Programming) paradigm. When we mention "class instance" or "prototype" in MY-BASIC, we mean the same thing. This programming paradigm can also be known as _prototypal_, _prototype-oriented_, _classless_, or _instance-based_ programming. Use a pair of `CLASS/ENDCLASS` statements to define a class (a prototype object). Use `VAR` to declare a member variable in a class. It's able to define member function (a.k.a. method) in a prototype with the `DEF/ENDDEF` statements as well. Write another prototype surrounding with a pair of parentheses after a declaration statement to inherit from it (use it as a meta class). Use `NEW` to clone a new instance of a prototype.
+MY-BASIC supports [prototype-based](https://en.wikipedia.org/wiki/Prototype-based_programming) programming paradigm which is a kind of OOP (Object-Oriented Programming). When we mention "class instance" or "prototype" in MY-BASIC, we mean the same thing. This programming paradigm can also be known as _prototypal_, _prototype-oriented_, _classless_, or _instance-based_ programming. Use a pair of `CLASS/ENDCLASS` statements to define a class (a prototype object). Use `VAR` to declare a member variable in a class. It's possible to define member function (aka. method) in a prototype with the `DEF/ENDDEF` statements as well. Write another prototype surrounding with a pair of parentheses after a declaration statement to inherit from it (use it as a meta class). Use `NEW` to copy a new clone of a prototype.
 
-See below for example to use a prototype in MY-BASIC:
+See following for example to use a prototype in MY-BASIC:
 
 ~~~~~~~~~~bas
 class foo

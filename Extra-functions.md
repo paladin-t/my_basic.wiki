@@ -1,10 +1,10 @@
-MY-BASIC contains severial utility functions which are not written in the "core/my_basic.c", but in the "**shell/main.c**". This page describes all these functions.
+MY-BASIC contains severial utility functions which are written in the `**shell/main.c**` file. This page describes all these functions.
 
 **BEEP**
 
 `beep`
 
-Beeps once with the speaker. The simplest sample for writing a customized scripting interface function.
+Beeps once with speaker. The simplest sample for writing an extended BASIC function.
 
 **GC**
 
@@ -57,7 +57,7 @@ Gets the elapsed tick count since system bootup in millisecond.
 
 `trace()`
 
-Gets and prints the execution stack frames. Assuming we got below:
+Gets and prints the execution call stack. Assuming we got following code:
 
 ~~~~~~~~~~bas
 def fun()

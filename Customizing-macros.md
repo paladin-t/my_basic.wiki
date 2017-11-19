@@ -76,7 +76,7 @@ Enabled by default. Prompts detailed error message. Otherwise all error types wi
 
 **MB_CONVERT_TO_INT_LEVEL**
 
-Describes how to deal with Real numbers after an expression is evaluated. Just leave it a Real if it’s defined as `MB_CONVERT_TO_INT_LEVEL_NONE`; otherwise try to convert it to an Integer if it doesn’t contains decimal part if it’s defined as `MB_CONVERT_TO_INT_LEVEL_ALL`. Also you could use the `mb_convert_to_int_if_posible` macro to deal with an `mb_value_t` in your own scripting interface functions.
+Describes how to deal with Real numbers after an expression is evaluated. Just leave it a Real if it’s defined as `MB_CONVERT_TO_INT_LEVEL_NONE`; otherwise try to convert it to an Integer if it doesn’t contains decimal part if it’s defined as `MB_CONVERT_TO_INT_LEVEL_ALL`. Also you could use the `mb_convert_to_int_if_posible` macro to deal with an `mb_value_t` in your own BASIC functions.
 
 **MB_PREFER_SPEED**
 
@@ -86,7 +86,7 @@ Enabled by default. Prefers running speed over space occupation as possible. Dis
 
 Enabled by default. C `struct` may use a compact memory layout.
 
-This might cause some strange pointer accessing bugs with some compilers (eg. Some MCU compilers). Try disable this if you met any strange behaviours.
+This might cause some strange pointer accessing bugs with some compilers (for example Some MCU compilers). Try disable this if you met any strange behaviours.
 
 ## Protected
 
@@ -110,7 +110,7 @@ Defined as 128 by default. Max length of a lexical symbol.
 
 **MB_DOUBLE_FLOAT**
 
-Add this macro to redefine `real_t` with `double` instead of `float`.
+Add this macro to redefine `real_t` with `double` or other precisions instead of `float`.
 
 **MB_MANUAL_REAL_FORMATTING**
 
@@ -118,7 +118,7 @@ Add this macro to use an alternative implementation for formatting real number.
 
 **MB_DISABLE_LOAD_FILE**
 
-Add this macro to disable file function calls. Some compilers may have not implemented with standard file library.
+Add this macro to disable calling file functions. Some compilers may have not implemented with standard file library.
 
 **MB_LAMBDA_ALIAS**
 

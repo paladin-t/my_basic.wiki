@@ -1,20 +1,20 @@
-It's easy to either use MY-BASIC as a standalone interpreter or integrate it with your own projects by just copying the kernel files. But sometimes we'd like to link with MY-BASIC as a library. In this page, I'll explain how to expose MY-BASIC functions to make a library.
+It is also possible to link with MY-BASIC as a library, instead of copying the kernel files to target projects. This page shows how to expose MY-BASIC functions to make a library.
 
 # Public functions
 
-Public functions refer to which were declared with `MBAPI` in `my_basic.h`. Although public means functions which exposed to user for further development, they were not declared as exposed by default in MY-BASIC.
+All functions tagged with `MBAPI` in `my_basic.h` are public functions. Although public means functions which exposed to user for further development, they were not declared as exposing by default in MY-BASIC.
 
-Different compilers recognize different compilation attributes specified by compiler manufacturers for symbol storage information. Please chose proper attributes for your working compiler.
+Different compilers recognize different compilation attributes specified by compiler vendors for symbol storage information. Consider chose proper attributes for your working compiler.
 
-**VS**: use `__declspec(dllexport)` inside a shared library to export symbols, use `__declspec(dllimport)` when reference symbols in a shared library. In case of static linking no `declspec` is necessary.
+**VS**: uses `__declspec(dllexport)` inside a shared library to export symbols, uses `__declspec(dllimport)` when reference symbols in a shared library. In case of static linking no `declspec` is required.
 
-**GCC**: refer to "[Visibility](https://gcc.gnu.org/wiki/Visibility)".
+**GCC**: refers to "[Visibility](https://gcc.gnu.org/wiki/Visibility)".
 
-**Xcode**: refer to "[Controlling Symbol Visibility](https://developer.apple.com/library/mac/documentation/DeveloperTools/Conceptual/CppRuntimeEnv/Articles/SymbolVisibility.html)".
+**Xcode**: refers to "[Controlling Symbol Visibility](https://developer.apple.com/library/mac/documentation/DeveloperTools/Conceptual/CppRuntimeEnv/Articles/SymbolVisibility.html)".
 
-**Other compilers**: refer to guide document provided by compiler manufacturers.
+**Other compilers**: refers to guide document provided by compiler vendors.
 
-A much portable `MBAPI` declaration maybe like below, use this instead to expose all `MBAPI` functions:
+A much portable `MBAPI` declaration as follow, use this instead, to expose all `MBAPI` functions:
 
 ~~~~~~~~~~c
 #if !defined MBAPI
@@ -32,9 +32,9 @@ A much portable `MBAPI` declaration maybe like below, use this instead to expose
 
 # Private functions
 
-Private refers to functions which are only visible in a single C compilation unit (a *.c file), and you cannot call them outside that source file. There's no need to care about these functions for most cases.
+Private refers to functions which are only visible in a single C compilation unit (a *.c file), and cannot be called outside that source file. There's no need to care about these functions for most cases.
 
-Although, you can expose these static function by changing the symbol visibility if you really wish to. Follow below steps to make it:
+Although, you can expose these static function by changing the symbol visibility if you really wish to. Follow these steps to make it:
 
 1. Remove the `static` keyword
 2. Add an `MBAPI` attribute

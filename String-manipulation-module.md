@@ -1,6 +1,6 @@
-A good part of BASIC is the string manipulation facilities. MY-BASIC already supplied some fundamental string functions, with which it's possible to implement more. This is a demonstration about how to implement a string manipulation module with MY-BASIC.
+It is always more convenient to manipulate strings in BASIC than in other programming languages. It's possible to implement more string functions with already built-in ones in MY-BASIC.
 
-The `LCASE` and `UCASE` pair in MY-BASIC:
+The `LCASE` and `UCASE` functions in MY-BASIC:
 
 ~~~~~~~~~~bas
 def lcase(c)
@@ -32,7 +32,7 @@ def ucase(c)
 enddef
 ~~~~~~~~~~
 
-And the usage:
+Use it as follow:
 
 ~~~~~~~~~~bas
 print lcase("Hello");
