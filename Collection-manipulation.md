@@ -20,7 +20,7 @@ TO_ARRAY | Copies all elements from a list to an array
 ITERATOR | Gets an iterator of a list or a dictionary, overridable for referenced usertype and class instance
 MOVE_NEXT | Moves an iterator to next position for a list or a dictionary, overridable for referenced usertype and class instance
 
-Besides, it's also able to apply some other generic function to collections:
+Besides, it's also possible to apply some other generic function to collections:
 
 Name | Description
 ----- | -----

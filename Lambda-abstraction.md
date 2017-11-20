@@ -16,7 +16,7 @@ The syntax of lambda in MY-BASIC is:
 	      BODY ::= STATEMENTS
 	STATEMENTS ::= statement \n STATEMENTS
 
-It begins with a `LAMBDA` keyword, and follows by a parameter list (with none or multiple parameter identifiers), then the lambda body. It's able to write multiple line statements in a lambda body, use the `RETURN` statement to return a value from a lambda body.
+It begins with a `LAMBDA` keyword, and follows by a parameter list (with none or multiple parameter identifiers), then the lambda body. It's possible to write multiple line statements in a lambda body, use the `RETURN` statement to return a value from a lambda body.
 
 **Short identifier**
 

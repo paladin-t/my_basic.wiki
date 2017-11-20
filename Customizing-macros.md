@@ -72,7 +72,7 @@ Enabled by default. MY-BASIC will record stack frames including sub routines and
 
 **MB_ENABLE_FULL_ERROR**
 
-Enabled by default. Prompts detailed error message. Otherwise all error types will prompts a uniformed "`Error occurred`" message. However, it’s always able to get specific error type by checking error code in the callback.
+Enabled by default. Prompts detailed error message. Otherwise all error types will prompts a uniformed "`Error occurred`" message. However, it’s always possible to get specific error type by checking error code in the callback.
 
 **MB_CONVERT_TO_INT_LEVEL**
 

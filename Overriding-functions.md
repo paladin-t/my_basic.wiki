@@ -1,8 +1,8 @@
-MY-BASIC supports overridden functions for `prototype` and `referenced usertype`.
+MY-BASIC supports overriding functions for `prototype` and `referenced usertype`.
 
 **Class instance**
 
-It's allowed to override functions of: `TYPE`, `VAL`, `LEN`, `GET`, `SET`; `PUSH`, `POP`, `BACK`, `INSERT`, `SORT`, `EXISTS`, `INDEX_OF`, `REMOVE`, `CLEAR`, `ITERATOR`, `MOVE_NEXT`. Define a member function with an underline (`_`) prefix to redirect execution to it. For example `_LEN` for overridding `LEN`, `_PUSH` for overridding `PUSH`, and so on. Overridden member functions accept any type and count of arguments, and could return any type of result.
+It's accepted to override functions of: `TYPE`, `VAL`, `LEN`, `GET`, `SET`; `PUSH`, `POP`, `BACK`, `INSERT`, `SORT`, `EXISTS`, `INDEX_OF`, `REMOVE`, `CLEAR`, `ITERATOR`, `MOVE_NEXT`. Define a member function with an underline (`_`) prefix to redirect execution to it. For example `_LEN` for overridding `LEN`, `_PUSH` for overridding `PUSH`, and so on. Overridden member functions accept any type and count of arguments, and could return any type of result.
 
 **Referenced usertype**
 
@@ -14,7 +14,7 @@ Use `MB_MF_COLL` to override collection functions including: `PUSH`, `POP`, `BAC
 
 The function to override with must be a pointer of `mb_meta_status_e (* mb_meta_func_t)(struct mb_interpreter_t*, void**, const char*)`. Which returns `MB_MS_NONE` if the overridden function hadn't processed it, `MB_MS_DONE` of processing done; the return value can be bitwise OR `MB_MS_RETURNED` if the overridden function already pushed the return value to the interpreter.
 
-Besides, it's able to apply the `CLONE` statement to a referenced usertype to clone it, it may return `nil` if it's non-clonable. You don't need to write extra code to use this.
+Besides, it's possible to apply the `CLONE` statement to a referenced usertype to clone it, it may return `nil` if it's non-clonable. You don't need to write extra code to use this.
 
 **Others**
 
