@@ -9,7 +9,7 @@ Gets current stack frame trace. It requires the `MB_ENABLE_STACK_TRACE` macro en
  * `MBAPI int mb_debug_set_stepped_handler(struct mb_interpreter_t* s, mb_debug_stepped_handler_t h);`
 Sets a step by step handler to an interpreter instance.
 
-The `int (* mb_debug_stepped_handler_t)(struct mb_interpreter_t*, void**, char*, int, unsigned short, unsigned short);` signatured stepping handler will be called each time after executing a statement. The get/set function pair would be useful for variable watching and modification. Note identifiers must be uppercase at the native side, assuming there is a variable `A` in BASIC:
+The `int (* mb_debug_stepped_handler_t)(struct mb_interpreter_t*, void**, const char*, int, unsigned short, unsigned short);` signatured stepping handler will be called each time after executing a statement. The get/set function pair would be useful for variable watching and modification. Note identifiers must be uppercase at the native side, assuming there is a variable `A` in BASIC:
 
 ~~~~~~~~~~bas
 a = 0
