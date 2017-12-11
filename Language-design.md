@@ -69,9 +69,9 @@ Since Aug. 2016:
 1. <u>Splitting a single statement into multi-lines</u> [**DONE**](https://github.com/paladin-t/my_basic/commit/4079cfd7d1c0897bd59aabcdc0285a378b934d78)
 2. <u>Unifying accessing methods to `list`, `dict`, `class`, `referenced usertype`. Applying `.` (dot accessor) to `referenced usertype`</u> [**DONE**](https://github.com/paladin-t/my_basic/commit/1af1ecb5f1bfa92d523b773654c5b3b1be4d02c9)
 3. Adding constructor and destructor to `class` **TBD**
-4. Adding concurrency support at two levels, the first one is coroutine, the second is other concurrent paradigms, such as thread, working queue or actor, both will be done in an extended library [**WIP**](https://github.com/my-basic/basic8/)
+4. Adding coroutine for concurrency **WIP**
 5. <u>Adding structured exception handling</u> [**DONE**](https://github.com/paladin-t/my_basic/wiki/Structured-exception-handling)
 6. <u>Adding a lightweight code editor</u> [**DONE**](https://github.com/my-basic/code_editor_unity/)
-7. There are also a lot of extended library in plan, including without limitation the zip, file, network, text processing, database, encryption, date and time, pattern matching, GUI, threading; and some other enhancement for game development, including assets management, resource management, rendering, scene management, AI, behaviour patterns, etc. My goal is to make MY-BASIC an integrated application/game development kit, with an IDE [**WIP**](https://github.com/my-basic/basic8/)
+7. There are also a lot of extended library in plan, including without limitation the zip, file, network, text processing, database, encryption, date and time, pattern matching, GUI, threading; and some other enhancement for game development, including assets management, resource management, rendering, scene management, AI, behaviour patterns, etc. My goal is to make MY-BASIC an integrated application/game development kit [**WIP**](https://paladin-t.github.io/b8/)
 
 Sometimes we need a lightweight and flexible language, sometimes we need a ready to hand language to solve problems immediately. MY-BASIC will keep the compaction and simplification of the kernel for the first purpose; for the second, an extension library should help users dedicating to specific domains conveniently, and inherit the simple style from the kernel.
