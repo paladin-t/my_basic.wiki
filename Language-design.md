@@ -62,7 +62,7 @@ I plan to develop MY-BASIC following several aspects: syntax, monolithic dynamic
 Since Jan. 2017:
 
 1. Making a stable release distribution of version 1.2 **WIP**
-2. Rewriting a new kernel as version 2.0, keeping the API compatibility as possible at the same time. Changing the interpretation mode to a way of bytecode compiler plus VM runtime
+2. Rewriting a new kernel as version 2.0, keeping the API as compatible as possible at the same time. Changing the interpretation mode to a way of bytecode compiler plus VM runtime
 
 Since Aug. 2016:
 
@@ -72,6 +72,6 @@ Since Aug. 2016:
 4. Adding coroutine for concurrency **WIP**
 5. <u>Adding structured exception handling</u> [**DONE**](https://github.com/paladin-t/my_basic/wiki/Structured-exception-handling)
 6. <u>Adding a lightweight code editor</u> [**DONE**](https://github.com/my-basic/code_editor_unity/)
-7. There are also a lot of extended library in plan, including without limitation the zip, file, network, text processing, database, encryption, date and time, pattern matching, GUI, threading; and some other enhancement for game development, including assets management, resource management, rendering, scene management, AI, behaviour patterns, etc. My goal is to make MY-BASIC an integrated application/game development kit [**WIP**](https://paladin-t.github.io/b8/)
+7. <u>There are also a lot of extended library in plan, including without limitation the zip, file, network, text processing, database, encryption, date and time, pattern matching, GUI, threading; and some other enhancement for game development, including assets management, resource management, rendering, scene management, AI, behaviour patterns, etc. My goal is to make MY-BASIC an integrated application/game development kit</u> [**DONE**](https://paladin-t.github.io/b8/)
 
 Sometimes we need a lightweight and flexible language, sometimes we need a ready to hand language to solve problems immediately. MY-BASIC will keep the compaction and simplification of the kernel for the first purpose; for the second, an extension library should help users dedicating to specific domains conveniently, and inherit the simple style from the kernel.
