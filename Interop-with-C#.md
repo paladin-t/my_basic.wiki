@@ -94,6 +94,7 @@ namespace lib
             SE_RN_OPERATION_FAILED,
             SE_RN_OPERATOR_EXPECTED,
             SE_RN_ASSIGN_OPERATOR_EXPECTED,
+            SE_RN_THEN_EXPECTED,
             SE_RN_ELSE_EXPECTED,
             SE_RN_ENDIF_EXPECTED,
             SE_RN_TO_EXPECTED,
