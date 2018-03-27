@@ -356,7 +356,7 @@ namespace lib
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_add_var(IntPtr s, ref IntPtr l, string n, mb_value_t val, bool_t force);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_get_var(IntPtr s, ref IntPtr l, ref IntPtr v);
+        public static extern int mb_get_var(IntPtr s, ref IntPtr l, ref IntPtr v, bool_t redir);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_get_var_name(IntPtr s, ref IntPtr v, ref IntPtr n);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]

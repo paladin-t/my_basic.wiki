@@ -89,8 +89,8 @@ static int _swap(struct mb_interpreter_t* s, void** l) {
 
 	mb_check(mb_attempt_open_bracket(s, l));
 
-	mb_check(mb_get_var(s, l, &v0));
-	mb_check(mb_get_var(s, l, &v1));
+	mb_check(mb_get_var(s, l, &v0, true));
+	mb_check(mb_get_var(s, l, &v1, true));
 
 	mb_check(mb_attempt_close_bracket(s, l));
 

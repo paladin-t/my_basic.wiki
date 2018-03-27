@@ -85,7 +85,7 @@ static int _read(struct mb_interpreter_t* s, void** l) {
 
 	while(mb_has_arg(s, l)) {
 		void* v = 0;
-		mb_check(mb_get_var(s, l, &v));
+		mb_check(mb_get_var(s, l, &v, true));
 		if(v == 0) {
 			result = MB_FUNC_ERR;
 
