@@ -1,12 +1,12 @@
-It is also possible to link with MY-BASIC as a library, instead of copying the kernel files to target projects. This page shows how to expose MY-BASIC functions to make a library.
+It is also possible to link with MY-BASIC as a library, instead of copying the kernel files to target projects. This page shows how to expose MY-BASIC functions to make a linkable library.
 
 # Public functions
 
-All functions tagged with `MBAPI` in `my_basic.h` are public functions. Although public means functions which exposed to user for further development, they were not declared as exposing by default in MY-BASIC.
+All functions tagged with `MBAPI` in `my_basic.h` are public functions. Although they were not declared as exposing by default in MY-BASIC, it is easy to modify that.
 
-Different compilers recognize different compilation attributes specified by compiler vendors for symbol storage information. Consider chose proper attributes for your working compiler.
+Different compilers recognize different compilation attributes specified by compiler vendors for symbol storage information. Consider picking proper attributes for your working compiler.
 
-**VS**: uses `__declspec(dllexport)` inside a shared library to export symbols, uses `__declspec(dllimport)` when reference symbols in a shared library. In case of static linking no `declspec` is required.
+**VS**: uses `__declspec(dllexport)` inside a shared library to export symbols, uses `__declspec(dllimport)` when reference symbols from a shared library. In case of static linking no `declspec` is required.
 
 **GCC**: refers to "[Visibility](https://gcc.gnu.org/wiki/Visibility)".
 
@@ -14,7 +14,7 @@ Different compilers recognize different compilation attributes specified by comp
 
 **Other compilers**: refers to guide document provided by compiler vendors.
 
-A much portable `MBAPI` declaration as follow, use this instead, to expose all `MBAPI` functions:
+Use the more portable `MBAPI` declaration as follow, to expose all `MBAPI` functions:
 
 ~~~~~~~~~~c
 #if !defined MBAPI
@@ -32,9 +32,9 @@ A much portable `MBAPI` declaration as follow, use this instead, to expose all `
 
 # Private functions
 
-Private refers to functions which are only visible in a single C compilation unit (a *.c file), and cannot be called outside that source file. There's no need to care about these functions for most cases.
+Private refers to functions which are only "visible" by other functions in a single C compilation unit (a *.c file), and cannot be referenced outside that source file. There's no need to care about these functions for most cases.
 
-Although, you can expose these static function by changing the symbol visibility if you really wish to. Follow these steps to make it:
+Although you can expose these static function by changing the symbol visibility if you really wish to. Follow these steps to make it:
 
 1. Remove the `static` keyword
 2. Add an `MBAPI` attribute

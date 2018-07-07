@@ -42,7 +42,7 @@
 
 *Q: How about programming libraries?*
 
-*A:* MY-BASIC supplies a small set of frequently used functions as a standard library which offers some fundamental numeric, string and collection functions. You can see the "Core and Standard Libraries" and "Collection Libraries" section in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf) for details. See the [Wiki](https://github.com/paladin-t/my_basic/wiki/More-scripting-API) page to get information about more scripting API.
+*A:* MY-BASIC supplies a small set of frequently used functions as a standard library which offers some fundamental numeric, string and collection functions. You can see the "Core and Standard Libraries" and "Collection Libraries" section in the [MY-BASIC Quick Reference](https://paladin-t.github.io/my_basic/MY-BASIC%20Quick%20Reference.pdf) for details. See also the [Wiki](https://github.com/paladin-t/my_basic/wiki/Is-it-possible-to-introduce-another-feature) page.
 
 # Others
 
