@@ -1,4 +1,4 @@
-MY-BASIC contains severial utility functions which are written in the `**shell/main.c**` file. This page describes all these functions.
+MY-BASIC contains severial utility functions which are written in the `shell/main.c` file. This page describes all these functions.
 
 **BEEP**
 
