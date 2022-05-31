@@ -2,7 +2,7 @@ This page shows some miscellaneous function implementatins with MY-BASIC.
 
 Add implementation functions. An `ASSERT` statement which evaluates an expression, and triggers an assertion if it results false, then terminates the execution; otherwise it continue executing:
 
-~~~~~~~~~~c
+```c
 static int _assert(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t val = 0;
@@ -20,9 +20,9 @@ static int _assert(struct mb_interpreter_t* s, void** l) {
 
 	if(!val) {
 		if(msg) {
-			_printf("ASSERTION: %s.\n", msg);
+			printf("ASSERTION: %s.\n", msg);
 		} else {
-			_printf("ASSERTION.");
+			printf("ASSERTION.");
 		}
 
 		result = MB_FUNC_ERR;
@@ -30,11 +30,11 @@ static int _assert(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 An `IIF` statement which evaluates the first argument and returns the second argument if it results true, otherwise returns the third one. This is similar to `?:` ternary operator in some other languages, as follow:
 
-~~~~~~~~~~c
+```c
 static int _iif(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	mb_value_t arg;
@@ -73,11 +73,11 @@ static int _iif(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 A `SWAP` statement which swaps the value of two variables as follow:
 
-~~~~~~~~~~c
+```c
 static int _swap(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	void* v0 = 0;
@@ -101,11 +101,11 @@ static int _swap(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 A pair of `MIN` and `MAX` functions which evaluate arguments and return the minimum or maximum value:
 
-~~~~~~~~~~c
+```c
 static int _min(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	real_t ret = (real_t)INT_MAX;
@@ -127,9 +127,9 @@ static int _min(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
-~~~~~~~~~~c
+```c
 static int _max(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	real_t ret = (real_t)INT_MIN;
@@ -151,30 +151,30 @@ static int _max(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Register them:
 
-~~~~~~~~~~c
+```c
 mb_register_func(bas, "ASSERT", _assert);
 mb_register_func(bas, "IIF", _iif);
 mb_register_func(bas, "SWAP", _swap);
 mb_register_func(bas, "MIN", _min);
 mb_register_func(bas, "MAX", _max);
-~~~~~~~~~~
+```
 
 See the BASIC usage as follow.
 
 `ASSERT` statement:
 
-~~~~~~~~~~bas
+```bas
 assert(true, "t")
 assert(false, "f")
-~~~~~~~~~~
+```
 
 `IIF` statement:
 
-~~~~~~~~~~bas
+```bas
 print iif(true, "succeed", "fail");
 print iif(false, "fail", "succeed");
 print iif(nil, "fail", "succeed");
@@ -182,20 +182,20 @@ print iif(0, "fail", "succeed");
 print iif(1, "succeed", "fail");
 print iif(0.1, "succeed", "fail");
 print iif("", "succeed", "fail");
-~~~~~~~~~~
+```
 
 `SWAP` statement:
 
-~~~~~~~~~~bas
+```bas
 a = "hello"
 b = "world"
 swap(a, b)
 print b, a;
-~~~~~~~~~~
+```
 
 `MIN` and `MAX` statements:
 
-~~~~~~~~~~bas
+```bas
 print min(1, 2, 3, 4);
 print max(1, 2, 3, 4);
-~~~~~~~~~~
+```

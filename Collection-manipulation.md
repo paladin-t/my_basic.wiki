@@ -30,7 +30,7 @@ LEN | Gets element count of a collection, overridable for referenced usertype an
 
 For example:
 
-~~~~~~~~~~bas
+```bas
 l = list(1, 2, 3, 4)
 set(l, 1, “b”)
 print exists(l, 2); pop(l); back(l); len(l);
@@ -42,13 +42,13 @@ it = iterator(d)
 while move_next(it)
 	print get(it);
 wend
-~~~~~~~~~~
+```
 
 It's possible to implement other collection functions with built-in ones.
 
 A `REVERSED` function as:
 
-~~~~~~~~~~bas
+```bas
 def reversed(l)
 	if not l is type("list") then
 		return nil
@@ -61,11 +61,11 @@ def reversed(l)
 
 	return ret
 enddef
-~~~~~~~~~~
+```
 
 `CAR` and `CDR`:
 
-~~~~~~~~~~bas
+```bas
 def car(l)
 	if not (l is type("list")) then
 		return nil
@@ -92,11 +92,11 @@ def cdr(l)
 
 	return ret
 enddef
-~~~~~~~~~~
+```
 
 A `JOIN_STR` function:
 
-~~~~~~~~~~bas
+```bas
 def join_str(lst, sep)
 	ret = ""
 	l = len(lst)
@@ -109,11 +109,11 @@ def join_str(lst, sep)
 
 	return ret
 enddef
-~~~~~~~~~~
+```
 
 Sorted iterator for dictionary, with usage:
 
-~~~~~~~~~~bas
+```bas
 class iterator_node
 	var key = nil
 	var value = nil
@@ -154,11 +154,11 @@ while p
 	print p.key, ", ", p.value;
 	p = i()
 wend
-~~~~~~~~~~
+```
 
 It's also possible to visit each value in a list or each key in a dictionary using the `FOR IN` statement, besides using iterators. For example:
 
-~~~~~~~~~~bas
+```bas
 l = list(1, 2, 3, 4, 5)
 for i in l
 	print i;
@@ -168,13 +168,13 @@ d = dict(1, 2, 3, 4, 5, 6)
 for i in d
 	print i, ", ", d(i);
 next
-~~~~~~~~~~
+```
 
 Use the `TO` statement to create a ranged list with integers as:
 
-~~~~~~~~~~bas
+```bas
 list(100 to 0)
 list(0 to 100)
-~~~~~~~~~~
+```
 
 Read the [Stack module](https://github.com/paladin-t/my_basic/wiki/Stack-module) page to get information about how to implement a stack collection.

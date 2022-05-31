@@ -2,7 +2,7 @@ This is an implementation of a string matching module.
 
 Add implementation functions. A strict matching algorithm as follow:
 
-~~~~~~~~~~c
+```c
 static int _find(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	char* haystack = 0;
@@ -47,11 +47,11 @@ _exit:
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 And a wildcard matching algorithm:
 
-~~~~~~~~~~c
+```c
 static int _wildcard_find(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	char* tame_text = 0;
@@ -143,25 +143,25 @@ _exit:
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Register them:
 
-~~~~~~~~~~c
+```c
 mb_register_func(bas, "FIND", _find);
 mb_register_func(bas, "WILDCARD_FIND", _wildcard_find);
-~~~~~~~~~~
+```
 
 The `FIND` function accepts arguments as "(text, pattern, [begin index])". The `WILDCARD_FIND` function accepts "(text, pattern)", and the pattern allows both `?` for single character placeholder and `*` for none or multiple character placeholder. See the BASIC usage as follow:
 
-~~~~~~~~~~bas
+```bas
 print find("aabbccddaabb", "aabb");             ' Search from the beginning, result 0
 print find("aabbccddaabb", "aabb", 1);          ' Search from index 1, result 8
 print find("aabbccddaabb", "bbaa");             ' Result -1
 print wildcard_find("aabbccddaabb", "?a?b?c*"); ' Result 1
 print wildcard_find("aabbccddaabb", "a*b*a*b"); ' Result 1
 print wildcard_find("aabbccddaabb", "abcd");    ' Result 0
-~~~~~~~~~~
+```
 
 **References**
 

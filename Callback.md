@@ -2,14 +2,14 @@
 
 The `CALL` statement is used to get a invokable routine value as:
 
-~~~~~~~~~~bas
+```bas
 def fun(msg)
 	print msg;
 enddef
 
 routine = call(fun) ' Get a routine value
 routine("hello")    ' Invoke a routine value
-~~~~~~~~~~
+```
 
 Be aware it requires a pair of brackets comes along with a `CALL` statement to get a invokable value, otherwise it calls the routine instantly.
 
@@ -19,7 +19,7 @@ This mechanism is useful when you are tending to store a sub routine value for l
 
 Besides, it's possible to call a BASIC routine from C side as well, for instance, assuming we got a routine defined in BASIC:
 
-~~~~~~~~~~bas
+```bas
 def fun(num)
 	print num;
 
@@ -27,13 +27,13 @@ def fun(num)
 enddef
 
 native ' This is a registered native function
-~~~~~~~~~~
+```
 
 Note it won't work if call `NATIVE` before the `DEF fun` statement, because the interpreter doesn't know necessary information until a `DEF` statement is evaluated during runtime.
 
 Now it's possible to callback `fun` at C side as follow:
 
-~~~~~~~~~~c
+```c
 static int _native(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 
@@ -58,7 +58,7 @@ static int _native(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Note it needs uppercase identifier to lookup a routine (and other symbols in MY-BASIC). You always have to pass an `mb_value_t args[1]` array to `mb_eval_routine(s, l, routine, args, 0, 0);`, even if it's a parameterless routine. The last parameter `mb_value_t* ret` is optional.
 
@@ -66,7 +66,7 @@ Note it needs uppercase identifier to lookup a routine (and other symbols in MY-
 
 There is no difference from a routine defined in BASIC and in C. Assuming we have two C functions as follow:
 
-~~~~~~~~~~c
+```c
 static int _foo(struct mb_interpreter_t* s, void** l, mb_value_t* va, unsigned ca, void* r, mb_has_routine_arg_func_t has, mb_pop_routine_arg_func_t pop) {
 	int result = MB_FUNC_OK;
 	mb_value_t val;
@@ -100,18 +100,18 @@ static int _test(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Don't forget to register it:
 
-~~~~~~~~~~c
+```c
 mb_reg_fun(bas, _test);
-~~~~~~~~~~
+```
 
 Now we can call the C function `_foo` as a routine:
 
-~~~~~~~~~~bas
+```bas
 test     ' Call "test"
 
 foo(123) ' "foo" is defined as a routine after calling "test"
-~~~~~~~~~~
+```

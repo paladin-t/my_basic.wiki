@@ -21,13 +21,13 @@ Use the `mb_push_value` and `mb_pop_value` functions to communicate with MY-BASI
 
 For example:
 
-~~~~~~~~~~c
+```c
 typedef struct Tag {
 	...
 } Tag;
-~~~~~~~~~~
+```
 
-~~~~~~~~~~c
+```c
 Tag tag;
 
 mb_value_t val;
@@ -35,14 +35,14 @@ val.type = MB_DT_USERTYPE;
 memset(&val.value.bytes, 0, sizeof(mb_val_bytes_t));
 memcpy(&val.value.bytes, &tag, mb_min(sizeof(mb_val_bytes_t), sizeof(Tag)));
 mb_push_value(s, l, val);
-~~~~~~~~~~
+```
 
-~~~~~~~~~~c
+```c
 Tag tag;
 
 mb_pop_value(s, l, &val);
 memcpy(&tag, &val.value.bytes, mb_min(sizeof(mb_val_bytes_t), sizeof(Tag)));
-~~~~~~~~~~
+```
 
 ## Referenced usertype
 
@@ -52,7 +52,7 @@ A referenced usertype is tagged with `MB_DT_USERTYPE_REF`. MY-BASIC uses Referen
 
 For example I'll show how to use an integer pointer referenced usertype. It requires a few functions to get a referenced usertype working:
 
-~~~~~~~~~~c
+```c
 static void _unref(struct mb_interpreter_t* s, void* d) {
 	int* p = (int*)d;
 
@@ -99,11 +99,11 @@ static int _fmt(struct mb_interpreter_t* s, void* d, char* b, unsigned z) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 And a `MAKE_REF_INT` statement which returns a referenced integer:
 
-~~~~~~~~~~c
+```c
 static int _make_ref_int(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 
@@ -123,7 +123,7 @@ static int _make_ref_int(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 It uses the `_unref` to release the actual usertype. `_clone` to duplicate it when cloning with the `CLONE` statement directly, or from a collection to another, etc. `_hash`, `_cmp`, `_fmt` are optional to do hash and comparison for collections, to serialize in the `PRINT` statement, respectively.
 
@@ -131,7 +131,7 @@ Set with `NULL`, or set with a handler which returns `NULL` to `_clone` to make 
 
 The usage of the integer pointer as follow:
 
-~~~~~~~~~~bas
+```bas
 static int _use_ref_int(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 
@@ -155,31 +155,31 @@ static int _use_ref_int(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Don't forget to call `mb_unref_value` to decrease the reference count after using a referenced usertype every time, because `mb_pop_value` has increased the reference count.
 
 For testing it in BASIC:
 
-~~~~~~~~~~bas
+```bas
 i = make_ref_int()
 use_ref_int(i)
-~~~~~~~~~~
+```
 
 ### Structure data
 
 As it's mentioned before, MY-BASIC just retains whatever you give it. You may wonder in a practice of using a complex structure referenced usertype like:
 
-~~~~~~~~~~c
+```c
 typedef struct struct_t {
 	int member0;
 	int member1;
 } struct_t;
-~~~~~~~~~~
+```
 
 First of all let's add necessary functions:
 
-~~~~~~~~~~c
+```c
 static void _unref(struct mb_interpreter_t* s, void* d) {
 	struct_t* p = (struct_t*)d;
 
@@ -249,11 +249,11 @@ static int _make_ref_struct(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Then member manipulators:
 
-~~~~~~~~~~c
+```c
 static int _get_member0(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int ret = 0;
@@ -359,30 +359,30 @@ static int _set_member1(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 It's possible to use them as:
 
-~~~~~~~~~~bas
+```bas
 s = make_ref_struct()
 s.set_member0(22)
 s.set_member1(7)
 r = s.get_member0() / s.get_member1()
 print r;
-~~~~~~~~~~
+```
 
 But the fact is developers often want to use more than one type. Consider wrapping the actual pointer of data in a typed struct as following pseudo code:
 
-~~~~~~~~~~c
+```c
 struct TypedRef {
 	enum type;
 	void* data;
 };
-~~~~~~~~~~
+```
 
 Or make them inheriting from a common C++ base class:
 
-~~~~~~~~~~c++
+```c++
 struct RefBase {
 	virtual int getType(void) const = 0;
 };
@@ -398,6 +398,6 @@ struct Ref1 : public RefBase {
 		return 1;
 	}
 };
-~~~~~~~~~~
+```
 
 As whatever how you can check the type.

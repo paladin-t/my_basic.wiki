@@ -2,7 +2,7 @@ It's possible to define class, add member variable and routine from C side. Ther
 
 Assuming we have a `NATIVE_METHOD` function defined in C for later use:
 
-~~~~~~~~~~c
+```c
 static int _native_method(struct mb_interpreter_t* s, void** l, mb_value_t* va, unsigned ca, void* r, mb_has_routine_arg_func_t has, mb_pop_routine_arg_func_t pop) {
 	int result = MB_FUNC_OK;
 	mb_value_t val;
@@ -23,13 +23,13 @@ static int _native_method(struct mb_interpreter_t* s, void** l, mb_value_t* va, 
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 A routine of a class instance may be invoked not only from the BASIC side, but also from the native side. But the `mb_has_arg` and `mb_pop_*` functions are dedicated to manipulate arguments at BASIC side. So for this case, the proper way is using the `mb_has_routine_arg_func_t has` and `mb_pop_routine_arg_func_t pop` instead as equivalents respectively to `mb_has_arg` and `mb_pop_value`. You don't need to care about the parameters `_value_t* va`, `unsigned ca`, `unsigned ia` and `void* r`, the only places you have to write them is passing to them `has` and `pop`. All the rest parts of a native method routine are similar to regular `int (* mb_func_t)(struct mb_interpreter_t*, void**)` signatured functions, including the usage of `mb_attempt_func_begin`, `mb_attempt_func_end`, `mb_attempt_open_bracket`, `mb_attempt_close_bracket` and `mb_push_*`.
 
 There are two functions `mb_begin_class`, `mb_end_class` correspond to the `CLASS`/`ENDCLASS` statements which can be used to declare a class in C; and use `mb_add_var` and `mb_set_routine` to set member of a class. For example:
 
-~~~~~~~~~~c
+```c
 static int _do_something_in_c(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	mb_value_t clz;
@@ -55,11 +55,11 @@ static int _do_something_in_c(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Usage at BASIC side:
 
-~~~~~~~~~~bas
+```bas
 class script_base       ' A BASIC class
 	def add(a, b)
 		return a + b
@@ -74,4 +74,4 @@ endclass
 print foo.add(1, 2);    ' A method in meta class
 print foo.c;            ' A variable in native meta class
 foo.native_method(456); ' A method in native meta class
-~~~~~~~~~~
+```

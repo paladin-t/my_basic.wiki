@@ -2,7 +2,7 @@ MY-BASIC supports [prototype-based](https://en.wikipedia.org/wiki/Prototype-base
 
 See following for example to use a prototype in MY-BASIC:
 
-~~~~~~~~~~bas
+```bas
 class foo
 	var a = 1
 	def fun(b)
@@ -16,20 +16,20 @@ endclass
 
 inst = new(bar) ' Create a new clone of bar
 print inst.fun(3);
-~~~~~~~~~~
+```
 
 `bar` will simply link `foo` as a meta class. But `inst` will create a new clone of `bar` and keep the meta link from `foo`.
 
 The `GET` statement can be also applied to a class instance to get a member of it. It results the value of a field variable or the routine object of a sub routine:
 
-~~~~~~~~~~bas
+```bas
 print get(foo, "A");   ' Result the value of "A"
 print get(foo, "FUN"); ' Result the routine object
-~~~~~~~~~~
+```
 
 The `SET` statement can be applied to a class instance to set the value of a member variable:
 
-~~~~~~~~~~bas
+```bas
 set(foo, "A", 42)
 print get(foo, "A"); ' Result 42
-~~~~~~~~~~
+```

@@ -2,7 +2,7 @@ It is always more convenient to manipulate strings in BASIC than in other progra
 
 The `LCASE` and `UCASE` functions in MY-BASIC:
 
-~~~~~~~~~~bas
+```bas
 def lcase(c)
 	s = ""
 	for i = 0 to len(c) - 1
@@ -30,11 +30,11 @@ def ucase(c)
 
 	return s
 enddef
-~~~~~~~~~~
+```
 
 Use it as follow:
 
-~~~~~~~~~~bas
+```bas
 print lcase("Hello");
 print ucase("Hello");
-~~~~~~~~~~
+```

@@ -1,14 +1,14 @@
 It's possible to override meta operators in MY-BASIC for a referenced usertype. Assuming got a referenced usertype defined as follow:
 
-~~~~~~~~~~c
+```c
 typedef struct _foo_t {
 	int test;
 } _foo_t;
-~~~~~~~~~~
+```
 
 And associated functions:
 
-~~~~~~~~~~c
+```c
 static void _dtor_func(struct mb_interpreter_t* s, void* f);
 
 static void* _clone_func(struct mb_interpreter_t* s, void* f);
@@ -49,11 +49,11 @@ static void* _clone_func(struct mb_interpreter_t* s, void* f) {
 
 	return ret;
 }
-~~~~~~~~~~
+```
 
 Then define an add operator (`+`) function which accepts a `_foo_t` with an integer or another `_foo_t`, then calculates a sum:
 
-~~~~~~~~~~c
+```c
 static int _add(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value_t* right, mb_value_t* ret) {
 	int result = MB_FUNC_OK;
 
@@ -92,11 +92,11 @@ static int _add(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Another unary negative (`-`) operator as well:
 
-~~~~~~~~~~c
+```c
 static int _neg(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value_t* right, mb_value_t* ret) {
 	int result = MB_FUNC_OK;
 	_foo_t* lf = 0;
@@ -110,11 +110,11 @@ static int _neg(struct mb_interpreter_t* s, void** l, mb_value_t* left, mb_value
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 We also need a BASIC function to make it possible to create a `_foo_t` from BASIC:
 
-~~~~~~~~~~c
+```c
 static int foo(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t i = 0;
@@ -153,21 +153,21 @@ static int foo(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Don't forget to register it:
 
-~~~~~~~~~~c
+```c
 mb_reg_fun(bas, foo);
-~~~~~~~~~~
+```
 
 After that, it's possible to apply the `+` operator to a `_foo_t` and an integer in MY-BASIC:
 
-~~~~~~~~~~bas
+```bas
 f = foo(100)
 t = -(2 + f + 1 + f)
 print t;
-~~~~~~~~~~
+```
 
 It's supported in MY-BASIC to override with `MB_MF_IS` for the `IS` operator, `MB_MF_ADD` for `+`, `MB_MF_SUB` for `-`, `MB_MF_MUL` for `*`, `MB_MF_DIV` for `/`, `MB_MF_NEG` for unary `-`.
 

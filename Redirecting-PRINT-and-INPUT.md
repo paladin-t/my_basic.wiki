@@ -1,18 +1,19 @@
 Include a header file to use variadic:
 
-~~~~~~~~~~c
+```c
 #include <stdarg.h>
-~~~~~~~~~~
+```
 
 Customizable print handler:
 
-~~~~~~~~~~c
-int my_print(const char* fmt, ...) {
+```c
+int my_print(struct mb_interpreter_t* s, const char* fmt, ...) {
 	char buf[64];
 	char* ptr = buf;
 	size_t len = sizeof(buf);
 	int result = 0;
 	va_list argptr;
+	mb_unrefvar(s);
 
 	va_start(argptr, fmt);
 	result = vsnprintf(ptr, len, fmt, argptr);
@@ -31,15 +32,16 @@ int my_print(const char* fmt, ...) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Customizable input handler:
 
-~~~~~~~~~~c
-int my_input(const char* pmt, char* buf, int s) {
+```c
+int my_input(struct mb_interpreter_t* s, const char* pmt, char* buf, int n) {
 	int result = 0;
+	mb_unrefvar(s);
 
-	if(fgets(buf, s, stdin) == 0) { /* Change me */
+	if(fgets(buf, n, stdin) == 0) { /* Change me */
 		fprintf(stderr, "Error reading.\n");
 		exit(1);
 	}
@@ -49,13 +51,13 @@ int my_input(const char* pmt, char* buf, int s) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Register handlers to an interpreter instance:
 
-~~~~~~~~~~c
+```c
 mb_set_printer(bas, my_print);
 mb_set_inputer(bas, my_input);
-~~~~~~~~~~
+```
 
 Now `PRINT` and `INPUT` in BASIC uses your customized printer and inputer instead of the standard implementations.

@@ -10,7 +10,7 @@ MY-BASIC deals with lambda processing during runtime other than parsing time acc
 
 I’ve written another wiki [page](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction) to show the usage of lambda in MY-BASIC. For the implementation part, for example assuming got following code:
 
-~~~~~~~~~~bas
+```bas
 global_factor = 2
 
 def multiplier(n)
@@ -24,7 +24,7 @@ multiply_by_3 = multiplier(3) ' Step d
 
 print multiply_by_2(3); ' Step e
 print multiply_by_3(4); ' Step f
-~~~~~~~~~~
+```
 
 Here got a routine `multiplier` which returns a lambda, it is called twice to create the two `multiply_by_2` and `multiply_by_3` lambdas with passing `2` and `3` to the lambda creator routine. When calling `multiplier` at Step a, it gets a scope layout as follow:
 
@@ -54,7 +54,7 @@ As you may see, `multiply_by_2` and `multiply_by_3` refer to values of the same 
 
 But what whould happen if the global scope went out of use too? As the following code:
 
-~~~~~~~~~~bas
+```bas
 class super_outer
 	var global_factor = 2
 
@@ -74,7 +74,7 @@ inst = nil
 
 print multiply_by_2(3);
 print multiply_by_3(4);
-~~~~~~~~~~
+```
 
 In the line `inst = nil`, the scope which holds `global_factor` goes out of use. MY-BASIC creates a new scope as well for this case; and both of the two `multiply_by_2` and `multiply_by_3` share this scope as follow:
 

@@ -2,7 +2,7 @@ This page shows how to implement bit operations with MY-BASIC.
 
 Add implementation functions:
 
-~~~~~~~~~~c
+```c
 static int _bit_and(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	int_t m = 0;
@@ -114,18 +114,18 @@ static int _bit_rshift(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Register them:
 
-~~~~~~~~~~c
+```c
 mb_register_func(bas, "BIT_AND", _bit_and);
 mb_register_func(bas, "BIT_OR", _bit_or);
 mb_register_func(bas, "BIT_NOT", _bit_not);
 mb_register_func(bas, "BIT_XOR", _bit_xor);
 mb_register_func(bas, "BIT_LSHIFT", _bit_lshift);
 mb_register_func(bas, "BIT_RSHIFT", _bit_rshift);
-~~~~~~~~~~
+```
 
 Note:
 

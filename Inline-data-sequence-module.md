@@ -6,7 +6,7 @@ I write this inline data sequence module for a purpose of habit compatibility. B
 
 Add implementation:
 
-~~~~~~~~~~c
+```c
 typedef struct _data_seq_t {
 	mb_value_t* value;
 	unsigned count;
@@ -131,31 +131,31 @@ static int _restore(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Register them:
 
-~~~~~~~~~~c
+```c
 mb_register_func(bas, "DATA", _data);
 mb_register_func(bas, "READ", _read);
 mb_register_func(bas, "RESTORE", _restore);
-~~~~~~~~~~
+```
 
 Referenced values may become unreachable by GC after they are obtained by the `DATA` statement, nevertheless they should be marked as alive. Consider using `mb_set_alive_checker` to tell the collector the aliveness of values.
 
 The `_alloc_data_seq` function should be called before `mb_run` and `_free_data_seq` after it, to allocate and free necessary structure:
 
-~~~~~~~~~~c
+```c
 _alloc_data_seq();
 
 mb_run(bas, true);
 
 _free_data_seq();
-~~~~~~~~~~
+```
 
 BASIC usage:
 
-~~~~~~~~~~bas
+```bas
 data 22, 7, 355, 113, "hello", list(1 to 42)
 
 pos = read a, b
@@ -165,4 +165,4 @@ print a / b; c / d;
 restore pos
 read w, x, y, z
 print w; x; y; len(z);
-~~~~~~~~~~
+```

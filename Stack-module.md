@@ -2,7 +2,7 @@ MY-BASIC implements two kinds of advanced collections: `LIST` and `DICT`. It's a
 
 Create a file named `stack.bas` with following code:
 
-~~~~~~~~~~bas
+```bas
 class node
 	var dt = nil
 	var link = nil
@@ -38,11 +38,11 @@ class stack
 		return n.dt
 	enddef
 endclass
-~~~~~~~~~~
+```
 
 Then use it as follow:
 
-~~~~~~~~~~bas
+```bas
 import "stack.bas"
 
 s = new(stack)
@@ -52,11 +52,11 @@ s.push(3)
 while not s.empty()
 	print s.pop();
 wend
-~~~~~~~~~~
+```
 
 Or another way to do it:
 
-~~~~~~~~~~bas
+```bas
 class node
 	var dt = nil
 	var link = nil
@@ -97,11 +97,11 @@ class stack
 		return n.dt
 	enddef
 endclass
-~~~~~~~~~~
+```
 
 With the second version, it's possible to apply some built-in functions to these [overridden methods](https://github.com/paladin-t/my_basic/wiki/Overriding-functions) as:
 
-~~~~~~~~~~bas
+```bas
 import "stack.bas"
 
 s = new(stack)
@@ -111,6 +111,6 @@ push(s, 3)
 while len(s) <> 0
 	print pop(s);
 wend
-~~~~~~~~~~
+```
 
 Read the [Using prototype based class](https://github.com/paladin-t/my_basic/wiki/Using-prototype-based-class) page to get information about how to write a class in MY-BASIC.

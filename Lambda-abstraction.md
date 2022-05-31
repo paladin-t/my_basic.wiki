@@ -22,26 +22,26 @@ It begins with a `LAMBDA` keyword, and follows by a parameter list (with none or
 
 The `LAMBDA` keyword is too long to type? Then try defining another short alias name for it by adding an `MB_LAMBDA_ALIAS` macro. For instance defining it with a single character `~`, then `~ () ()` will be equivalent to `lambda () ()`.
 
-~~~~~~~~~~c
+```c
 #ifndef MB_LAMBDA_ALIAS
 #	define MB_LAMBDA_ALIAS "~"
 #endif /* MB_LAMBDA_ALIAS */
-~~~~~~~~~~
+```
 
 Or even unicode alias.
 
-~~~~~~~~~~c
+```c
 #ifndef MB_LAMBDA_ALIAS
 #	define MB_LAMBDA_ALIAS "\xce\xbb"
 #endif /* MB_LAMBDA_ALIAS */
-~~~~~~~~~~
+```
 
 The hex symbol represents for the `λ` symbol.
 
-~~~~~~~~~~bas
+```bas
 l = λ (a, b) (return a + b)
 print l(1, 2);
-~~~~~~~~~~
+```
 
 "Hold on. Where's a λ key?" Well, I hope there was one :)
 
@@ -51,14 +51,14 @@ Let's have a look at some short samples as follow.
 
 Simple invoke:
 
-~~~~~~~~~~bas
+```bas
 f = lambda (x, y) (return x * x + y * y)
 print f(3, 4);
-~~~~~~~~~~
+```
 
 Returning as a value:
 
-~~~~~~~~~~bas
+```bas
 def counter()
 	c = 0
 
@@ -73,11 +73,11 @@ acc = counter()
 
 acc(1)
 acc(2)
-~~~~~~~~~~
+```
 
 Higher order function:
 
-~~~~~~~~~~bas
+```bas
 def foo()
 	y = 1
 
@@ -87,11 +87,11 @@ enddef
 l = foo()
 
 print l(2, 3);
-~~~~~~~~~~
+```
 
 Closure:
 
-~~~~~~~~~~bas
+```bas
 s = 0
 
 def create_lambda()
@@ -111,11 +111,11 @@ b = create_lambda()
 
 a()
 b()
-~~~~~~~~~~
+```
 
 Currying:
 
-~~~~~~~~~~bas
+```bas
 def divide(x, y)
 	return x / y
 enddef
@@ -128,11 +128,11 @@ half = divisor(2)
 third = divisor(3)
 
 print half(32); third(32);
-~~~~~~~~~~
+```
 
 Folding:
 
-~~~~~~~~~~bas
+```bas
 def fold(lst, func, seed)
 	r = seed
 	l = clone(lst)
@@ -148,11 +148,11 @@ lst = list(2, 3, 4)
 func = lambda (l, r) (return l + r)
 ret = fold(lst, func, 0)
 print ret;
-~~~~~~~~~~
+```
 
 Lazy evaluation:
 
-~~~~~~~~~~bas
+```bas
 def fib(n)
 	t0 = 0
 	t1 = 0
@@ -183,11 +183,11 @@ do
 		print n;
 	endif
 until not n
-~~~~~~~~~~
+```
 
 It's neat to implement a `foreach` loop with lambda:
 
-~~~~~~~~~~bas
+```bas
 def foreach(c, f)
 	it = iterator(c)
 	while move_next(it)
@@ -201,11 +201,11 @@ f = lambda (i) (print i;)
 l = list(1, 2, 3, 4)
 
 foreach(l, f)
-~~~~~~~~~~
+```
 
 It's also possible to implement a list iterator in another way by using a lambda to memorize states:
 
-~~~~~~~~~~bas
+```bas
 class my_list
 	var l = list()
 
@@ -246,4 +246,4 @@ do
 		print item;
 	endif
 until item = lst.tail
-~~~~~~~~~~
+```

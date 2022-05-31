@@ -1,6 +1,6 @@
 The language itself only offers conditional execution with the `IF` statements. Furthermore, it's possible to implement a `SELECT` statement as routine for multiple conditions.
 
-~~~~~~~~~~bas
+```bas
 def select(...)
 	l = len(...)
 	for i = 0 to l - 1 step 2
@@ -13,11 +13,11 @@ def select(...)
 		endif
 	next
 enddef
-~~~~~~~~~~
+```
 
 This routine accepts variadic, which come with a sequence of `condtion0`, `invokable0`, `condtion1`, `invokable1`... For example:
 
-~~~~~~~~~~bas
+```bas
 input i
 select
 (
@@ -25,4 +25,4 @@ select
 	i = 2, lambda () (print "Two";),
 	i >= 3, lambda () (print "Many";)
 )
-~~~~~~~~~~
+```

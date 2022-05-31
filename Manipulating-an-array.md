@@ -4,7 +4,7 @@ MY-BASIC offers several array manipulation functions to create array dynamically
 
 Use `mb_init_array` to initialize an array; `mb_get_array_len` to get the rank value of a dimension; `mb_get_array_elem` to get the value of an element; `mb_set_array_elem` to set the value of an element. For example assume a string `SPLIT` interface as follow using all these functions:
 
-~~~~~~~~~~c
+```c
 static int _split(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	char* arg = 0;
@@ -54,12 +54,12 @@ static int _split(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Then it's possible to use it as:
 
-~~~~~~~~~~bas
+```bas
 s$ = "123,456,789"
 a$ = split(s$, ",")
 print a$(0), a$(1), a$(2)
-~~~~~~~~~~
+```

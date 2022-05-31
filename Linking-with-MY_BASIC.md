@@ -16,7 +16,7 @@ Different compilers recognize different compilation attributes specified by comp
 
 Use the more portable `MBAPI` declaration as follow, to expose all `MBAPI` functions:
 
-~~~~~~~~~~c
+```c
 #if !defined MBAPI
 #	if defined _MSC_VER
 #		if defined INTE_COMPILE /* Define INTE_COMPILE as export when build a DLL */
@@ -28,7 +28,7 @@ Use the more portable `MBAPI` declaration as follow, to expose all `MBAPI` funct
 #		define MBAPI __attribute__ ((visibility("default")))
 #	endif
 #endif
-~~~~~~~~~~
+```
 
 # Private functions
 

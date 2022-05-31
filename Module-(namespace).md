@@ -2,14 +2,14 @@ Users may add more and more BASIC functions to MY-BASIC, it will soon cause a na
 
 Use `mb_begin_module` to begin a module with a module name, all functions registered after a module began will be put under that module; use `mb_end_module` to end the current module. For example:
 
-~~~~~~~~~~c
+```c
 mb_begin_module(s, "NAMING");
 
 mb_register_func(s, "FOO", _foo); /* Register "foo" in module "naming" */
 /* Register other functions */
 
 mb_end_module(s);
-~~~~~~~~~~
+```
 
 After that it's possible to write `naming.foo()` to call the function.
 

@@ -1,6 +1,6 @@
 This page shows how to interop MY-BASIC with C#. I assume you already know how to compile MY-BASIC to a shared library, we need to specify the library name in C# for P/Invoke. First of all we need to make a C# declaration as:
 
-~~~~~~~~~~cs
+```cs
 using System;
 using System.Runtime.InteropServices;
 using bool_t = System.Byte;
@@ -247,9 +247,9 @@ namespace lib
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate void mb_error_handler_t(IntPtr s, mb_error_e e, string m, string f, int p, ushort row, ushort col, int abort_code);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        public delegate int mb_print_func_t(string fmt, ArgIterator args);
+        public delegate int mb_print_func_t(IntPtr s, string fmt, ArgIterator args);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        public delegate int mb_input_func_t(string pmt, string buf, int size);
+        public delegate int mb_input_func_t(IntPtr s, string pmt, string buf, int size);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int mb_import_handler_t(IntPtr s, string f);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -461,16 +461,16 @@ namespace lib
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_set_userdata(IntPtr s, IntPtr d);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_gets(IntPtr pmt, IntPtr buf, int s);
+        public static extern int mb_gets(IntPtr s, IntPtr pmt, IntPtr buf, int n);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern IntPtr mb_memdup(IntPtr val, uint size);
     }
 }
-~~~~~~~~~~
+```
 
 Now it's possible to use MY-BASIC in C# with the declaration, considering we have a BASIC function for later invoking:
 
-~~~~~~~~~~cs
+```cs
 private int _foo(IntPtr s, ref IntPtr l)
 {
 	int x;
@@ -487,11 +487,11 @@ private int _foo(IntPtr s, ref IntPtr l)
 
 	return lib.my_basic.MB_FUNC_OK;
 }
-~~~~~~~~~~
+```
 
 Try test it as follow:
 
-~~~~~~~~~~cs
+```cs
 IntPtr bas;
 lib.my_basic.mb_init();
 lib.my_basic.mb_open(out bas);
@@ -500,4 +500,4 @@ lib.my_basic.mb_load_string(bas, "print foo(22, 7);");
 lib.my_basic.mb_run(bas, true);
 lib.my_basic.mb_close(out bas);
 lib.my_basic.mb_dispose();
-~~~~~~~~~~
+```

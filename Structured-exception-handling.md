@@ -4,7 +4,7 @@ Use the `mb_fork` function to fork an instance from an existing one.
 
 To implement a `TRY` statement for structured exception handling, add a C function first:
 
-~~~~~~~~~~c
+```c
 #define _mb_check_mark(__expr, __result, __exit) do { __result = (__expr); if(__result != MB_FUNC_OK) goto __exit; } while(0)
 
 static int _try_catch_finally(struct mb_interpreter_t* s, void** l) {
@@ -98,13 +98,13 @@ _exit:
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Then register it:
 
-~~~~~~~~~~c
+```c
 mb_register_func(bas, "TRY", _try_catch_finally);
-~~~~~~~~~~
+```
 
 GC may be triggered when evaluating a routine within `mb_eval_routine`. Please be aware that `begin_reserving` and `end_reserving` are placeholder functions, there are different ways to implement them; they are responsible for ensuring all of the three routines will not be collected before evaluation done. A simple way is to use `mb_set_gc_enabled` to pause GC earlier, at where `begin_reserving` is. A properer way is to use `mb_set_alive_checker` to let the collector know that the routines are still alive; a specific implementation depends on how you've organized your program to use the global `mb_set_gc_enabled`.
 
@@ -118,7 +118,7 @@ The `TRY` statement accepts three arguments. And works as follow:
 
 For example:
 
-~~~~~~~~~~bas
+```bas
 ret = try
 (
 	lambda ()
@@ -137,13 +137,13 @@ ret = try
 	)
 )
 print ret;
-~~~~~~~~~~
+```
 
 Read the "short identifier" section in [Lambda abstraction](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction) to know how to add a short alias of the `LAMBDA` keyword.
 
 The "catch" and "finally" routines are optional, it's a "try" only call as follow:
 
-~~~~~~~~~~bas
+```bas
 try
 (
 	lambda ()
@@ -151,11 +151,11 @@ try
 		print "Try.";
 	)
 )
-~~~~~~~~~~
+```
 
 And a test with error:
 
-~~~~~~~~~~bas
+```bas
 try
 (
 	lambda ()
@@ -173,6 +173,6 @@ try
 		print "Finally.";
 	)
 )
-~~~~~~~~~~
+```
 
 It's also possible to use the `mb_set_error_handler` function to redirect error handler of a forked environment, otherwise it uses the same handler of the base environment.

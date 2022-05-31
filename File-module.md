@@ -2,7 +2,7 @@ This module implements a file accessing library with MY-BASIC.
 
 Add implementation functions:
 
-~~~~~~~~~~c
+```c
 static int _file_open(struct mb_interpreter_t* s, void** l) {
 	int result = MB_FUNC_OK;
 	FILE* fp = 0;
@@ -300,11 +300,11 @@ _exit:
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Register them:
 
-~~~~~~~~~~c
+```c
 mb_register_func(bas, "FOPEN", _file_open);
 mb_register_func(bas, "FCLOSE", _file_close);
 mb_register_func(bas, "FPEEK", _file_peek);
@@ -313,11 +313,11 @@ mb_register_func(bas, "FREAD", _file_read);
 mb_register_func(bas, "FREAD_LINE", _file_read_line);
 mb_register_func(bas, "FWRITE", _file_write);
 mb_register_func(bas, "FWRITE_LINE", _file_write_line);
-~~~~~~~~~~
+```
 
 BASIC usage:
 
-~~~~~~~~~~bas
+```bas
 f = fopen("file.txt", "w+")
 
 fwrite(f, "123")               ' Write a string
@@ -338,4 +338,4 @@ print fpeek(f);
 print s, n, r, l;              ' Note bytes are printed as int
 
 fclose(f)
-~~~~~~~~~~
+```

@@ -8,14 +8,14 @@ Reference counting solved most automatic disposing cases, on the other hand it i
 
 For testing:
 
-~~~~~~~~~~bas
+```bas
 k = list() ' k references a list
 l = list() ' l references a list
 push(l, k) ' l references k
 push(k, l) ' k references l, got a cycle
 k = nil    ' Unreference the list value of k
 l = nil    ' Unreference the list value of l
-~~~~~~~~~~
+```
 
 It won't generate leakage in MY-BASIC.
 

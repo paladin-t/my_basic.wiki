@@ -2,7 +2,7 @@ Integer is defined as `int`, and real is defined as `float` by default in MY-BAS
 
 There are some data precision related macros in `my_basic.h` need to be modified, as follow:
 
-~~~~~~~~~~c
+```c
 #ifndef int_t
 #	define int_t int
 #endif
@@ -42,7 +42,7 @@ There are some data precision related macros in `my_basic.h` need to be modified
 #		define MB_FINF 0x7f800000
 #	endif /* MB_DOUBLE_FLOAT */
 #endif /* MB_FINF */
-~~~~~~~~~~
+```
 
 MY-BASIC uses `int_t` and `real_t` for all internal numeric declarations, therefore changing the definition of them will affect all numeric storage and evaluation. `mb_strtol` and `mb_strtod` are used to parse numbers. `MB_INT_FMT` and `MB_REAL_FMT` are used to output `int_t` and `real_t` in properly ways, you need to redefine them according to specific precision, don't forget to redefine `MB_FNAN` and `MB_FINF` for `NaN` and `INF` real values as well.
 

@@ -10,49 +10,49 @@ It also offers ability to traverse all elements with a `FOR` statement.
 
 Iterate a list with an explicit pattern:
 
-~~~~~~~~~~bas
+```bas
 l = list(1, 1, 2, 3, 5, 8)
 i = iterator(l)
 while move_next(i)
 	print get(i);
 wend
-~~~~~~~~~~
+```
 
 An increasing by 1 ranged iteration, with a `FOR` loop:
 
-~~~~~~~~~~bas
+```bas
 for i in list(1 to 5)
 	print i;
 next
-~~~~~~~~~~
+```
 
 A decreasing by 1 ranged iteration, with a `FOR` loop:
 
-~~~~~~~~~~bas
+```bas
 for i in list(5 to 1)
 	print i;
 next
-~~~~~~~~~~
+```
 
 ### Dictionary
 
 Use the `GET` statement to get the key of a dictionary iterator, and `VAL` to get the value:
 
-~~~~~~~~~~bas
+```bas
 d = dict("one", 1, "two", 2, "three", 3)
 i = iterator(d)
 while move_next(i)
 	print get(i), ", ", val(i);
 wend
-~~~~~~~~~~
+```
 
 Iterate previous dictionary `d` with a `FOR` loop, while the iteration variable represents the key:
 
-~~~~~~~~~~bas
+```bas
 for i in d
 	print i, ", ", d(i);
 next
-~~~~~~~~~~
+```
 
 ## Class
 
@@ -60,7 +60,7 @@ It's possible to make an iterable [class instance](https://github.com/paladin-t/
 
 Create class instances:
 
-~~~~~~~~~~bas
+```bas
 class clz
 	var n = 0
 
@@ -79,24 +79,24 @@ endclass
 
 k = new(clz)
 z = new(clz)
-~~~~~~~~~~
+```
 
 Iterate with an explicit pattern:
 
-~~~~~~~~~~bas
+```bas
 i = iterator(k)
 while move_next(i)
 	print get(i);
 wend
-~~~~~~~~~~
+```
 
 Iterate with a `FOR` loop:
 
-~~~~~~~~~~bas
+```bas
 for i in z
 	print i;
 next
-~~~~~~~~~~
+```
 
 ## Referenced usertype
 
@@ -106,7 +106,7 @@ Note that an iterator of a referenced usertype is also a referenced usertype, an
 
 The implementation in C:
 
-~~~~~~~~~~c
+```c
 typedef struct Fibonacci {
 	int i;
 	int_t m;
@@ -198,29 +198,29 @@ static int _fibonacci(struct mb_interpreter_t* s, void** l) {
 
 	return result;
 }
-~~~~~~~~~~
+```
 
 Don't forget to register it with:
 
-~~~~~~~~~~c
+```c
 mb_register_func(bas, "FIBONACCI", _fibonacci);
-~~~~~~~~~~
+```
 
 Iterate with an explicit pattern:
 
-~~~~~~~~~~bas
+```bas
 f = fibonacci()
 i = iterator(f)
 while move_next(i)
 	print get(i);
 wend
-~~~~~~~~~~
+```
 
 Iterate with a `FOR` loop:
 
-~~~~~~~~~~bas
+```bas
 f = fibonacci()
 for i in f
 	print i;
 next
-~~~~~~~~~~
+```

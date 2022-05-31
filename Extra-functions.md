@@ -59,7 +59,7 @@ Gets the elapsed tick count since system bootup in millisecond.
 
 Gets and prints the execution call stack. Assuming we got following code:
 
-~~~~~~~~~~bas
+```bas
 def fun()
 	trace()
 enddef
@@ -70,6 +70,6 @@ def bar()
 	foo()
 enddef
 bar()
-~~~~~~~~~~
+```
 
 It would print top down `FUN <- FOO <- BAR`.

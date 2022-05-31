@@ -4,21 +4,21 @@ The memory is limited in embedded systems which can run for years and cause a se
 
 An allocator need to be in form of:
 
-~~~~~~~~~~c
+```c
 typedef char* (* mb_memory_allocate_func_t)(unsigned s);
-~~~~~~~~~~
+```
 
 And a freer:
 
-~~~~~~~~~~c
+```c
 typedef void (* mb_memory_free_func_t)(char* p);
-~~~~~~~~~~
+```
 
 Then you can tell MY-BASIC to use them globally instead of standard `malloc` and `free` by calling:
 
-~~~~~~~~~~c
+```c
 MBAPI int mb_set_memory_manager(mb_memory_allocate_func_t a, mb_memory_free_func_t f);
-~~~~~~~~~~
+```
 
 Note these functors only affect allocation inside `my_basic.c`, but `main.c` still uses the standard C allocator.
 
@@ -30,7 +30,7 @@ There are four functions in this implementation as a tutorial: `_open_mem_pool` 
 
 A typical workflow as follow:
 
-~~~~~~~~~~c
+```c
 _open_mem_pool(); /* Open it */
 mb_set_memory_manager(_pop_mem, _push_mem); /* Set them */
 {
@@ -41,6 +41,6 @@ mb_set_memory_manager(_pop_mem, _push_mem); /* Set them */
 	mb_dispose();
 }
 _close_mem_pool(); /* Finish */
-~~~~~~~~~~
+```
 
 Strictly speaking, this algorithm doesn't guarantee to allocate memory at continuous spaces, it is an object pool other than a memory pool, which pops a free chunk of memory with an expected size to user, and pushes it to the stack back when user frees it instead of freeing it to system. Replace it with efficient algorithms to get bet performance and ballance between space and speed.

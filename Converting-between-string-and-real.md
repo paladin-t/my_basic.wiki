@@ -2,7 +2,7 @@ Some compilers may not implement with the standard C library strictly. Some may 
 
 The first one is a `strtod` implementation, to which you can redefine the `mb_strtod` macro.
 
-~~~~~~~~~~c
+```c
 // strtod.c
 //
 // Convert string to double
@@ -144,11 +144,11 @@ double _str_to_real/*strtod*/(const char* str, char** endptr) {
 
 	return number;
 }
-~~~~~~~~~~
+```
 
 The other is a real to string conversion implementation. It is used for real number formatting with the `STR` and `PRINT` statements. I've already added this function to the kernel code, and enabled for Arduino compiling, you may define an `MB_MANUAL_REAL_FORMATTING` macro to use this function instead of `printf("%g", ...)`, `sprintf("%g", ...)`.
 
-~~~~~~~~~~c
+```c
 // Convert a real number to string
 static void _real_to_str(double r, char* str, size_t size, size_t afterpoint) {
 	size_t pos = 0;
@@ -180,4 +180,4 @@ static void _real_to_str(double r, char* str, size_t size, size_t afterpoint) {
 	}
 	str[pos] = '\0';
 }
-~~~~~~~~~~
+```

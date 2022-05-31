@@ -6,7 +6,7 @@ This document describes structured routine in MY-BASIC, read [MY-BASIC Quick Ref
 
 A routine begins with a `DEF` statement and ends with `ENDDEF`, you can add any numbers of parameters to a routine. It’s quite similar to call a routine as calling a BASIC function, note you need to write an explicit `CALL` statement, if you are calling a routine which is defined after the calling statement. A routine returns the value of the last expression back to its caller, or returns with an explicit `RETURN` statement. For example:
 
-~~~~~~~~~~bas
+```bas
 a = 1
 b = 0
 
@@ -29,7 +29,7 @@ enddef
 
 r = fun(2 * 5)
 print r; a; b; c;
-~~~~~~~~~~
+```
 
 A variable defined in a routine is only visible inside the routine scope.
 
@@ -37,7 +37,7 @@ A variable defined in a routine is only visible inside the routine scope.
 
 We can't tell the exact arity that a routine receives while defining it sometimes; MY-BASIC uses variadic for this case. Use the variadic symbol, with triple dots, in the parameter list of a routine to represent "any numbers of arguments"; or pass it to a routine to tell it to take as many as it goes; the symbol `...` pops arguments literally when using it in a routine body. For example:
 
-~~~~~~~~~~bas
+```bas
 def foo(a, b, ...)
 	return a + " " + b + " " + ... + ...
 enddef
@@ -47,31 +47,31 @@ def bar(...)
 enddef
 
 print bar("Variable", "argument", "list", "...");
-~~~~~~~~~~
+```
 
 Use the `LEN` statement to tell how many arguments are remaining in a variadic list as `LEN(...)`. Enumerate all arguments as follow:
 
-~~~~~~~~~~bas
+```bas
 l = len(...)
 for i = 1 to l
 	s = s + ...
 next
-~~~~~~~~~~
+```
 
 Or:
 
-~~~~~~~~~~bas
+```bas
 while len(...)
 	s = s + ...
 wend
-~~~~~~~~~~
+```
 
 Or:
 
-~~~~~~~~~~bas
+```bas
 t = 0
 do
 	s = s + t
 	t = ...
 until type(t) = type("unknown")
-~~~~~~~~~~
+```
