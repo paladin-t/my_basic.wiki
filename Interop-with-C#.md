@@ -64,6 +64,7 @@ namespace lib
             SE_PS_SYMBOL_TOO_LONG,
             SE_PS_INVALID_CHAR,
             SE_PS_INVALID_MODULE,
+            SE_PS_DUPLICATE_IMPORT,
             /** Running */
             SE_RN_EMPTY_PROGRAM,
             SE_RN_PROGRAM_TOO_LONG,
