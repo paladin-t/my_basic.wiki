@@ -57,7 +57,7 @@ namespace lib
             SE_NO_ERR = 0,
             /** Common */
             SE_CM_FUNC_EXISTS,
-            SE_CM_FUNC_NOT_EXISTS,
+            SE_CM_FUNC_DOES_NOT_EXIST,
             SE_CM_NOT_SUPPORTED,
             /** Parsing */
             SE_PS_FAILED_TO_OPEN_FILE,
@@ -84,7 +84,7 @@ namespace lib
             SE_RN_INVALID_ID_USAGE,
             SE_RN_DUPLICATE_ID,
             SE_RN_INCOMPLETE_STRUCTURE,
-            SE_RN_LABEL_NOT_EXISTS,
+            SE_RN_LABEL_DOES_NOT_EXIST,
             SE_RN_NO_RETURN_POINT,
             SE_RN_COLON_EXPECTED,
             SE_RN_COMMA_EXPECTED,
