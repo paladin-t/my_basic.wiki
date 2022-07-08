@@ -244,6 +244,8 @@ namespace lib
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int mb_routine_func_t(IntPtr s, ref IntPtr l, ref mb_value_t va, uint ca, IntPtr r, [MarshalAs(UnmanagedType.FunctionPtr)]mb_has_routine_arg_func_t has_arg, [MarshalAs(UnmanagedType.FunctionPtr)]mb_pop_routine_arg_func_t pop_arg);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        public delegate void mb_var_retrieving_func_t(IntPtr s, string name, mb_value_t val);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate int mb_debug_stepped_handler_t(IntPtr s, ref IntPtr l, string f, int p, ushort row, ushort col);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         public delegate void mb_error_handler_t(IntPtr s, mb_error_e e, string m, string f, int p, ushort row, ushort col, int abort_code);
@@ -292,10 +294,10 @@ namespace lib
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_close(out IntPtr s);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_reset(ref IntPtr s, bool_t clrf = False);
+        public static extern int mb_reset(ref IntPtr s, bool_t clear_funcs = False, bool_t clear_vars = False);
 
         [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_fork(out IntPtr s, IntPtr r, bool_t clfk = True);
+        public static extern int mb_fork(out IntPtr s, IntPtr r, bool_t clear_forked = True);
         [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_join(out IntPtr s);
         [DllImport(my_basic.LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
@@ -354,6 +356,8 @@ namespace lib
 
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_get_value_by_name(IntPtr s, ref IntPtr l, string n, ref mb_value_t val);
+        [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
+        public static extern int mb_get_vars(IntPtr s, ref IntPtr l, [MarshalAs(UnmanagedType.FunctionPtr)]mb_var_retrieving_func_t r, int stack_offset = 0);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_add_var(IntPtr s, ref IntPtr l, string n, mb_value_t val, bool_t force);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
@@ -426,7 +430,9 @@ namespace lib
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_debug_set(IntPtr s, string n, mb_value_t val);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
-        public static extern int mb_debug_get_stack_trace(IntPtr s, ref IntPtr l, string[] fs, uint fc);
+        public static extern int mb_debug_get_stack_frame_count(IntPtr s);
+        [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
+        public static extern int mb_debug_get_stack_trace(IntPtr s, string[] fs, uint fc);
         [DllImport(LIB_NAME, CallingConvention = CallingConvention.Cdecl)]
         public static extern int mb_debug_set_stepped_handler(IntPtr s, [MarshalAs(UnmanagedType.FunctionPtr)]mb_debug_stepped_handler_t prev, [MarshalAs(UnmanagedType.FunctionPtr)]mb_debug_stepped_handler_t post);
 
