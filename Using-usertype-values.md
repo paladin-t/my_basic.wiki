@@ -1,4 +1,4 @@
-You can extend MY-BASIC by adding new usertypes. MY-BASIC doesn’t know what a usertype is; it just retains a usertype value at a variable or an array element.
+You can extend MY-BASIC by adding new usertypes. MY-BASIC doesn't know what a usertype is; it just retains a usertype value at a variable or an array element.
 
 ## Simple usertype
 

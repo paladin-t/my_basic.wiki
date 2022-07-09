@@ -4,7 +4,7 @@ This document describes structured routine in MY-BASIC, read [MY-BASIC Quick Ref
 
 **How to use**
 
-A routine begins with a `DEF` statement and ends with `ENDDEF`, you can add any numbers of parameters to a routine. It’s quite similar to call a routine as calling a BASIC function, note you need to write an explicit `CALL` statement, if you are calling a routine which is defined after the calling statement. A routine returns the value of the last expression back to its caller, or returns with an explicit `RETURN` statement. For example:
+A routine begins with a `DEF` statement and ends with `ENDDEF`, you can add any numbers of parameters to a routine. It's quite similar to call a routine as calling a BASIC function, note you need to write an explicit `CALL` statement, if you are calling a routine which is defined after the calling statement. A routine returns the value of the last expression back to its caller, or returns with an explicit `RETURN` statement. For example:
 
 ```bas
 a = 1

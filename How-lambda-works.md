@@ -8,7 +8,7 @@ MY-BASIC deals with lambda processing during runtime other than parsing time acc
 4. **Invoking a lambda.** Similar to ordinary routines, the only difference is that we have to link the danling scope chain properly before invoking to let a lambda know where to lookup values, and unlink them after invoking
 5. **Releasing a lambda.** Unreferences a lambda and each layer of its danling scope chain because both lambda and danling scope are referenced type
 
-I’ve written another wiki [page](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction) to show the usage of lambda in MY-BASIC. For the implementation part, for example assuming got following code:
+I've written another wiki [page](https://github.com/paladin-t/my_basic/wiki/Lambda-abstraction) to show the usage of lambda in MY-BASIC. For the implementation part, for example assuming got following code:
 
 ```bas
 global_factor = 2
@@ -38,11 +38,11 @@ Wait a moment, the lambda expression captured an outer `n` and another `global_f
 
 ![](https://github.com/paladin-t/my_basic/wiki/img/lambda_3.png)
 
-The variable `l` holds the lambda, but it’s not referenced by the lambda; it doesn’t have to duplicate non-referenced value to generated scope. Now we get four scopes after Step c and Step d as follow:
+The variable `l` holds the lambda, but it's not referenced by the lambda; it doesn't have to duplicate non-referenced value to generated scope. Now we get four scopes after Step c and Step d as follow:
 
 ![](https://github.com/paladin-t/my_basic/wiki/img/lambda_4.png)
 
-That’s all what we need, before invoking a lambda. MY-BASIC links the scopes as follow when invokes a lambda:
+That's all what we need, before invoking a lambda. MY-BASIC links the scopes as follow when invokes a lambda:
 
 ![](https://github.com/paladin-t/my_basic/wiki/img/lambda_5.png)
 

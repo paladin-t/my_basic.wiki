@@ -72,11 +72,17 @@ Enabled by default. MY-BASIC will record stack frames including sub routines and
 
 **MB_ENABLE_FULL_ERROR**
 
-Enabled by default. Prompts detailed error message. Otherwise all error types will prompts a uniformed "`Error occurred`" message. However, it’s always possible to get specific error type by checking error code in the callback.
+Enabled by default. Prompts detailed error message. Otherwise all error types will prompts a uniformed "`Error occurred`" message. However, it's always possible to get specific error type by checking error code in the callback.
 
 **MB_CONVERT_TO_INT_LEVEL**
 
-Describes how to deal with Real numbers after an expression is evaluated. Just leave it a Real if it’s defined as `MB_CONVERT_TO_INT_LEVEL_NONE`; otherwise try to convert it to an Integer if it doesn’t contains decimal part if it’s defined as `MB_CONVERT_TO_INT_LEVEL_ALL`. Also you could use the `mb_convert_to_int_if_posible` macro to deal with an `mb_value_t` in your own BASIC functions.
+Describes how to deal with Real numbers after an expression is evaluated. Just leave it a Real if it's defined as `MB_CONVERT_TO_INT_LEVEL_NONE`; otherwise try to convert it to an Integer if it doesn't contains decimal part if it's defined as `MB_CONVERT_TO_INT_LEVEL_ALL`. Also you could use the `mb_convert_to_int_if_posible` macro to deal with an `mb_value_t` in your own BASIC functions.
+
+**MB_PRINT_INPUT_PROMPT**
+Enabled by default. Prefers to output the specified input prompt to the interpreter's output function.
+
+**MB_PRINT_INPUT_CONTENT**
+Disabled by default. Prefers to output the inputted content to the interpreter's output function.
 
 **MB_PREFER_SPEED**
 
@@ -100,7 +106,7 @@ Something like divide by zero, wrong typed arguments passed will trigger warning
 
 **_HT_ARRAY_SIZE_DEFAULT**
 
-Defined as 193 by default. Change this in `my_basic.c` to resize the hash tables buckets. Smaller value will reduce some memory occupation, size of hash table will influence tokenization and parsing time during loading, won’t influence running performance.
+Defined as 193 by default. Change this in `my_basic.c` to resize the hash tables buckets. Smaller value will reduce some memory occupation, size of hash table will influence tokenization and parsing time during loading, won't influence running performance.
 
 **_SINGLE_SYMBOL_MAX_LENGTH**
 
