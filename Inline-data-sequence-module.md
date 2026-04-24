@@ -18,7 +18,40 @@ static _data_seq_t* _data_seq = 0;
 
 #define _DATA_SEQ_INC_STEP 32
 
-static bool_t _is_ref(mb_value_t val); /* Check whether a value is referenced */
+static bool_t _is_ref(struct mb_interpreter_t* s, mb_value_t val) { /* Check whether a value is referenced */
+	switch (val.type) {
+#ifdef MB_ENABLE_USERTYPE_REF
+	case MB_DT_USERTYPE_REF: // Falls through.
+#endif /* MB_ENABLE_USERTYPE_REF */
+#ifdef MB_ENABLE_ARRAY_REF
+	case MB_DT_ARRAY: // Falls through.
+#endif /* MB_ENABLE_ARRAY_REF */
+#ifdef MB_ENABLE_COLLECTION_LIB
+	case MB_DT_LIST: // Falls through.
+	case MB_DT_DICT: // Falls through.
+	case MB_DT_LIST_IT: // Falls through.
+	case MB_DT_DICT_IT: // Falls through.
+#endif /* MB_ENABLE_COLLECTION_LIB */
+#ifdef MB_ENABLE_CLASS
+	case MB_DT_CLASS:
+#endif /* MB_ENABLE_CLASS */
+		return true;
+	case MB_DT_ROUTINE:
+#ifdef MB_ENABLE_LAMBDA
+		{
+			mb_routine_type_e y = MB_RT_NONE;
+			mb_get_routine_type(s, val, &y);
+			mb_assert(y >= MB_RT_NONE && y <= MB_RT_NATIVE);
+
+			return y == MB_RT_LAMBDA;
+		}
+#else /* MB_ENABLE_LAMBDA */
+		return false;
+#endif /* MB_ENABLE_LAMBDA */
+	default:
+		return false;
+	}
+}
 
 static void _alloc_data_seq(void) {
 	unsigned i = 0;
@@ -32,11 +65,11 @@ static void _alloc_data_seq(void) {
 	}
 }
 
-static void _free_data_seq(void) {
+static void _free_data_seq(struct mb_interpreter_t* s) {
 	unsigned i = 0;
 	for(i = 0; i < sequ->count; ++i) {
 		mb_value_t &val = sequ->value[i];
-		if(_is_ref(val))
+		if(_is_ref(s, val))
 			mb_unref_value(s, nullptr, val);
 	}
 	free(_data_seq->value);
@@ -54,7 +87,7 @@ static int _data(struct mb_interpreter_t* s, void** l) {
 
 	while(mb_has_arg(s, l)) {
 		mb_check(mb_pop_value(s, l, &tmp));
-		if(_is_ref(tmp))
+		if(_is_ref(s, tmp))
 			mb_ref_value(s, l, tmp);
 		if(_data_seq->count + 1 == _data_seq->size) {
 			unsigned i = 0;
@@ -64,7 +97,7 @@ static int _data(struct mb_interpreter_t* s, void** l) {
 				mb_make_nil(_data_seq->value[i]);
 			}
 		}
-		if(_is_ref(_data_seq->value[_data_seq->count]))
+		if(_is_ref(s, _data_seq->value[_data_seq->count]))
 			mb_unref_value(s, l, _data_seq->value[_data_seq->count]);
 		_data_seq->value[_data_seq->count++] = tmp;
 	}
@@ -96,7 +129,7 @@ static int _read(struct mb_interpreter_t* s, void** l) {
 
 			break;
 		}
-		if(_is_ref(_data_seq->value[_data_seq->cursor]))
+		if(_is_ref(s, _data_seq->value[_data_seq->cursor]))
 			mb_ref_value(s, l, _data_seq->value[_data_seq->cursor]);
 		mb_set_var_value(s, v, _data_seq->value[_data_seq->cursor++]);
 	}
@@ -150,7 +183,7 @@ _alloc_data_seq();
 
 mb_run(bas, true);
 
-_free_data_seq();
+_free_data_seq(bas);
 ```
 
 BASIC usage:
